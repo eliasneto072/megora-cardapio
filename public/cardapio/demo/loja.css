@@ -1,0 +1,8 @@
+/* Cores de Hamburgueria Exemplo. Montado por scripts/montar.mjs a partir de lojas/demo.json. */
+:root {
+  --fundo: #15110e;
+  --cartao: #221b16;
+  --texto: #f7efe5;
+  --suave: #c9b8a6;
+  --destaque: #f3a73b;
+}

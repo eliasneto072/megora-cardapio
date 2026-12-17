@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Cardápio digital com lanches em 3D: megora.com.br/cardapio/<loja>.
+	"name": "megora-cardapio",
+	"compatibility_date": "2026-11-01",
+	// Só megora.com.br/cardapio e o que vem depois de /cardapio/. O resto de megora.com.br continua
+	// no site (Cloudflare Pages) e o /cartao no megora-cartao; uma rota de Worker passa na frente só
+	// nesses caminhos.
+	"routes": [
+		{ "pattern": "megora.com.br/cardapio", "zone_name": "megora.com.br" },
+		{ "pattern": "megora.com.br/cardapio/*", "zone_name": "megora.com.br" }
+	],
+	"workers_dev": false,
+	"preview_urls": false,
+	// Só arquivos (sem código): pedidos de arquivos estáticos são grátis e sem limite. Os arquivos
+	// ficam em public/cardapio/ porque o caminho da pasta tem que ser igual ao do endereço.
+	"assets": {
+		"directory": "./public",
+		// /cardapio/demo abre public/cardapio/demo/index.html; /cardapio/demo/ redireciona para /cardapio/demo.
+		"html_handling": "drop-trailing-slash",
+		"not_found_handling": "none"
+	}
+}

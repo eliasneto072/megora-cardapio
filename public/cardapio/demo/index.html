@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Página montada por scripts/montar.mjs a partir de lojas/demo.json. Não edite aqui: edite o arquivo de dados e rode npm run montar. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15110e">
+  <title>Hamburgueria Exemplo | Cardápio</title>
+  <meta name="description" content="Cardápio de Hamburgueria Exemplo, Campina Grande - PB.">
+  <link rel="canonical" href="https://megora.com.br/cardapio/demo">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/cardapio/cardapio.css">
+  <link rel="stylesheet" href="/cardapio/demo/loja.css">
+  <script src="/cardapio/cardapio.js" defer></script>
+</head>
+<body>
+  <svg class="icones" aria-hidden="true" focusable="false">
+    <symbol id="i-mesa" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header class="topo">
+    <h1>Hamburgueria Exemplo</h1>
+    <p class="cidade">Campina Grande - PB</p>
+    <p class="chamada">Toque em um lanche com o selo Ver na mesa para ver o tamanho de verdade, em cima da sua mesa.</p>
+    <nav class="atalhos" aria-label="Categorias">
+      <a href="#hamburgueres">Hambúrgueres</a>
+      <a href="#sobremesas">Sobremesas</a>
+      <a href="#bebidas">Bebidas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="categoria" id="hamburgueres" aria-labelledby="hamburgueres-titulo">
+      <h2 id="hamburgueres-titulo">Hambúrgueres</h2>
+      <ul class="itens">
+        <li class="item tem-3d" id="x-classico">
+          <img class="foto" src="/cardapio/demo/fotos/x-classico.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="info">
+            <h3>X-Clássico</h3>
+            <p class="descricao">Pão brioche, carne de 150 g, queijo cheddar, alface e tomate.</p>
+            <p class="preco">R$ 29,90</p>
+            <button type="button" class="ver-3d" data-modelo="/cardapio/demo/3d/hamburguer.glb" data-poster="/cardapio/demo/fotos/x-classico.webp" data-nome="X-Clássico" data-medida="11,5 cm de largura e 8 cm de altura">
+              <svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa
+            </button>
+          </div>
+        </li>
+        <li class="item" id="x-bacon">
+          <div class="info">
+            <h3>X-Bacon</h3>
+            <p class="descricao">Pão brioche, carne de 150 g, queijo, bacon crocante e molho da casa.</p>
+            <p class="preco">R$ 34,90</p>
+          </div>
+        </li>
+        <li class="item" id="smash-duplo">
+          <div class="info">
+            <h3>Smash duplo</h3>
+            <p class="descricao">Dois smash de 90 g, queijo prato e cebola caramelizada.</p>
+            <p class="preco">R$ 32,00</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="sobremesas" aria-labelledby="sobremesas-titulo">
+      <h2 id="sobremesas-titulo">Sobremesas</h2>
+      <ul class="itens">
+        <li class="item tem-3d" id="acai-500">
+          <img class="foto" src="/cardapio/demo/fotos/acai-500.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="info">
+            <h3>Açaí de 500 ml</h3>
+            <p class="descricao">Açaí cremoso com granola e banana.</p>
+            <p class="preco">R$ 22,00</p>
+            <button type="button" class="ver-3d" data-modelo="/cardapio/demo/3d/acai.glb" data-poster="/cardapio/demo/fotos/acai-500.webp" data-nome="Açaí de 500 ml" data-medida="copo de 12 cm de altura">
+              <svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa
+            </button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="bebidas" aria-labelledby="bebidas-titulo">
+      <h2 id="bebidas-titulo">Bebidas</h2>
+      <ul class="itens">
+        <li class="item" id="refri-lata">
+          <div class="info">
+            <h3>Refrigerante lata</h3>
+            <p class="descricao">350 ml.</p>
+            <p class="preco">R$ 7,00</p>
+          </div>
+        </li>
+        <li class="item" id="suco">
+          <div class="info">
+            <h3>Suco natural</h3>
+            <p class="descricao">Copo de 400 ml. Pergunte os sabores do dia.</p>
+            <p class="preco">R$ 10,00</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="aviso">Faça o seu pedido com o garçom.</p>
+    <p class="credito">Cardápio feito pela <a href="https://megora.com.br">Megora</a></p>
+  </footer>
+
+  <dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+    <div class="visor-topo">
+      <h2 id="visor-titulo"></h2>
+      <button type="button" class="fechar" id="visor-fechar" aria-label="Fechar">
+        <svg aria-hidden="true"><use href="#i-fechar"/></svg>
+      </button>
+    </div>
+    <div class="palco" id="palco"></div>
+    <p class="estado" id="visor-estado" role="status"></p>
+    <p class="medida" id="visor-medida"></p>
+    <p class="dica" id="visor-dica" hidden></p>
+  </dialog>
+</body>
+</html>
