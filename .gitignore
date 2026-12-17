@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.log
+.DS_Store
+Thumbs.db
+# Modelos brutos (scan do KIRI, exemplos): pesados, ficam só no PC. Só o otimizado vai para public/.
+exemplos/
+brutos/
