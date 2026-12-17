@@ -1,0 +1,31 @@
+{
+  "name": "megora-cardapio",
+  "version": "0.1.0",
+  "description": "Cardápio digital com lanches em 3D na mesa (megora.com.br/cardapio)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "montar": "node scripts/montar.mjs",
+    "otimizar": "node scripts/otimizar.mjs",
+    "vendor": "node scripts/copiar-vendor.mjs",
+    "verificar": "node scripts/conferir.mjs",
+    "predeploy": "node scripts/conferir.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@google/model-viewer": "^4.4.0",
+    "draco3dgltf": "^1.5.9",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "three": "^0.183.2",
+    "wrangler": "^4.175.0"
+  }
+}

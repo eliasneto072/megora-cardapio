@@ -1,0 +1,74 @@
+{
+  "loja": "demo",
+  "indexar": false,
+  "nome": "Hamburgueria Exemplo",
+  "cidade": "Campina Grande - PB",
+  "chamada": "Toque em um lanche com o selo Ver na mesa para ver o tamanho de verdade, em cima da sua mesa.",
+  "aviso": "Faça o seu pedido com o garçom.",
+  "cores": {
+    "fundo": "#15110e",
+    "cartao": "#221b16",
+    "texto": "#f7efe5",
+    "suave": "#c9b8a6",
+    "destaque": "#f3a73b"
+  },
+  "categorias": [
+    {
+      "nome": "Hambúrgueres",
+      "itens": [
+        {
+          "id": "x-classico",
+          "nome": "X-Clássico",
+          "descricao": "Pão brioche, carne de 150 g, queijo cheddar, alface e tomate.",
+          "preco": 29.9,
+          "foto": "fotos/x-classico.webp",
+          "modelo": "3d/hamburguer.glb",
+          "medida": "11,5 cm de largura e 8 cm de altura"
+        },
+        {
+          "id": "x-bacon",
+          "nome": "X-Bacon",
+          "descricao": "Pão brioche, carne de 150 g, queijo, bacon crocante e molho da casa.",
+          "preco": 34.9
+        },
+        {
+          "id": "smash-duplo",
+          "nome": "Smash duplo",
+          "descricao": "Dois smash de 90 g, queijo prato e cebola caramelizada.",
+          "preco": 32
+        }
+      ]
+    },
+    {
+      "nome": "Sobremesas",
+      "itens": [
+        {
+          "id": "acai-500",
+          "nome": "Açaí de 500 ml",
+          "descricao": "Açaí cremoso com granola e banana.",
+          "preco": 22,
+          "foto": "fotos/acai-500.webp",
+          "modelo": "3d/acai.glb",
+          "medida": "copo de 12 cm de altura"
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "id": "refri-lata",
+          "nome": "Refrigerante lata",
+          "descricao": "350 ml.",
+          "preco": 7
+        },
+        {
+          "id": "suco",
+          "nome": "Suco natural",
+          "descricao": "Copo de 400 ml. Pergunte os sabores do dia.",
+          "preco": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Confere a configuração, as páginas e os modelos 3D do cardápio em todo push na main e em todo
+# pull request. Não fala com a Cloudflare.
+name: Verificar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verificar

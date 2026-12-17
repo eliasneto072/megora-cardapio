@@ -1,0 +1,30 @@
+# Cabeçalhos do cardápio (Workers Static Assets lê este arquivo).
+#
+# Regra de segurança (CSP) fechada, como a do cartão: só arquivos da própria Megora, nada de
+# script ou estilo dentro do HTML. Quatro liberações, todas para o 3D:
+#   - style-src 'sha256-...': o bloco de estilo que vem dentro do próprio model-viewer (só ele, pela
+#     "impressão digital"; muda quando o model-viewer muda, e a conferência avisa o valor novo);
+#   - script-src 'wasm-unsafe-eval': o decodificador Draco (que descomprime o modelo) é WebAssembly;
+#   - worker-src blob:: o model-viewer roda esse decodificador num "worker" criado na hora;
+#   - img-src/connect-src blob: e data:: as texturas do modelo e o arquivo do iPhone (USDZ),
+#     gerados no próprio celular.
+# Permissions-Policy: sem microfone nem localização; xr-spatial-tracking deixa o Chrome do Android
+# abrir o Ver na mesa (WebXR). A câmera não é bloqueada porque a realidade aumentada usa ela.
+/cardapio/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: microphone=(), geolocation=(), xr-spatial-tracking=(self)
+  Content-Security-Policy: default-src 'none'; img-src 'self' blob: data:; style-src 'self' 'sha256-PXtZZkJMMyc18o/DN1ZEFOJ2qEGq95IQbVaJFMOXOb0='; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+# Os modelos 3D mudam pouco, mas mudam (lanche refeito): o celular guarda por 1 dia.
+/cardapio/*.glb
+  Cache-Control: public, max-age=86400
+  Content-Type: model/gltf-binary
+
+/cardapio/*.usdz
+  Cache-Control: public, max-age=86400
+  Content-Type: model/vnd.usdz+zip
+
+# O model-viewer e o Draco só mudam quando atualizamos a versão (npm run vendor).
+/cardapio/vendor/*
+  Cache-Control: public, max-age=604800
