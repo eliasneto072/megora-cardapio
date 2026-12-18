@@ -245,7 +245,9 @@
     // Fecha depois da meia-noite (ex.: 18:00 às 01:00)
     const aberto = fecha > abre ? m >= abre && m < fecha : m >= abre || m < fecha;
     const hora = (t) => t.replace(/:00$/, 'h').replace(':', 'h');
-    status.textContent = aberto ? `Aberto agora · até ${hora(status.dataset.fecha)}` : `Fechado agora · abre às ${hora(status.dataset.abre)}`;
+    // Fechado antes de abrir: abre hoje; fechado depois de fechar: abre amanhã.
+    const quando = m < abre ? 'hoje' : 'amanhã';
+    status.textContent = aberto ? `Aberto agora · até ${hora(status.dataset.fecha)}` : `Fechado agora · abre ${quando} às ${hora(status.dataset.abre)}`;
     status.classList.toggle('fechado', !aberto);
     status.hidden = false;
   }
