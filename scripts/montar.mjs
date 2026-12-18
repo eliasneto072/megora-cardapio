@@ -17,6 +17,12 @@ const pastaLojas = join(raiz, 'lojas');
 
 const esc = (texto) =>
   String(texto).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+// Tema da loja: "cores" é o tema que abre; "coresClaras" ou "coresEscuras" é o outro, no botão do topo.
+const temas = (d) => {
+  if (d.coresClaras) return { padrao: 'escuro', outro: 'claro', cores: d.coresClaras };
+  if (d.coresEscuras) return { padrao: 'claro', outro: 'escuro', cores: d.coresEscuras };
+  return null;
+};
 const reais = (valor) => 'R$ ' + valor.toFixed(2).replace('.', ',');
 const ancora = (texto) =>
   texto
@@ -35,9 +41,11 @@ export function conferirDados(dados, arquivo) {
   if (!dados.nome) problema('falta "nome"');
   for (const cor of ['fundo', 'cartao', 'texto', 'suave', 'destaque']) {
     if (!/^#[0-9a-fA-F]{6}$/.test(dados.cores?.[cor] ?? '')) problema(`cores.${cor} precisa ser uma cor como #f3a73b`);
-    if (dados.coresEscuras && !/^#[0-9a-fA-F]{6}$/.test(dados.coresEscuras[cor] ?? ''))
-      problema(`coresEscuras.${cor} precisa ser uma cor como #f3a73b`);
+    for (const outro of ['coresClaras', 'coresEscuras']) {
+      if (dados[outro] && !/^#[0-9a-fA-F]{6}$/.test(dados[outro][cor] ?? '')) problema(`${outro}.${cor} precisa ser uma cor como #f3a73b`);
+    }
   }
+  if (dados.coresClaras && dados.coresEscuras) problema('use só "coresClaras" (loja escura) ou só "coresEscuras" (loja clara), não os dois');
   const pastaLoja = join(raiz, 'public', 'cardapio', dados.loja ?? '');
   if (dados.logo && !/^fotos\/[a-z0-9-]+\.(webp|jpg|png)$/.test(dados.logo)) problema('o "logo" fica em fotos/ (webp, jpg ou png)');
   else if (dados.logo && !existsSync(join(pastaLoja, dados.logo))) problema(`logo "${dados.logo}" não existe em public/cardapio/${dados.loja}/`);
@@ -84,6 +92,7 @@ export function conferirDados(dados, arquivo) {
 }
 
 function pagina(d) {
+  const t = temas(d);
   const base = `/cardapio/${d.loja}`;
   const todosItens = d.categorias.flatMap((c) => c.itens);
   const porId = Object.fromEntries(todosItens.map((i) => [i.id, i]));
@@ -97,6 +106,7 @@ function pagina(d) {
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
     <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
     <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
     <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.3-4.9.3 1.6 1.1 2.6 2.2 3C11 8.6 11 5.6 12 3z"/></symbol>
   </svg>`;
 
@@ -200,12 +210,12 @@ function pagina(d) {
 
   return `<!doctype html>
 <!-- Página montada por scripts/montar.mjs a partir de lojas/${d.loja}.json. Não edite aqui: edite o arquivo de dados e rode npm run montar. -->
-<html lang="pt-BR">
+<html lang="pt-BR"${t ? ` data-tema="${t.padrao}"` : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="${d.cores.fundo}"${
-    d.coresEscuras ? ` data-claro="${d.cores.fundo}" data-escuro="${d.coresEscuras.fundo}"` : ''
+    t ? ` data-${t.padrao}="${d.cores.fundo}" data-${t.outro}="${t.cores.fundo}"` : ''
   }>
   <title>${esc(d.nome)} | Cardápio</title>
   <meta name="description" content="${esc(`Cardápio de ${d.nome}${d.cidade ? `, ${d.cidade}` : ''}.`)}">
@@ -213,17 +223,17 @@ function pagina(d) {
     d.fonte ? `\n  <link rel="preload" href="${base}/${d.fonte}" as="font" type="font/woff2" crossorigin>` : ''
   }
   <link rel="stylesheet" href="/cardapio/cardapio.css">${
-    d.coresEscuras ? '\n  <script src="/cardapio/tema.js"></script>' : ''
+    t ? '\n  <script src="/cardapio/tema.js"></script>' : ''
   }
   <link rel="stylesheet" href="${base}/loja.css">
   <script src="/cardapio/cardapio.js" defer></script>
 </head>
 <body class="loja-${d.loja}">${icones}
   <header class="topo${d.logo ? ' com-logo' : ''}">${
-    d.coresEscuras
-      ? `\n    <button type="button" class="trocar-tema" id="trocar-tema" aria-pressed="false">
+    t
+      ? `\n    <button type="button" class="trocar-tema" id="trocar-tema">
       <svg class="tema-lua" aria-hidden="true"><use href="#i-lua"/></svg><svg class="tema-sol" aria-hidden="true"><use href="#i-sol"/></svg>
-      <span class="so-leitor">Tema escuro</span>
+      <span class="so-leitor">Usar tema ${t.outro}</span>
     </button>`
       : ''
   }${
@@ -235,6 +245,16 @@ function pagina(d) {
     }
     </ul>${f ? `\n    <p class="status" id="status" data-abre="${esc(f.abre)}" data-fecha="${esc(f.fecha)}" hidden></p>` : ''}${
       d.chamada ? `\n    <p class="chamada">${esc(d.chamada)}</p>` : ''
+    }${
+      todosItens.length >= 15
+        ? `
+    <div class="busca" role="search">
+      <svg aria-hidden="true"><use href="#i-lupa"/></svg>
+      <label class="so-leitor" for="busca">Buscar no cardápio</label>
+      <input type="search" id="busca" placeholder="Buscar no cardápio" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="busca-limpar" id="busca-limpar" aria-label="Limpar a busca" hidden><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    </div>`
+        : ''
     }
   </header>
 
@@ -244,7 +264,9 @@ function pagina(d) {
     </div>
   </nav>
 
-  <main>${chamadaRA}${secaoDestaques}${secoes}
+  <main>${chamadaRA}${secaoDestaques}${secoes}${
+    todosItens.length >= 15 ? `\n    <p class="busca-vazia" id="busca-vazia" role="status"></p>` : ''
+  }
   </main>
 
   <footer class="rodape">${d.aviso ? `\n    <p class="aviso">${esc(d.aviso)}</p>` : ''}${insta ? `\n    <p>${insta}</p>` : ''}
@@ -288,6 +310,7 @@ function pagina(d) {
 
 // Cores da loja, mais o estilo próprio dela (lojas/<loja>.css), se tiver.
 const css = (d) => {
+  const t = temas(d);
   const extra = join(pastaLojas, `${d.loja}.css`);
   return `/* Cores de ${d.nome}. Montado por scripts/montar.mjs a partir de lojas/${d.loja}.json${
     existsSync(extra) ? ` e lojas/${d.loja}.css` : ''
@@ -299,16 +322,19 @@ const css = (d) => {
   --suave: ${d.cores.suave};
   --destaque: ${d.cores.destaque};
 }${
-    d.coresEscuras
+    t
       ? `
-/* Tema escuro, quando o cliente toca no botão da lua */
-:root[data-tema='escuro'] {
-  color-scheme: dark;
-  --fundo: ${d.coresEscuras.fundo};
-  --cartao: ${d.coresEscuras.cartao};
-  --texto: ${d.coresEscuras.texto};
-  --suave: ${d.coresEscuras.suave};
-  --destaque: ${d.coresEscuras.destaque};
+:root {
+  color-scheme: ${t.padrao === 'escuro' ? 'dark' : 'light'};
+}
+/* Tema ${t.outro}, quando o cliente toca no botão do topo */
+:root[data-tema='${t.outro}'] {
+  color-scheme: ${t.outro === 'escuro' ? 'dark' : 'light'};
+  --fundo: ${t.cores.fundo};
+  --cartao: ${t.cores.cartao};
+  --texto: ${t.cores.texto};
+  --suave: ${t.cores.suave};
+  --destaque: ${t.cores.destaque};
 }`
       : ''
   }

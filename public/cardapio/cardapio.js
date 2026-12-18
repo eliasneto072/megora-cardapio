@@ -211,7 +211,7 @@
       pedido = false;
       const limite = (document.querySelector('.atalhos')?.offsetHeight ?? 60) + 40;
       let ativa = null;
-      for (const s of secoes) if (s.getBoundingClientRect().top <= limite) ativa = s;
+      for (const s of secoes) if (!s.hidden && s.getBoundingClientRect().top <= limite) ativa = s;
       if (ativa) marcar(ativa.id);
       else if (atual) {
         atual = null;
@@ -251,7 +251,7 @@
   }
 })();
 
-// Botão de tema claro / escuro (só nas lojas com "coresEscuras"). A escolha fica guardada no celular.
+// Botão de tema claro / escuro (só nas lojas com os dois temas). A escolha fica guardada no celular.
 (() => {
   'use strict';
   const botao = document.getElementById('trocar-tema');
@@ -259,21 +259,65 @@
   const raiz = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
   const rotulo = botao.querySelector('.so-leitor');
-  const aplicar = (escuro) => {
-    if (escuro) raiz.dataset.tema = 'escuro';
-    else delete raiz.dataset.tema;
-    botao.setAttribute('aria-pressed', String(escuro));
-    rotulo.textContent = escuro ? 'Usar tema claro' : 'Usar tema escuro';
-    if (meta?.dataset.escuro) meta.content = escuro ? meta.dataset.escuro : meta.dataset.claro;
+  const aplicar = (tema) => {
+    raiz.dataset.tema = tema;
+    rotulo.textContent = tema === 'escuro' ? 'Usar tema claro' : 'Usar tema escuro';
+    if (meta?.dataset[tema]) meta.content = meta.dataset[tema];
   };
-  aplicar(raiz.dataset.tema === 'escuro');
+  aplicar(raiz.dataset.tema === 'escuro' ? 'escuro' : 'claro');
   botao.addEventListener('click', () => {
-    const escuro = raiz.dataset.tema !== 'escuro';
-    aplicar(escuro);
+    const tema = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro';
+    aplicar(tema);
     try {
-      localStorage.setItem('cardapio-tema', escuro ? 'escuro' : 'claro');
+      localStorage.setItem('cardapio-tema', tema);
     } catch {
       // Sem localStorage: troca só nesta visita.
     }
+  });
+})();
+
+// Busca: filtra os lanches pelo nome e pela descrição, sem acento e sem diferença de maiúscula.
+(() => {
+  'use strict';
+  const campo = document.getElementById('busca');
+  if (!campo) return;
+  const limpar = document.getElementById('busca-limpar');
+  const vazio = document.getElementById('busca-vazia');
+  const normal = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const itens = [...document.querySelectorAll('.categoria .item, .categoria .linha')].map((li) => ({ li, texto: normal(li.textContent) }));
+  const secoes = [...document.querySelectorAll('.categoria')];
+  const extras = [...document.querySelectorAll('.chamada-ra, .destaques')];
+
+  const filtrar = () => {
+    const termos = normal(campo.value).split(/\s+/).filter(Boolean);
+    const buscando = termos.length > 0;
+    document.body.classList.toggle('buscando', buscando);
+    limpar.hidden = !buscando;
+    for (const el of extras) el.hidden = buscando;
+    let achados = 0;
+    for (const { li, texto } of itens) {
+      const ok = termos.every((t) => texto.includes(t));
+      li.hidden = !ok;
+      if (ok) achados++;
+    }
+    for (const s of secoes) s.hidden = buscando && !s.querySelector('.item:not([hidden]), .linha:not([hidden])');
+    // Na barra de categorias ficam só as que têm resultado.
+    for (const link of document.querySelectorAll('.atalhos a')) {
+      link.hidden = document.getElementById(link.hash.slice(1))?.hidden ?? false;
+    }
+    dispatchEvent(new Event('scroll'));
+    vazio.textContent = buscando && !achados ? `Nada encontrado para "${campo.value.trim()}".` : '';
+  };
+
+  campo.addEventListener('input', filtrar);
+  // Ao começar a buscar, a lista sobe para logo abaixo do campo.
+  campo.addEventListener('focus', () => {
+    const topo = campo.getBoundingClientRect().top + scrollY - 12;
+    if (scrollY < topo) scrollTo({ top: topo, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  limpar.addEventListener('click', () => {
+    campo.value = '';
+    filtrar();
+    campo.focus();
   });
 })();
