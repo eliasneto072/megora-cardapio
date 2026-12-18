@@ -69,7 +69,7 @@ Copiar `lojas/demo.json` para `lojas/<loja>.json`, trocar `"loja"` (vira o ender
 
 Campos opcionais da loja: `"logo": "fotos/logo.webp"` (aparece redondo no topo), `"horario"` (texto), `"funcionamento": {"abre": "18:00", "fecha": "23:00"}` (mostra "Aberto agora"), `"instagram"` (só o perfil, sem @), `"destaques": ["id", …]` com `"destaquesTitulo"` (cartazes grandes no começo), `"fonte": "fontes/x.woff2"` (fonte própria, hospedada na Megora). No item: `"precoDe"` (preço antigo riscado, com o selo de desconto) e `"selo"` ("Novo", "Picante"…). Na categoria: `"descricao"` e `"estilo": "compacto"` (uma linha por item, para bebidas e molhos). Estilo próprio da loja: `lojas/<loja>.css`, que o `npm run montar` junta no `loja.css` dela.
 
-Lojas no ar: `demo` (exemplo) e `fireburguer` (Fire Burguer, Alagoa Grande, ainda com `"indexar": false` e o lanche de teste no Fire Bacon até o scan real).
+Lojas no ar: `demo` (exemplo) e `fireburguer` (Fire Burguer, Alagoa Grande, ainda com `"indexar": false`; o Fire Bacon já é o scan real do KIRI).
 ---
 
 ## Publicar (no PC do Elias)
