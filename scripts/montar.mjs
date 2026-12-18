@@ -62,51 +62,135 @@ export function conferirDados(dados, arquivo) {
         problema(`${quem}: "precoDe" (o preço antigo, riscado) precisa ser um número maior que "preco"`);
     }
   }
+  const ids2 = new Set((dados.categorias ?? []).flatMap((c) => (c.itens ?? []).map((i) => i.id)));
+  for (const id of dados.destaques ?? []) {
+    if (!ids2.has(id)) problema(`destaques: o item "${id}" não existe`);
+    const it = (dados.categorias ?? []).flatMap((c) => c.itens ?? []).find((i) => i.id === id);
+    if (it && !it.foto) problema(`destaques: o item "${id}" precisa de foto`);
+  }
+  const f = dados.funcionamento;
+  if (f && !(/^\d\d:\d\d$/.test(f.abre ?? '') && /^\d\d:\d\d$/.test(f.fecha ?? ''))) problema('funcionamento precisa de "abre" e "fecha" no formato 18:00');
+  if (dados.instagram && !/^[A-Za-z0-9._]+$/.test(dados.instagram)) problema('"instagram" é só o nome do perfil, sem @');
+  if (dados.fonte && !/^fontes\/[a-z0-9-]+\.woff2$/.test(dados.fonte)) problema('a "fonte" fica em fontes/ e termina em .woff2');
+  else if (dados.fonte && !existsSync(join(pastaLoja, dados.fonte))) problema(`fonte "${dados.fonte}" não existe em public/cardapio/${dados.loja}/`);
+  for (const cat of dados.categorias ?? []) {
+    if (cat.estilo && cat.estilo !== 'compacto') problema(`categoria "${cat.nome}": "estilo" só pode ser "compacto"`);
+  }
   return p;
 }
 
 function pagina(d) {
   const base = `/cardapio/${d.loja}`;
+  const todosItens = d.categorias.flatMap((c) => c.itens);
+  const porId = Object.fromEntries(todosItens.map((i) => [i.id, i]));
+  const desconto = (i) => (i.precoDe ? Math.round((1 - i.preco / i.precoDe) * 100) : 0);
   const icones = `
   <svg class="icones" aria-hidden="true" focusable="false">
     <symbol id="i-mesa" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
     <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.3-4.9.3 1.6 1.1 2.6 2.2 3C11 8.6 11 5.6 12 3z"/></symbol>
   </svg>`;
+
+  // Selos do item: o da loja ("Mais pedido", "Picante"…) e o desconto, quando tem preço riscado.
+  const selos = (i) => {
+    const s = [];
+    if (desconto(i)) s.push(`<span class="selo selo-promo">-${desconto(i)}%</span>`);
+    if (i.selo) s.push(`<span class="selo">${esc(i.selo)}</span>`);
+    return s.join('');
+  };
+  const preco = (i) =>
+    `${i.precoDe ? `<s class="preco-de"><span class="so-leitor">de </span>${reais(i.precoDe)}</s> <span class="so-leitor">por </span>` : ''}${reais(i.preco)}`;
+  const botao3d = (i, classe = 'ver-3d') =>
+    `<button type="button" class="${classe}" data-modelo="${base}/${i.modelo}"${i.usdz ? ` data-ios="${base}/${i.usdz}"` : ''}${
+      i.foto ? ` data-poster="${base}/${i.foto}"` : ''
+    } data-nome="${esc(i.nome)}" data-medida="${esc(i.medida)}"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa</button>`;
+
+  const item = (i) => {
+    const foto = i.foto
+      ? `
+          <div class="moldura">
+            <img class="foto" src="${base}/${i.foto}" alt="" width="360" height="360" loading="lazy" decoding="async">${
+              i.modelo ? '\n            <span class="selo-3d" aria-hidden="true">3D</span>' : ''
+            }
+          </div>`
+      : '';
+    return `
+        <li class="item${i.foto ? '' : ' sem-foto'}${i.modelo ? ' tem-3d' : ''}" id="${i.id}">${foto}
+          <div class="info">${selos(i) ? `\n            <p class="selos">${selos(i)}</p>` : ''}
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">${esc(i.nome)}</button></h3>${
+              i.descricao ? `\n            <p class="descricao">${esc(i.descricao)}</p>` : ''
+            }
+            <div class="rodape-item">
+              <p class="preco">${preco(i)}</p>${i.modelo ? `\n              ${botao3d(i)}` : ''}
+            </div>
+          </div>
+        </li>`;
+  };
+
+  const compacto = (i) => `
+        <li class="linha" id="${i.id}">
+          <span class="linha-nome">${esc(i.nome)}${i.descricao ? ` <small>${esc(i.descricao)}</small>` : ''}</span>
+          <span class="linha-preco">${preco(i)}</span>
+        </li>`;
+
+  const destaques = (d.destaques ?? []).map((id) => porId[id]);
+  const secaoDestaques = destaques.length
+    ? `
+    <section class="destaques" aria-labelledby="destaques-titulo">
+      <h2 id="destaques-titulo" class="titulo-secao"><svg aria-hidden="true"><use href="#i-fogo"/></svg> ${esc(d.destaquesTitulo ?? 'Destaques')}</h2>
+      <ul class="carrossel">${destaques
+        .map(
+          (i) => `
+        <li>
+          <button type="button" class="cartaz" data-item="${i.id}" aria-haspopup="dialog">
+            <img src="${base}/${i.foto}" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">${selos(i) ? `\n              <span class="selos">${selos(i)}</span>` : ''}
+              <span class="cartaz-nome">${esc(i.nome)}</span>
+              <span class="cartaz-preco">${preco(i)}</span>
+            </span>${i.modelo ? '\n            <span class="selo-3d" aria-hidden="true">3D</span>' : ''}
+          </button>
+        </li>`,
+        )
+        .join('')}
+      </ul>
+    </section>`
+    : '';
+
+  // Chamada para a realidade aumentada: o primeiro lanche com 3D.
+  const com3d = todosItens.find((i) => i.modelo);
+  const chamadaRA = com3d
+    ? `
+    <aside class="chamada-ra">
+      <div class="chamada-ra-texto">
+        <p class="chamada-ra-titulo">Veja o ${esc(com3d.nome)} na sua mesa</p>
+        <p>Em tamanho real, pela câmera do celular. Sem baixar nada.</p>
+      </div>
+      ${botao3d(com3d, 'ver-3d ver-3d-grande')}
+    </aside>`
+    : '';
+
   const nav = d.categorias.map((c) => `<a href="#${ancora(c.nome)}">${esc(c.nome)}</a>`).join('\n      ');
   const secoes = d.categorias
     .map((c) => {
-      const itens = c.itens
-        .map((i) => {
-          const foto = i.foto
-            ? `\n          <img class="foto" src="${base}/${i.foto}" alt="" width="600" height="600" loading="lazy" decoding="async">`
-            : '';
-          const ver = i.modelo
-            ? `
-            <button type="button" class="ver-3d" data-modelo="${base}/${i.modelo}"${i.usdz ? ` data-ios="${base}/${i.usdz}"` : ''}${
-                i.foto ? ` data-poster="${base}/${i.foto}"` : ''
-              } data-nome="${esc(i.nome)}" data-medida="${esc(i.medida)}">
-              <svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa
-            </button>`
-            : '';
-          return `
-        <li class="item${i.modelo ? ' tem-3d' : ''}" id="${i.id}">${foto}
-          <div class="info">
-            <h3>${esc(i.nome)}</h3>${i.descricao ? `\n            <p class="descricao">${esc(i.descricao)}</p>` : ''}
-            <p class="preco">${
-              i.precoDe ? `<s class="preco-de">${reais(i.precoDe)}</s> ` : ''
-            }${reais(i.preco)}</p>${ver}
-          </div>
-        </li>`;
-        })
-        .join('');
+      const comp = c.estilo === 'compacto';
       return `
-    <section class="categoria" id="${ancora(c.nome)}" aria-labelledby="${ancora(c.nome)}-titulo">
-      <h2 id="${ancora(c.nome)}-titulo">${esc(c.nome)}</h2>
-      <ul class="itens">${itens}
+    <section class="categoria${comp ? ' compacta' : ''}" id="${ancora(c.nome)}" aria-labelledby="${ancora(c.nome)}-titulo">
+      <h2 id="${ancora(c.nome)}-titulo" class="titulo-secao">${esc(c.nome)}</h2>${
+        c.descricao ? `\n      <p class="categoria-descricao">${esc(c.descricao)}</p>` : ''
+      }
+      <ul class="${comp ? 'linhas' : 'itens'}">${c.itens.map(comp ? compacto : item).join('')}
       </ul>
     </section>`;
     })
     .join('\n');
+
+  const f = d.funcionamento;
+  const insta = d.instagram
+    ? `<a class="insta" href="https://www.instagram.com/${esc(d.instagram)}/" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg> @${esc(d.instagram)}</a>`
+    : '';
 
   return `<!doctype html>
 <!-- Página montada por scripts/montar.mjs a partir de lojas/${d.loja}.json. Não edite aqui: edite o arquivo de dados e rode npm run montar. -->
@@ -117,29 +201,55 @@ function pagina(d) {
   <meta name="theme-color" content="${d.cores.fundo}">
   <title>${esc(d.nome)} | Cardápio</title>
   <meta name="description" content="${esc(`Cardápio de ${d.nome}${d.cidade ? `, ${d.cidade}` : ''}.`)}">
-  <link rel="canonical" href="https://megora.com.br${base}">${d.indexar === false ? '\n  <meta name="robots" content="noindex">' : ''}
+  <link rel="canonical" href="https://megora.com.br${base}">${d.indexar === false ? '\n  <meta name="robots" content="noindex">' : ''}${
+    d.fonte ? `\n  <link rel="preload" href="${base}/${d.fonte}" as="font" type="font/woff2" crossorigin>` : ''
+  }
   <link rel="stylesheet" href="/cardapio/cardapio.css">
   <link rel="stylesheet" href="${base}/loja.css">
   <script src="/cardapio/cardapio.js" defer></script>
 </head>
-<body>${icones}
+<body class="loja-${d.loja}">${icones}
   <header class="topo${d.logo ? ' com-logo' : ''}">${
     d.logo ? `\n    <img class="logo" src="${base}/${d.logo}" alt="" width="320" height="320">` : ''
   }
-    <h1>${esc(d.nome)}</h1>${d.cidade ? `\n    <p class="cidade">${esc(d.cidade)}</p>` : ''}${
-    d.horario ? `\n    <p class="horario">${esc(d.horario)}</p>` : ''
-  }${d.chamada ? `\n    <p class="chamada">${esc(d.chamada)}</p>` : ''}
-    <nav class="atalhos" aria-label="Categorias">
-      ${nav}
-    </nav>
+    <h1>${esc(d.nome)}</h1>
+    <ul class="dados">${d.cidade ? `\n      <li><svg aria-hidden="true"><use href="#i-local"/></svg> ${esc(d.cidade)}</li>` : ''}${
+      d.horario ? `\n      <li><svg aria-hidden="true"><use href="#i-relogio"/></svg> ${esc(d.horario)}</li>` : ''
+    }
+    </ul>${f ? `\n    <p class="status" id="status" data-abre="${esc(f.abre)}" data-fecha="${esc(f.fecha)}" hidden></p>` : ''}${
+      d.chamada ? `\n    <p class="chamada">${esc(d.chamada)}</p>` : ''
+    }
   </header>
 
-  <main>${secoes}
+  <nav class="atalhos" aria-label="Categorias">
+    <div class="atalhos-trilho">
+      ${nav}
+    </div>
+  </nav>
+
+  <main>${chamadaRA}${secaoDestaques}${secoes}
   </main>
 
-  <footer class="rodape">${d.aviso ? `\n    <p class="aviso">${esc(d.aviso)}</p>` : ''}
+  <footer class="rodape">${d.aviso ? `\n    <p class="aviso">${esc(d.aviso)}</p>` : ''}${insta ? `\n    <p>${insta}</p>` : ''}
     <p class="credito">Cardápio feito pela <a href="https://megora.com.br">Megora</a></p>
   </footer>
+
+  <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-nome">
+    <button type="button" class="fechar" id="detalhe-fechar" aria-label="Fechar">
+      <svg aria-hidden="true"><use href="#i-fechar"/></svg>
+    </button>
+    <img class="detalhe-foto" id="detalhe-foto" alt="" width="360" height="360" hidden>
+    <div class="detalhe-corpo">
+      <p class="selos" id="detalhe-selos"></p>
+      <h2 id="detalhe-nome"></h2>
+      <p class="detalhe-descricao" id="detalhe-descricao"></p>
+      <div class="rodape-item">
+        <p class="preco" id="detalhe-preco"></p>
+        <div id="detalhe-acao"></div>
+      </div>
+      ${d.aviso ? `<p class="detalhe-aviso">${esc(d.aviso)}</p>` : ''}
+    </div>
+  </dialog>
 
   <dialog class="visor" id="visor" aria-labelledby="visor-titulo">
     <div class="visor-topo">
@@ -158,7 +268,12 @@ function pagina(d) {
 `;
 }
 
-const css = (d) => `/* Cores de ${d.nome}. Montado por scripts/montar.mjs a partir de lojas/${d.loja}.json. */
+// Cores da loja, mais o estilo próprio dela (lojas/<loja>.css), se tiver.
+const css = (d) => {
+  const extra = join(pastaLojas, `${d.loja}.css`);
+  return `/* Cores de ${d.nome}. Montado por scripts/montar.mjs a partir de lojas/${d.loja}.json${
+    existsSync(extra) ? ` e lojas/${d.loja}.css` : ''
+  }. */
 :root {
   --fundo: ${d.cores.fundo};
   --cartao: ${d.cores.cartao};
@@ -166,7 +281,8 @@ const css = (d) => `/* Cores de ${d.nome}. Montado por scripts/montar.mjs a part
   --suave: ${d.cores.suave};
   --destaque: ${d.cores.destaque};
 }
-`;
+${existsSync(extra) ? '\n' + readFileSync(extra, 'utf8') : ''}`;
+};
 
 // Devolve { caminho relativo à raiz: conteúdo } de todas as lojas (ou só das pedidas).
 export function montar(somente = []) {
