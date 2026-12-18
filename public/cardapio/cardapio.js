@@ -132,3 +132,119 @@
   // Quem volta do Scene Viewer sem conseguir abrir chega com este final no endereço.
   if (location.hash === '#model-viewer-no-ar-fallback') history.replaceState(null, '', location.pathname);
 })();
+
+// Detalhe do lanche, categoria ativa na barra e "Aberto agora".
+(() => {
+  'use strict';
+
+  // Detalhe: toque no lanche (ou num cartaz dos mais pedidos) abre a foto grande e a descrição inteira.
+  const detalhe = document.getElementById('detalhe');
+  if (detalhe) {
+    const foto = document.getElementById('detalhe-foto');
+    const selos = document.getElementById('detalhe-selos');
+    const nome = document.getElementById('detalhe-nome');
+    const descricao = document.getElementById('detalhe-descricao');
+    const preco = document.getElementById('detalhe-preco');
+    const baseEl = document.getElementById('detalhe-base');
+    const acao = document.getElementById('detalhe-acao');
+
+    const abrirDetalhe = (li) => {
+      const img = li.querySelector('.foto');
+      foto.hidden = !img;
+      if (img) foto.src = img.src;
+      const s = li.querySelector('.selos');
+      selos.replaceChildren(...(s ? [...s.children].map((n) => n.cloneNode(true)) : []));
+      selos.hidden = !s;
+      nome.textContent = li.querySelector('h3').textContent;
+      const d = li.querySelector('.descricao');
+      descricao.textContent = d ? d.textContent : '';
+      descricao.hidden = !d;
+      // O que vale para a categoria toda (pão, peso da carne) também aparece no detalhe.
+      const base = li.closest('.categoria')?.querySelector('.categoria-descricao');
+      baseEl.textContent = base ? base.textContent : '';
+      baseEl.hidden = !base;
+      preco.innerHTML = li.querySelector('.preco').innerHTML;
+      const b = li.querySelector('.ver-3d');
+      acao.replaceChildren(...(b ? [b.cloneNode(true)] : []));
+      detalhe.showModal();
+      detalhe.scrollTop = 0;
+    };
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.ver-3d')) return;
+      const abrir = e.target.closest('.abrir');
+      if (abrir) return abrirDetalhe(abrir.closest('.item'));
+      const cartaz = e.target.closest('.cartaz');
+      if (cartaz) {
+        const li = document.getElementById(cartaz.dataset.item);
+        if (li) abrirDetalhe(li);
+      }
+    });
+    document.getElementById('detalhe-fechar').addEventListener('click', () => detalhe.close());
+    detalhe.addEventListener('click', (e) => {
+      if (e.target === detalhe) detalhe.close();
+    });
+  }
+
+  // Barra de categorias: marca a categoria que está na tela e rola o botão dela para aparecer.
+  const links = [...document.querySelectorAll('.atalhos a')];
+  const secoes = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  if (secoes.length) {
+    let atual;
+    const marcar = (id) => {
+      if (id === atual) return;
+      atual = id;
+      for (const a of links) {
+        const ativo = a.hash === `#${id}`;
+        a.setAttribute('aria-current', String(ativo));
+        if (ativo) {
+          const trilho = a.parentElement;
+          trilho.scrollTo({ left: a.offsetLeft - trilho.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+        }
+      }
+    };
+    // A categoria ativa é a última cujo título já passou da barra.
+    let pedido = false;
+    const conferir = () => {
+      pedido = false;
+      const limite = (document.querySelector('.atalhos')?.offsetHeight ?? 60) + 40;
+      let ativa = null;
+      for (const s of secoes) if (s.getBoundingClientRect().top <= limite) ativa = s;
+      if (ativa) marcar(ativa.id);
+      else if (atual) {
+        atual = null;
+        for (const a of links) a.setAttribute('aria-current', 'false');
+      }
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!pedido) {
+          pedido = true;
+          requestAnimationFrame(conferir);
+        }
+      },
+      { passive: true },
+    );
+    conferir();
+  }
+
+  // "Aberto agora": pelo relógio do celular, com o horário da loja.
+  const status = document.getElementById('status');
+  if (status) {
+    const min = (h) => {
+      const [a, b] = h.split(':').map(Number);
+      return a * 60 + b;
+    };
+    const abre = min(status.dataset.abre);
+    const fecha = min(status.dataset.fecha);
+    const agora = new Date();
+    const m = agora.getHours() * 60 + agora.getMinutes();
+    // Fecha depois da meia-noite (ex.: 18:00 às 01:00)
+    const aberto = fecha > abre ? m >= abre && m < fecha : m >= abre || m < fecha;
+    const hora = (t) => t.replace(/:00$/, 'h').replace(':', 'h');
+    status.textContent = aberto ? `Aberto agora · até ${hora(status.dataset.fecha)}` : `Fechado agora · abre às ${hora(status.dataset.abre)}`;
+    status.classList.toggle('fechado', !aberto);
+    status.hidden = false;
+  }
+})();

@@ -9,22 +9,33 @@
   <meta name="description" content="Cardápio de Fire Burguer, Alagoa Grande - PB.">
   <link rel="canonical" href="https://megora.com.br/cardapio/fireburguer">
   <meta name="robots" content="noindex">
+  <link rel="preload" href="/cardapio/fireburguer/fontes/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/cardapio/cardapio.css">
   <link rel="stylesheet" href="/cardapio/fireburguer/loja.css">
   <script src="/cardapio/cardapio.js" defer></script>
 </head>
-<body>
+<body class="loja-fireburguer">
   <svg class="icones" aria-hidden="true" focusable="false">
     <symbol id="i-mesa" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
     <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.3-4.9.3 1.6 1.1 2.6 2.2 3C11 8.6 11 5.6 12 3z"/></symbol>
   </svg>
   <header class="topo com-logo">
     <img class="logo" src="/cardapio/fireburguer/fotos/logo.webp" alt="" width="320" height="320">
     <h1>Fire Burguer</h1>
-    <p class="cidade">Alagoa Grande - PB</p>
-    <p class="horario">Todos os dias, das 18h às 23h</p>
-    <p class="chamada">O sabor que acende sua fome! 🔥 Toque em Ver na mesa para ver o lanche no tamanho de verdade, em cima da sua mesa.</p>
-    <nav class="atalhos" aria-label="Categorias">
+    <ul class="dados">
+      <li><svg aria-hidden="true"><use href="#i-local"/></svg> Alagoa Grande - PB</li>
+      <li><svg aria-hidden="true"><use href="#i-relogio"/></svg> Todos os dias, das 18h às 23h</li>
+    </ul>
+    <p class="status" id="status" data-abre="18:00" data-fecha="23:00" hidden></p>
+    <p class="chamada">O sabor que acende sua fome. Toque num lanche para ver os detalhes.</p>
+  </header>
+
+  <nav class="atalhos" aria-label="Categorias">
+    <div class="atalhos-trilho">
       <a href="#especiais-da-casa">Especiais da casa</a>
       <a href="#tradicionais-fire">Tradicionais Fire</a>
       <a href="#promocoes">Promoções</a>
@@ -34,545 +45,632 @@
       <a href="#bebidas">Bebidas</a>
       <a href="#sucos">Sucos</a>
       <a href="#molhos-e-geleias">Molhos e geleias</a>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
   <main>
+    <aside class="chamada-ra">
+      <div class="chamada-ra-texto">
+        <p class="chamada-ra-titulo">Veja o Fire Bacon na sua mesa</p>
+        <p>Em tamanho real, pela câmera do celular. Sem baixar nada.</p>
+      </div>
+      <button type="button" class="ver-3d ver-3d-grande" data-modelo="/cardapio/fireburguer/3d/fire-bacon.glb" data-poster="/cardapio/fireburguer/fotos/fire-bacon.webp" data-nome="Fire Bacon" data-medida="cerca de 12 cm de largura"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa</button>
+    </aside>
+    <section class="destaques" aria-labelledby="destaques-titulo">
+      <h2 id="destaques-titulo" class="titulo-secao"><svg aria-hidden="true"><use href="#i-fogo"/></svg> Destaques da casa</h2>
+      <ul class="carrossel">
+        <li>
+          <button type="button" class="cartaz" data-item="fire-bacon" aria-haspopup="dialog">
+            <img src="/cardapio/fireburguer/fotos/fire-bacon.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="cartaz-nome">Fire Bacon</span>
+              <span class="cartaz-preco">R$ 14,00</span>
+            </span>
+            <span class="selo-3d" aria-hidden="true">3D</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="cartaz" data-item="costela" aria-haspopup="dialog">
+            <img src="/cardapio/fireburguer/fotos/costela.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="cartaz-nome">Costela</span>
+              <span class="cartaz-preco">R$ 23,00</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="cartaz" data-item="reinado" aria-haspopup="dialog">
+            <img src="/cardapio/fireburguer/fotos/reinado.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="selos"><span class="selo selo-promo">-25%</span></span>
+              <span class="cartaz-nome">Reinado</span>
+              <span class="cartaz-preco"><s class="preco-de"><span class="so-leitor">de </span>R$ 20,00</s> <span class="so-leitor">por </span>R$ 14,99</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="cartaz" data-item="fire-sweet" aria-haspopup="dialog">
+            <img src="/cardapio/fireburguer/fotos/fire-sweet.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="selos"><span class="selo">Novo</span></span>
+              <span class="cartaz-nome">Fire Sweet</span>
+              <span class="cartaz-preco">R$ 23,99</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="cartaz" data-item="cupim" aria-haspopup="dialog">
+            <img src="/cardapio/fireburguer/fotos/cupim.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="cartaz-nome">Cupim</span>
+              <span class="cartaz-preco">R$ 25,00</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="cartaz" data-item="super-fire" aria-haspopup="dialog">
+            <img src="/cardapio/fireburguer/fotos/super-fire.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="cartaz-nome">Super Fire</span>
+              <span class="cartaz-preco">R$ 21,00</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
     <section class="categoria" id="especiais-da-casa" aria-labelledby="especiais-da-casa-titulo">
-      <h2 id="especiais-da-casa-titulo">Especiais da casa</h2>
+      <h2 id="especiais-da-casa-titulo" class="titulo-secao">Especiais da casa</h2>
+      <p class="categoria-descricao">No pão brioche amanteigado, com hambúrguer artesanal de 150 g (o Toscano leva linguiça toscana no lugar).</p>
       <ul class="itens">
         <li class="item" id="cupim">
-          <img class="foto" src="/cardapio/fireburguer/fotos/cupim.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/cupim.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Cupim</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 150 g, cupim desfiado, maionese grill e geleia à sua escolha: abacaxi com pimenta, cebola caramelizada ou pimenta vermelha.</p>
-            <p class="preco">R$ 25,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Cupim</button></h3>
+            <p class="descricao">Cupim desfiado, maionese grill e geleia à sua escolha: abacaxi com pimenta, cebola caramelizada ou pimenta vermelha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 25,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="toscano">
-          <img class="foto" src="/cardapio/fireburguer/fotos/toscano.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/toscano.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Toscano</h3>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Toscano</button></h3>
             <p class="descricao">Pão brioche amanteigado, linguiça toscana, cream cheese, queijo coalho, maionese caseira e salada fresca.</p>
-            <p class="preco">R$ 17,00</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 17,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="costela">
-          <img class="foto" src="/cardapio/fireburguer/fotos/costela.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/costela.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Costela</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 150 g, muçarela, costela desfiada, barbecue, bacon fatiado, cebola roxa e maionese caseira.</p>
-            <p class="preco">R$ 23,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Costela</button></h3>
+            <p class="descricao">Muçarela, costela desfiada, barbecue, bacon fatiado, cebola roxa e maionese caseira.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 23,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="reinado">
-          <img class="foto" src="/cardapio/fireburguer/fotos/reinado.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/reinado.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Reinado</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 150 g, queijo do reino, bacon fatiado, cream cheese, cebola caramelizada e maionese caseira.</p>
-            <p class="preco"><s class="preco-de">R$ 20,00</s> R$ 14,99</p>
+            <p class="selos"><span class="selo selo-promo">-25%</span></p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Reinado</button></h3>
+            <p class="descricao">Queijo do reino, bacon fatiado, cream cheese, cebola caramelizada e maionese caseira.</p>
+            <div class="rodape-item">
+              <p class="preco"><s class="preco-de"><span class="so-leitor">de </span>R$ 20,00</s> <span class="so-leitor">por </span>R$ 14,99</p>
+            </div>
           </div>
         </li>
         <li class="item" id="fire-gouda">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-gouda.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-gouda.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Gouda</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 150 g, cheddar, 4 almofadinhas de queijo gouda e molho especial sweet chili de goiabada.</p>
-            <p class="preco">R$ 19,99</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Gouda</button></h3>
+            <p class="descricao">Cheddar, 4 almofadinhas de queijo gouda e molho especial sweet chili de goiabada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 19,99</p>
+            </div>
           </div>
         </li>
         <li class="item" id="fire-sweet">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-sweet.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-sweet.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Sweet</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 150 g, muçarela, bacon fatiado, doce de leite e chuva de parmesão.</p>
-            <p class="preco">R$ 23,99</p>
+            <p class="selos"><span class="selo">Novo</span></p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Sweet</button></h3>
+            <p class="descricao">Muçarela, bacon fatiado, doce de leite e chuva de parmesão.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 23,99</p>
+            </div>
           </div>
         </li>
       </ul>
     </section>
 
     <section class="categoria" id="tradicionais-fire" aria-labelledby="tradicionais-fire-titulo">
-      <h2 id="tradicionais-fire-titulo">Tradicionais Fire</h2>
+      <h2 id="tradicionais-fire-titulo" class="titulo-secao">Tradicionais Fire</h2>
+      <p class="categoria-descricao">No pão brioche amanteigado, com hambúrguer artesanal de 100 g (o Fire Simples leva hambúrguer industrializado).</p>
       <ul class="itens">
         <li class="item" id="fire-classico">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-classico.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-classico.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Clássico</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, maionese verde e salada fresca à sua escolha.</p>
-            <p class="preco">R$ 12,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Clássico</button></h3>
+            <p class="descricao">Cheddar, maionese verde e salada fresca à sua escolha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 12,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="fire-picante">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-picante.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-picante.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Picante</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, cebola crispy, molho especial picante e salada.</p>
-            <p class="preco">R$ 13,00</p>
+            <p class="selos"><span class="selo">Picante</span></p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Picante</button></h3>
+            <p class="descricao">Cheddar, cebola crispy, molho especial picante e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 13,00</p>
+            </div>
           </div>
         </li>
         <li class="item tem-3d" id="fire-bacon">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-bacon.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-bacon.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="selo-3d" aria-hidden="true">3D</span>
+          </div>
           <div class="info">
-            <h3>Fire Bacon</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, bacon fatiado, maionese verde e salada fresca à sua escolha.</p>
-            <p class="preco">R$ 14,00</p>
-            <button type="button" class="ver-3d" data-modelo="/cardapio/fireburguer/3d/fire-bacon.glb" data-poster="/cardapio/fireburguer/fotos/fire-bacon.webp" data-nome="Fire Bacon" data-medida="cerca de 12 cm de largura">
-              <svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa
-            </button>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Bacon</button></h3>
+            <p class="descricao">Cheddar, bacon fatiado, maionese verde e salada fresca à sua escolha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+              <button type="button" class="ver-3d" data-modelo="/cardapio/fireburguer/3d/fire-bacon.glb" data-poster="/cardapio/fireburguer/fotos/fire-bacon.webp" data-nome="Fire Bacon" data-medida="cerca de 12 cm de largura"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa</button>
+            </div>
           </div>
         </li>
         <li class="item" id="fire-smash">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-smash.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-smash.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Smash</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.</p>
-            <p class="preco">R$ 16,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Smash</button></h3>
+            <p class="descricao">Cheddar, anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 16,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="fire-sertanejo">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-sertanejo.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-sertanejo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Sertanejo</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, carne de sol desfiada, queijo coalho, maionese verde e salada fresca à sua escolha.</p>
-            <p class="preco">R$ 18,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Sertanejo</button></h3>
+            <p class="descricao">Cheddar, carne de sol desfiada, queijo coalho, maionese verde e salada fresca à sua escolha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 18,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="fire-nordestino">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-nordestino.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-nordestino.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Nordestino</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, carne de sol na nata, queijo coalho, maionese verde e salada fresca à sua escolha.</p>
-            <p class="preco">R$ 19,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Nordestino</button></h3>
+            <p class="descricao">Cheddar, carne de sol na nata, queijo coalho, maionese verde e salada fresca à sua escolha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 19,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="fire-duplo">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-duplo.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-duplo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Duplo</h3>
-            <p class="descricao">Pão brioche, 2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, cebola crispy, maionese verde e salada fresca.</p>
-            <p class="preco">R$ 20,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Duplo</button></h3>
+            <p class="descricao">2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, cebola crispy, maionese verde e salada fresca.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 20,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="super-fire">
-          <img class="foto" src="/cardapio/fireburguer/fotos/super-fire.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/super-fire.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Super Fire</h3>
-            <p class="descricao">Pão brioche amanteigado, 2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, 2 anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.</p>
-            <p class="preco">R$ 21,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Super Fire</button></h3>
+            <p class="descricao">2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, 2 anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 21,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="fire-triplo">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-triplo.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-triplo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Triplo</h3>
-            <p class="descricao">Pão brioche amanteigado, 3 hambúrgueres artesanais de 100 g, 3 fatias de cheddar, bacon, baconese e salada fresca à sua escolha.</p>
-            <p class="preco">R$ 25,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Triplo</button></h3>
+            <p class="descricao">3 hambúrgueres artesanais de 100 g, 3 fatias de cheddar, bacon, baconese e salada fresca à sua escolha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 25,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="fire-simples">
-          <img class="foto" src="/cardapio/fireburguer/fotos/fire-simples.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/fire-simples.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Fire Simples</h3>
-            <p class="descricao">Pão brioche amanteigado, hambúrguer industrializado, cheddar, maionese verde e salada fresca à sua escolha.</p>
-            <p class="preco">R$ 8,99</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Fire Simples</button></h3>
+            <p class="descricao">Hambúrguer industrializado, cheddar, maionese verde e salada fresca à sua escolha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 8,99</p>
+            </div>
           </div>
         </li>
       </ul>
     </section>
 
     <section class="categoria" id="promocoes" aria-labelledby="promocoes-titulo">
-      <h2 id="promocoes-titulo">Promoções</h2>
+      <h2 id="promocoes-titulo" class="titulo-secao">Promoções</h2>
       <ul class="itens">
-        <li class="item" id="tercou">
+        <li class="item sem-foto" id="tercou">
           <div class="info">
-            <h3>Terçou</h3>
+            <p class="selos"><span class="selo selo-promo">-20%</span></p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Terçou</button></h3>
             <p class="descricao">Fire Bacon e batata P.</p>
-            <p class="preco"><s class="preco-de">R$ 25,00</s> R$ 20,00</p>
+            <div class="rodape-item">
+              <p class="preco"><s class="preco-de"><span class="so-leitor">de </span>R$ 25,00</s> <span class="so-leitor">por </span>R$ 20,00</p>
+            </div>
           </div>
         </li>
-        <li class="item" id="relampago-smash-classico">
+        <li class="item sem-foto" id="relampago-smash-classico">
           <div class="info">
-            <h3>Relâmpago</h3>
+            <p class="selos"><span class="selo selo-promo">-18%</span></p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Relâmpago</button></h3>
             <p class="descricao">1 Fire Smash e 1 Fire Clássico.</p>
-            <p class="preco"><s class="preco-de">R$ 28,00</s> R$ 22,99</p>
+            <div class="rodape-item">
+              <p class="preco"><s class="preco-de"><span class="so-leitor">de </span>R$ 28,00</s> <span class="so-leitor">por </span>R$ 22,99</p>
+            </div>
           </div>
         </li>
-        <li class="item" id="relampago-2-smash">
+        <li class="item sem-foto" id="relampago-2-smash">
           <div class="info">
-            <h3>Relâmpago duplo</h3>
+            <p class="selos"><span class="selo selo-promo">-21%</span></p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Relâmpago duplo</button></h3>
             <p class="descricao">2 Fire Smash e 1 Guaraná lata.</p>
-            <p class="preco"><s class="preco-de">R$ 38,00</s> R$ 29,99</p>
+            <div class="rodape-item">
+              <p class="preco"><s class="preco-de"><span class="so-leitor">de </span>R$ 38,00</s> <span class="so-leitor">por </span>R$ 29,99</p>
+            </div>
           </div>
         </li>
       </ul>
     </section>
 
-    <section class="categoria" id="combos" aria-labelledby="combos-titulo">
-      <h2 id="combos-titulo">Combos</h2>
-      <ul class="itens">
-        <li class="item" id="combo-1">
-          <div class="info">
-            <h3>Combo 1</h3>
-            <p class="descricao">1 Fire Clássico, batata simples P e Guaraná lata.</p>
-            <p class="preco">R$ 24,99</p>
-          </div>
+    <section class="categoria compacta" id="combos" aria-labelledby="combos-titulo">
+      <h2 id="combos-titulo" class="titulo-secao">Combos</h2>
+      <ul class="linhas">
+        <li class="linha" id="combo-1">
+          <span class="linha-nome">Combo 1 <small>1 Fire Clássico, batata simples P e Guaraná lata.</small></span>
+          <span class="linha-preco">R$ 24,99</span>
         </li>
-        <li class="item" id="combo-2">
-          <div class="info">
-            <h3>Combo 2</h3>
-            <p class="descricao">2 Fire Bacon, batata simples P e Guaraná 1 litro.</p>
-            <p class="preco">R$ 44,99</p>
-          </div>
+        <li class="linha" id="combo-2">
+          <span class="linha-nome">Combo 2 <small>2 Fire Bacon, batata simples P e Guaraná 1 litro.</small></span>
+          <span class="linha-preco">R$ 44,99</span>
         </li>
-        <li class="item" id="combo-3">
-          <div class="info">
-            <h3>Combo 3</h3>
-            <p class="descricao">3 Fire Smash, Batata Super e Guaraná 1 litro.</p>
-            <p class="preco">R$ 69,99</p>
-          </div>
+        <li class="linha" id="combo-3">
+          <span class="linha-nome">Combo 3 <small>3 Fire Smash, Batata Super e Guaraná 1 litro.</small></span>
+          <span class="linha-preco">R$ 69,99</span>
         </li>
-        <li class="item" id="combo-black">
-          <div class="info">
-            <h3>Combo Black</h3>
-            <p class="descricao">1 Fire Bacon, batata P e Pepsi Black lata.</p>
-            <p class="preco">R$ 27,99</p>
-          </div>
+        <li class="linha" id="combo-black">
+          <span class="linha-nome">Combo Black <small>1 Fire Bacon, batata P e Pepsi Black lata.</small></span>
+          <span class="linha-preco">R$ 27,99</span>
         </li>
-        <li class="item" id="combo-super">
-          <div class="info">
-            <h3>Combo Super</h3>
-            <p class="descricao">2 Super Fire e batata simples P.</p>
-            <p class="preco">R$ 47,99</p>
-          </div>
+        <li class="linha" id="combo-super">
+          <span class="linha-nome">Combo Super <small>2 Super Fire e batata simples P.</small></span>
+          <span class="linha-preco">R$ 47,99</span>
         </li>
-        <li class="item" id="combo-casal">
-          <div class="info">
-            <h3>Combo Casal</h3>
-            <p class="descricao">2 Fire Clássico, batata simples P e Guaraná lata.</p>
-            <p class="preco">R$ 34,99</p>
-          </div>
+        <li class="linha" id="combo-casal">
+          <span class="linha-nome">Combo Casal <small>2 Fire Clássico, batata simples P e Guaraná lata.</small></span>
+          <span class="linha-preco">R$ 34,99</span>
         </li>
-        <li class="item" id="combo-dog">
-          <div class="info">
-            <h3>Combo Dog</h3>
-            <p class="descricao">2 Fire Dogs (frango ou carne), batata simples P e Guaraná lata.</p>
-            <p class="preco">R$ 39,99</p>
-          </div>
+        <li class="linha" id="combo-dog">
+          <span class="linha-nome">Combo Dog <small>2 Fire Dogs (frango ou carne), batata simples P e Guaraná lata.</small></span>
+          <span class="linha-preco">R$ 39,99</span>
         </li>
-        <li class="item" id="combo-familia">
-          <div class="info">
-            <h3>Combo Família</h3>
-            <p class="descricao">4 Fire Clássico, batata frita P e Guaraná 1 litro.</p>
-            <p class="preco">R$ 59,99</p>
-          </div>
+        <li class="linha" id="combo-familia">
+          <span class="linha-nome">Combo Família <small>4 Fire Clássico, batata frita P e Guaraná 1 litro.</small></span>
+          <span class="linha-preco">R$ 59,99</span>
         </li>
-        <li class="item" id="combo-kids">
-          <div class="info">
-            <h3>Combo Kids</h3>
-            <p class="descricao">1 Fire Clássico (só carne e queijo), mini batata frita, refrigerante ou suco de 200 ml e Fini.</p>
-            <p class="preco">R$ 18,99</p>
-          </div>
+        <li class="linha" id="combo-kids">
+          <span class="linha-nome">Combo Kids <small>1 Fire Clássico (só carne e queijo), mini batata frita, refrigerante ou suco de 200 ml e Fini.</small></span>
+          <span class="linha-preco">R$ 18,99</span>
         </li>
-        <li class="item" id="kids-1">
-          <div class="info">
-            <h3>Kids 1</h3>
-            <p class="descricao">1 Fire Clássico, batata P, Guaraná lata e 1 Fini.</p>
-            <p class="preco"><s class="preco-de">R$ 31,00</s> R$ 24,99</p>
-          </div>
+        <li class="linha" id="kids-1">
+          <span class="linha-nome">Kids 1 <small>1 Fire Clássico, batata P, Guaraná lata e 1 Fini.</small></span>
+          <span class="linha-preco"><s class="preco-de"><span class="so-leitor">de </span>R$ 31,00</s> <span class="so-leitor">por </span>R$ 24,99</span>
         </li>
-        <li class="item" id="kids-2">
-          <div class="info">
-            <h3>Kids 2</h3>
-            <p class="descricao">2 Fire Smash, batata P, Guaraná 1 litro e 2 Fini.</p>
-            <p class="preco"><s class="preco-de">R$ 57,00</s> R$ 44,99</p>
-          </div>
+        <li class="linha" id="kids-2">
+          <span class="linha-nome">Kids 2 <small>2 Fire Smash, batata P, Guaraná 1 litro e 2 Fini.</small></span>
+          <span class="linha-preco"><s class="preco-de"><span class="so-leitor">de </span>R$ 57,00</s> <span class="so-leitor">por </span>R$ 44,99</span>
         </li>
       </ul>
     </section>
 
     <section class="categoria" id="fire-dogs" aria-labelledby="fire-dogs-titulo">
-      <h2 id="fire-dogs-titulo">Fire Dogs</h2>
+      <h2 id="fire-dogs-titulo" class="titulo-secao">Fire Dogs</h2>
       <ul class="itens">
         <li class="item" id="dog-carne-de-sol">
-          <img class="foto" src="/cardapio/fireburguer/fotos/dog-carne-de-sol.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/dog-carne-de-sol.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Dog carne de sol na nata</h3>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Dog carne de sol na nata</button></h3>
             <p class="descricao">Pão brioche, linguiça defumada, carne de sol na nata, vinagrete, batata palha e muçarela maçaricada.</p>
-            <p class="preco">R$ 16,00</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 16,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="dog-carne">
-          <img class="foto" src="/cardapio/fireburguer/fotos/dog-carne.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/dog-carne.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Dog carne e linguiça</h3>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Dog carne e linguiça</button></h3>
             <p class="descricao">Pão brioche, linguiça defumada, carne artesanal, vinagrete, batata palha e muçarela maçaricada.</p>
-            <p class="preco">R$ 14,00</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="dog-frango">
-          <img class="foto" src="/cardapio/fireburguer/fotos/dog-frango.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/dog-frango.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Dog frango e linguiça</h3>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Dog frango e linguiça</button></h3>
             <p class="descricao">Pão brioche, linguiça defumada, frango desfiado, vinagrete, batata palha e muçarela maçaricada.</p>
-            <p class="preco">R$ 14,00</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+            </div>
           </div>
         </li>
       </ul>
     </section>
 
     <section class="categoria" id="batatas-e-porcoes" aria-labelledby="batatas-e-porcoes-titulo">
-      <h2 id="batatas-e-porcoes-titulo">Batatas e porções</h2>
+      <h2 id="batatas-e-porcoes-titulo" class="titulo-secao">Batatas e porções</h2>
       <ul class="itens">
         <li class="item" id="batata-simples">
-          <img class="foto" src="/cardapio/fireburguer/fotos/batata-simples.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/batata-simples.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Batata simples</h3>
-            <p class="preco">R$ 10,99</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Batata simples</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,99</p>
+            </div>
           </div>
         </li>
         <li class="item" id="batata-grande">
-          <img class="foto" src="/cardapio/fireburguer/fotos/batata-grande.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/batata-grande.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Batata simples grande</h3>
-            <p class="preco">R$ 16,00</p>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Batata simples grande</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 16,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="batata-super">
-          <img class="foto" src="/cardapio/fireburguer/fotos/batata-super.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/batata-super.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Batata Super</h3>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Batata Super</button></h3>
             <p class="descricao">Com creme de cheddar e bacon crocante.</p>
-            <p class="preco">R$ 19,99</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 19,99</p>
+            </div>
           </div>
         </li>
         <li class="item" id="batata-costela">
-          <img class="foto" src="/cardapio/fireburguer/fotos/batata-costela.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/batata-costela.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Explosão de costela</h3>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Explosão de costela</button></h3>
             <p class="descricao">400 g de batata frita crocante com costela desfiada, molho barbecue e cebolinha fresca.</p>
-            <p class="preco">R$ 25,99</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 25,99</p>
+            </div>
           </div>
         </li>
         <li class="item" id="aneis-de-cebola">
-          <img class="foto" src="/cardapio/fireburguer/fotos/aneis-de-cebola.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/aneis-de-cebola.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Anéis de cebola empanados</h3>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Anéis de cebola empanados</button></h3>
             <p class="descricao">10 unidades.</p>
-            <p class="preco">R$ 15,00</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 15,00</p>
+            </div>
           </div>
         </li>
         <li class="item" id="travesseiro-gouda">
-          <img class="foto" src="/cardapio/fireburguer/fotos/travesseiro-gouda.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/fireburguer/fotos/travesseiro-gouda.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
           <div class="info">
-            <h3>Travesseiro de queijo gouda</h3>
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Travesseiro de queijo gouda</button></h3>
             <p class="descricao">8 almofadinhas empanadas, recheadas com gouda. Crocantes por fora, cremosas por dentro.</p>
-            <p class="preco">R$ 20,00</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 20,00</p>
+            </div>
           </div>
         </li>
       </ul>
     </section>
 
-    <section class="categoria" id="bebidas" aria-labelledby="bebidas-titulo">
-      <h2 id="bebidas-titulo">Bebidas</h2>
-      <ul class="itens">
-        <li class="item" id="coca-lata">
-          <div class="info">
-            <h3>Coca-Cola lata</h3>
-            <p class="preco">R$ 6,00</p>
-          </div>
+    <section class="categoria compacta" id="bebidas" aria-labelledby="bebidas-titulo">
+      <h2 id="bebidas-titulo" class="titulo-secao">Bebidas</h2>
+      <ul class="linhas">
+        <li class="linha" id="coca-lata">
+          <span class="linha-nome">Coca-Cola lata</span>
+          <span class="linha-preco">R$ 6,00</span>
         </li>
-        <li class="item" id="coca-zero-lata">
-          <div class="info">
-            <h3>Coca-Cola Zero lata</h3>
-            <p class="preco">R$ 6,00</p>
-          </div>
+        <li class="linha" id="coca-zero-lata">
+          <span class="linha-nome">Coca-Cola Zero lata</span>
+          <span class="linha-preco">R$ 6,00</span>
         </li>
-        <li class="item" id="guarana-lata">
-          <div class="info">
-            <h3>Guaraná Antarctica lata</h3>
-            <p class="preco">R$ 6,00</p>
-          </div>
+        <li class="linha" id="guarana-lata">
+          <span class="linha-nome">Guaraná Antarctica lata</span>
+          <span class="linha-preco">R$ 6,00</span>
         </li>
-        <li class="item" id="pepsi-black-lata">
-          <div class="info">
-            <h3>Pepsi Black lata</h3>
-            <p class="preco">R$ 6,00</p>
-          </div>
+        <li class="linha" id="pepsi-black-lata">
+          <span class="linha-nome">Pepsi Black lata</span>
+          <span class="linha-preco">R$ 6,00</span>
         </li>
-        <li class="item" id="fanta-uva-lata">
-          <div class="info">
-            <h3>Fanta Uva lata</h3>
-            <p class="preco">R$ 6,00</p>
-          </div>
+        <li class="linha" id="fanta-uva-lata">
+          <span class="linha-nome">Fanta Uva lata</span>
+          <span class="linha-preco">R$ 6,00</span>
         </li>
-        <li class="item" id="fanta-laranja-lata">
-          <div class="info">
-            <h3>Fanta Laranja lata</h3>
-            <p class="preco">R$ 6,00</p>
-          </div>
+        <li class="linha" id="fanta-laranja-lata">
+          <span class="linha-nome">Fanta Laranja lata</span>
+          <span class="linha-preco">R$ 6,00</span>
         </li>
-        <li class="item" id="coca-1l">
-          <div class="info">
-            <h3>Coca-Cola 1 litro</h3>
-            <p class="preco">R$ 12,00</p>
-          </div>
+        <li class="linha" id="coca-1l">
+          <span class="linha-nome">Coca-Cola 1 litro</span>
+          <span class="linha-preco">R$ 12,00</span>
         </li>
-        <li class="item" id="coca-zero-1l">
-          <div class="info">
-            <h3>Coca-Cola Zero 1 litro</h3>
-            <p class="preco">R$ 12,00</p>
-          </div>
+        <li class="linha" id="coca-zero-1l">
+          <span class="linha-nome">Coca-Cola Zero 1 litro</span>
+          <span class="linha-preco">R$ 12,00</span>
         </li>
-        <li class="item" id="guarana-1l">
-          <div class="info">
-            <h3>Guaraná Antarctica 1 litro</h3>
-            <p class="preco">R$ 10,00</p>
-          </div>
+        <li class="linha" id="guarana-1l">
+          <span class="linha-nome">Guaraná Antarctica 1 litro</span>
+          <span class="linha-preco">R$ 10,00</span>
         </li>
-        <li class="item" id="fanta-1l">
-          <div class="info">
-            <h3>Fanta 1 litro</h3>
-            <p class="preco">R$ 10,00</p>
-          </div>
+        <li class="linha" id="fanta-1l">
+          <span class="linha-nome">Fanta 1 litro</span>
+          <span class="linha-preco">R$ 10,00</span>
         </li>
-        <li class="item" id="h2o-limoneto">
-          <div class="info">
-            <h3>H2OH! Limoneto 500 ml</h3>
-            <p class="preco">R$ 7,00</p>
-          </div>
+        <li class="linha" id="h2o-limoneto">
+          <span class="linha-nome">H2OH! Limoneto 500 ml</span>
+          <span class="linha-preco">R$ 7,00</span>
         </li>
-        <li class="item" id="agua">
-          <div class="info">
-            <h3>Água mineral 500 ml</h3>
-            <p class="preco">R$ 3,00</p>
-          </div>
+        <li class="linha" id="agua">
+          <span class="linha-nome">Água mineral 500 ml</span>
+          <span class="linha-preco">R$ 3,00</span>
         </li>
-        <li class="item" id="agua-com-gas">
-          <div class="info">
-            <h3>Água com gás 500 ml</h3>
-            <p class="preco">R$ 4,00</p>
-          </div>
+        <li class="linha" id="agua-com-gas">
+          <span class="linha-nome">Água com gás 500 ml</span>
+          <span class="linha-preco">R$ 4,00</span>
         </li>
-        <li class="item" id="heineken">
-          <div class="info">
-            <h3>Heineken 330 ml</h3>
-            <p class="preco">R$ 10,00</p>
-          </div>
+        <li class="linha" id="heineken">
+          <span class="linha-nome">Heineken 330 ml</span>
+          <span class="linha-preco">R$ 10,00</span>
         </li>
-        <li class="item" id="budweiser">
-          <div class="info">
-            <h3>Budweiser 330 ml</h3>
-            <p class="preco">R$ 8,00</p>
-          </div>
+        <li class="linha" id="budweiser">
+          <span class="linha-nome">Budweiser 330 ml</span>
+          <span class="linha-preco">R$ 8,00</span>
         </li>
-        <li class="item" id="stella">
-          <div class="info">
-            <h3>Stella Artois 330 ml</h3>
-            <p class="preco">R$ 8,00</p>
-          </div>
+        <li class="linha" id="stella">
+          <span class="linha-nome">Stella Artois 330 ml</span>
+          <span class="linha-preco">R$ 8,00</span>
         </li>
-        <li class="item" id="cabare-ice">
-          <div class="info">
-            <h3>Cabaré Ice limão 275 ml</h3>
-            <p class="preco">R$ 8,00</p>
-          </div>
+        <li class="linha" id="cabare-ice">
+          <span class="linha-nome">Cabaré Ice limão 275 ml</span>
+          <span class="linha-preco">R$ 8,00</span>
         </li>
-        <li class="item" id="red-bull">
-          <div class="info">
-            <h3>Red Bull 250 ml</h3>
-            <p class="preco">R$ 14,99</p>
-          </div>
+        <li class="linha" id="red-bull">
+          <span class="linha-nome">Red Bull 250 ml</span>
+          <span class="linha-preco">R$ 14,99</span>
         </li>
       </ul>
     </section>
 
-    <section class="categoria" id="sucos" aria-labelledby="sucos-titulo">
-      <h2 id="sucos-titulo">Sucos</h2>
-      <ul class="itens">
-        <li class="item" id="suco-acerola">
-          <div class="info">
-            <h3>Suco de acerola</h3>
-            <p class="preco">R$ 7,00</p>
-          </div>
+    <section class="categoria compacta" id="sucos" aria-labelledby="sucos-titulo">
+      <h2 id="sucos-titulo" class="titulo-secao">Sucos</h2>
+      <ul class="linhas">
+        <li class="linha" id="suco-acerola">
+          <span class="linha-nome">Suco de acerola</span>
+          <span class="linha-preco">R$ 7,00</span>
         </li>
-        <li class="item" id="suco-caja">
-          <div class="info">
-            <h3>Suco de cajá</h3>
-            <p class="preco">R$ 7,00</p>
-          </div>
+        <li class="linha" id="suco-caja">
+          <span class="linha-nome">Suco de cajá</span>
+          <span class="linha-preco">R$ 7,00</span>
         </li>
-        <li class="item" id="suco-caju">
-          <div class="info">
-            <h3>Suco de caju</h3>
-            <p class="preco">R$ 7,00</p>
-          </div>
+        <li class="linha" id="suco-caju">
+          <span class="linha-nome">Suco de caju</span>
+          <span class="linha-preco">R$ 7,00</span>
         </li>
-        <li class="item" id="suco-graviola">
-          <div class="info">
-            <h3>Suco de graviola</h3>
-            <p class="preco">R$ 7,00</p>
-          </div>
+        <li class="linha" id="suco-graviola">
+          <span class="linha-nome">Suco de graviola</span>
+          <span class="linha-preco">R$ 7,00</span>
         </li>
-        <li class="item" id="suco-maracuja">
-          <div class="info">
-            <h3>Suco de maracujá</h3>
-            <p class="preco">R$ 7,00</p>
-          </div>
+        <li class="linha" id="suco-maracuja">
+          <span class="linha-nome">Suco de maracujá</span>
+          <span class="linha-preco">R$ 7,00</span>
         </li>
-        <li class="item" id="kapo">
-          <div class="info">
-            <h3>Kapo</h3>
-            <p class="preco">R$ 4,99</p>
-          </div>
+        <li class="linha" id="kapo">
+          <span class="linha-nome">Kapo</span>
+          <span class="linha-preco">R$ 4,99</span>
         </li>
       </ul>
     </section>
 
-    <section class="categoria" id="molhos-e-geleias" aria-labelledby="molhos-e-geleias-titulo">
-      <h2 id="molhos-e-geleias-titulo">Molhos e geleias</h2>
-      <ul class="itens">
-        <li class="item" id="molho-verde">
-          <div class="info">
-            <h3>Maionese verde da casa</h3>
-            <p class="preco">R$ 3,00</p>
-          </div>
+    <section class="categoria compacta" id="molhos-e-geleias" aria-labelledby="molhos-e-geleias-titulo">
+      <h2 id="molhos-e-geleias-titulo" class="titulo-secao">Molhos e geleias</h2>
+      <ul class="linhas">
+        <li class="linha" id="molho-verde">
+          <span class="linha-nome">Maionese verde da casa</span>
+          <span class="linha-preco">R$ 3,00</span>
         </li>
-        <li class="item" id="maionese-bacon">
-          <div class="info">
-            <h3>Maionese de bacon</h3>
-            <p class="preco">R$ 3,00</p>
-          </div>
+        <li class="linha" id="maionese-bacon">
+          <span class="linha-nome">Maionese de bacon</span>
+          <span class="linha-preco">R$ 3,00</span>
         </li>
-        <li class="item" id="molho-cheddar">
-          <div class="info">
-            <h3>Molho cheddar</h3>
-            <p class="preco">R$ 3,00</p>
-          </div>
+        <li class="linha" id="molho-cheddar">
+          <span class="linha-nome">Molho cheddar</span>
+          <span class="linha-preco">R$ 3,00</span>
         </li>
-        <li class="item" id="molho-picante">
-          <div class="info">
-            <h3>Molho picante</h3>
-            <p class="preco">R$ 3,00</p>
-          </div>
+        <li class="linha" id="molho-picante">
+          <span class="linha-nome">Molho picante</span>
+          <span class="linha-preco">R$ 3,00</span>
         </li>
-        <li class="item" id="geleia-pimenta">
-          <div class="info">
-            <h3>Geleia de pimenta</h3>
-            <p class="preco">R$ 3,00</p>
-          </div>
+        <li class="linha" id="geleia-pimenta">
+          <span class="linha-nome">Geleia de pimenta</span>
+          <span class="linha-preco">R$ 3,00</span>
         </li>
-        <li class="item" id="cebola-caramelizada">
-          <div class="info">
-            <h3>Cebola caramelizada</h3>
-            <p class="preco">R$ 3,00</p>
-          </div>
+        <li class="linha" id="cebola-caramelizada">
+          <span class="linha-nome">Cebola caramelizada</span>
+          <span class="linha-preco">R$ 3,00</span>
         </li>
-        <li class="item" id="geleia-abacaxi">
-          <div class="info">
-            <h3>Geleia de abacaxi com pimenta</h3>
-            <p class="preco">R$ 3,00</p>
-          </div>
+        <li class="linha" id="geleia-abacaxi">
+          <span class="linha-nome">Geleia de abacaxi com pimenta</span>
+          <span class="linha-preco">R$ 3,00</span>
         </li>
       </ul>
     </section>
@@ -580,8 +678,27 @@
 
   <footer class="rodape">
     <p class="aviso">Faça o seu pedido no balcão ou com o garçom.</p>
+    <p><a class="insta" href="https://www.instagram.com/fireburguerag/" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg> @fireburguerag</a></p>
     <p class="credito">Cardápio feito pela <a href="https://megora.com.br">Megora</a></p>
   </footer>
+
+  <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-nome">
+    <button type="button" class="fechar" id="detalhe-fechar" aria-label="Fechar">
+      <svg aria-hidden="true"><use href="#i-fechar"/></svg>
+    </button>
+    <img class="detalhe-foto" id="detalhe-foto" alt="" width="360" height="360" hidden>
+    <div class="detalhe-corpo">
+      <p class="selos" id="detalhe-selos"></p>
+      <h2 id="detalhe-nome"></h2>
+      <p class="detalhe-descricao" id="detalhe-descricao"></p>
+      <p class="detalhe-base" id="detalhe-base"></p>
+      <div class="rodape-item">
+        <p class="preco" id="detalhe-preco"></p>
+        <div id="detalhe-acao"></div>
+      </div>
+      <p class="detalhe-aviso">Faça o seu pedido no balcão ou com o garçom.</p>
+    </div>
+  </dialog>
 
   <dialog class="visor" id="visor" aria-labelledby="visor-titulo">
     <div class="visor-topo">

@@ -4,8 +4,14 @@
   "nome": "Fire Burguer",
   "cidade": "Alagoa Grande - PB",
   "horario": "Todos os dias, das 18h às 23h",
+  "funcionamento": {
+    "abre": "18:00",
+    "fecha": "23:00"
+  },
+  "instagram": "fireburguerag",
   "logo": "fotos/logo.webp",
-  "chamada": "O sabor que acende sua fome! 🔥 Toque em Ver na mesa para ver o lanche no tamanho de verdade, em cima da sua mesa.",
+  "fonte": "fontes/anton.woff2",
+  "chamada": "O sabor que acende sua fome. Toque num lanche para ver os detalhes.",
   "aviso": "Faça o seu pedido no balcão ou com o garçom.",
   "cores": {
     "fundo": "#120b08",
@@ -14,6 +20,15 @@
     "suave": "#d6b79a",
     "destaque": "#ffb21a"
   },
+  "destaquesTitulo": "Destaques da casa",
+  "destaques": [
+    "fire-bacon",
+    "costela",
+    "reinado",
+    "fire-sweet",
+    "cupim",
+    "super-fire"
+  ],
   "categorias": [
     {
       "nome": "Especiais da casa",
@@ -21,7 +36,7 @@
         {
           "id": "cupim",
           "nome": "Cupim",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, cupim desfiado, maionese grill e geleia à sua escolha: abacaxi com pimenta, cebola caramelizada ou pimenta vermelha.",
+          "descricao": "Cupim desfiado, maionese grill e geleia à sua escolha: abacaxi com pimenta, cebola caramelizada ou pimenta vermelha.",
           "preco": 25,
           "foto": "fotos/cupim.webp"
         },
@@ -35,14 +50,14 @@
         {
           "id": "costela",
           "nome": "Costela",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, muçarela, costela desfiada, barbecue, bacon fatiado, cebola roxa e maionese caseira.",
+          "descricao": "Muçarela, costela desfiada, barbecue, bacon fatiado, cebola roxa e maionese caseira.",
           "preco": 23,
           "foto": "fotos/costela.webp"
         },
         {
           "id": "reinado",
           "nome": "Reinado",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, queijo do reino, bacon fatiado, cream cheese, cebola caramelizada e maionese caseira.",
+          "descricao": "Queijo do reino, bacon fatiado, cream cheese, cebola caramelizada e maionese caseira.",
           "preco": 14.99,
           "foto": "fotos/reinado.webp",
           "precoDe": 20
@@ -50,18 +65,20 @@
         {
           "id": "fire-gouda",
           "nome": "Fire Gouda",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, cheddar, 4 almofadinhas de queijo gouda e molho especial sweet chili de goiabada.",
+          "descricao": "Cheddar, 4 almofadinhas de queijo gouda e molho especial sweet chili de goiabada.",
           "preco": 19.99,
           "foto": "fotos/fire-gouda.webp"
         },
         {
           "id": "fire-sweet",
           "nome": "Fire Sweet",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, muçarela, bacon fatiado, doce de leite e chuva de parmesão.",
+          "descricao": "Muçarela, bacon fatiado, doce de leite e chuva de parmesão.",
           "preco": 23.99,
-          "foto": "fotos/fire-sweet.webp"
+          "foto": "fotos/fire-sweet.webp",
+          "selo": "Novo"
         }
-      ]
+      ],
+      "descricao": "No pão brioche amanteigado, com hambúrguer artesanal de 150 g (o Toscano leva linguiça toscana no lugar)."
     },
     {
       "nome": "Tradicionais Fire",
@@ -69,21 +86,22 @@
         {
           "id": "fire-classico",
           "nome": "Fire Clássico",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, maionese verde e salada fresca à sua escolha.",
+          "descricao": "Cheddar, maionese verde e salada fresca à sua escolha.",
           "preco": 12,
           "foto": "fotos/fire-classico.webp"
         },
         {
           "id": "fire-picante",
           "nome": "Fire Picante",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, cebola crispy, molho especial picante e salada.",
+          "descricao": "Cheddar, cebola crispy, molho especial picante e salada.",
           "preco": 13,
-          "foto": "fotos/fire-picante.webp"
+          "foto": "fotos/fire-picante.webp",
+          "selo": "Picante"
         },
         {
           "id": "fire-bacon",
           "nome": "Fire Bacon",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, bacon fatiado, maionese verde e salada fresca à sua escolha.",
+          "descricao": "Cheddar, bacon fatiado, maionese verde e salada fresca à sua escolha.",
           "preco": 14,
           "foto": "fotos/fire-bacon.webp",
           "modelo": "3d/fire-bacon.glb",
@@ -92,53 +110,54 @@
         {
           "id": "fire-smash",
           "nome": "Fire Smash",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.",
+          "descricao": "Cheddar, anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.",
           "preco": 16,
           "foto": "fotos/fire-smash.webp"
         },
         {
           "id": "fire-sertanejo",
           "nome": "Fire Sertanejo",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, carne de sol desfiada, queijo coalho, maionese verde e salada fresca à sua escolha.",
+          "descricao": "Cheddar, carne de sol desfiada, queijo coalho, maionese verde e salada fresca à sua escolha.",
           "preco": 18,
           "foto": "fotos/fire-sertanejo.webp"
         },
         {
           "id": "fire-nordestino",
           "nome": "Fire Nordestino",
-          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, carne de sol na nata, queijo coalho, maionese verde e salada fresca à sua escolha.",
+          "descricao": "Cheddar, carne de sol na nata, queijo coalho, maionese verde e salada fresca à sua escolha.",
           "preco": 19,
           "foto": "fotos/fire-nordestino.webp"
         },
         {
           "id": "fire-duplo",
           "nome": "Fire Duplo",
-          "descricao": "Pão brioche, 2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, cebola crispy, maionese verde e salada fresca.",
+          "descricao": "2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, cebola crispy, maionese verde e salada fresca.",
           "preco": 20,
           "foto": "fotos/fire-duplo.webp"
         },
         {
           "id": "super-fire",
           "nome": "Super Fire",
-          "descricao": "Pão brioche amanteigado, 2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, 2 anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.",
+          "descricao": "2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, 2 anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.",
           "preco": 21,
           "foto": "fotos/super-fire.webp"
         },
         {
           "id": "fire-triplo",
           "nome": "Fire Triplo",
-          "descricao": "Pão brioche amanteigado, 3 hambúrgueres artesanais de 100 g, 3 fatias de cheddar, bacon, baconese e salada fresca à sua escolha.",
+          "descricao": "3 hambúrgueres artesanais de 100 g, 3 fatias de cheddar, bacon, baconese e salada fresca à sua escolha.",
           "preco": 25,
           "foto": "fotos/fire-triplo.webp"
         },
         {
           "id": "fire-simples",
           "nome": "Fire Simples",
-          "descricao": "Pão brioche amanteigado, hambúrguer industrializado, cheddar, maionese verde e salada fresca à sua escolha.",
+          "descricao": "Hambúrguer industrializado, cheddar, maionese verde e salada fresca à sua escolha.",
           "preco": 8.99,
           "foto": "fotos/fire-simples.webp"
         }
-      ]
+      ],
+      "descricao": "No pão brioche amanteigado, com hambúrguer artesanal de 100 g (o Fire Simples leva hambúrguer industrializado)."
     },
     {
       "nome": "Promoções",
@@ -237,7 +256,8 @@
           "preco": 44.99,
           "precoDe": 57
         }
-      ]
+      ],
+      "estilo": "compacto"
     },
     {
       "nome": "Fire Dogs",
@@ -403,7 +423,8 @@
           "nome": "Red Bull 250 ml",
           "preco": 14.99
         }
-      ]
+      ],
+      "estilo": "compacto"
     },
     {
       "nome": "Sucos",
@@ -438,7 +459,8 @@
           "nome": "Kapo",
           "preco": 4.99
         }
-      ]
+      ],
+      "estilo": "compacto"
     },
     {
       "nome": "Molhos e geleias",
@@ -478,7 +500,8 @@
           "nome": "Geleia de abacaxi com pimenta",
           "preco": 3
         }
-      ]
+      ],
+      "estilo": "compacto"
     }
   ]
 }
