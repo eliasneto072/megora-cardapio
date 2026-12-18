@@ -920,3 +920,12 @@ main {
     scroll-behavior: auto;
   }
 }
+
+/* Item de demonstração do 3D (sem preço) */
+.preco-demo {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--suave);
+}

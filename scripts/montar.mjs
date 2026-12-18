@@ -61,7 +61,11 @@ export function conferirDados(dados, arquivo) {
       if (ids.has(item.id)) problema(`${quem}: "id" repetido`);
       ids.add(item.id);
       if (!item.nome) problema(`${quem}: falta "nome"`);
-      if (typeof item.preco !== 'number' || !(item.preco > 0)) problema(`${quem}: "preco" precisa ser um número, como 29.9`);
+      // Item de demonstração (ex.: um objeto escaneado para mostrar o 3D): sem preço.
+      if (item.demonstracao) {
+        if (item.preco !== undefined) problema(`${quem}: item de demonstração não tem "preco"`);
+        if (!item.modelo) problema(`${quem}: item de demonstração precisa de "modelo" (é para mostrar o 3D)`);
+      } else if (typeof item.preco !== 'number' || !(item.preco > 0)) problema(`${quem}: "preco" precisa ser um número, como 29.9`);
       for (const campo of ['foto', 'modelo', 'usdz']) {
         if (item[campo] && !existsSync(join(pastaLoja, item[campo]))) problema(`${quem}: ${campo} "${item[campo]}" não existe em public/cardapio/${dados.loja}/`);
       }
@@ -127,7 +131,9 @@ function pagina(d) {
     return s.join('');
   };
   const preco = (i) =>
-    `${i.precoDe ? `<s class="preco-de"><span class="so-leitor">de </span>${reais(i.precoDe)}</s> <span class="so-leitor">por </span>` : ''}${reais(i.preco)}`;
+    i.demonstracao
+      ? '<span class="preco-demo">Demonstração do 3D</span>'
+      : `${i.precoDe ? `<s class="preco-de"><span class="so-leitor">de </span>${reais(i.precoDe)}</s> <span class="so-leitor">por </span>` : ''}${reais(i.preco)}`;
   const botao3d = (i, classe = 'ver-3d') =>
     `<button type="button" class="${classe}" data-modelo="${base}/${i.modelo}"${i.usdz ? ` data-ios="${base}/${i.usdz}"` : ''}${
       i.foto ? ` data-poster="${base}/${i.foto}"` : ''
