@@ -578,6 +578,12 @@ main {
   color: var(--suave);
   margin: 0.5rem 0 0;
 }
+.detalhe-base {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  color: var(--suave);
+  opacity: 0.85;
+}
 .detalhe .rodape-item {
   padding-top: 1.1rem;
 }

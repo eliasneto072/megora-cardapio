@@ -67,6 +67,8 @@ export function conferirDados(dados, arquivo) {
     if (!ids2.has(id)) problema(`destaques: o item "${id}" não existe`);
     const it = (dados.categorias ?? []).flatMap((c) => c.itens ?? []).find((i) => i.id === id);
     if (it && !it.foto) problema(`destaques: o item "${id}" precisa de foto`);
+    const cat = (dados.categorias ?? []).find((c) => (c.itens ?? []).some((i) => i.id === id));
+    if (cat?.estilo === 'compacto') problema(`destaques: o item "${id}" está numa categoria compacta (sem detalhe); tire o "estilo" dela ou escolha outro item`);
   }
   const f = dados.funcionamento;
   if (f && !(/^\d\d:\d\d$/.test(f.abre ?? '') && /^\d\d:\d\d$/.test(f.fecha ?? ''))) problema('funcionamento precisa de "abre" e "fecha" no formato 18:00');
@@ -243,6 +245,7 @@ function pagina(d) {
       <p class="selos" id="detalhe-selos"></p>
       <h2 id="detalhe-nome"></h2>
       <p class="detalhe-descricao" id="detalhe-descricao"></p>
+      <p class="detalhe-base" id="detalhe-base"></p>
       <div class="rodape-item">
         <p class="preco" id="detalhe-preco"></p>
         <div id="detalhe-acao"></div>

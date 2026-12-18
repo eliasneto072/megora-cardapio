@@ -78,7 +78,7 @@
           "selo": "Novo"
         }
       ],
-      "descricao": "Hambúrguer artesanal de 150 g no pão brioche amanteigado."
+      "descricao": "No pão brioche amanteigado, com hambúrguer artesanal de 150 g (o Toscano leva linguiça toscana no lugar)."
     },
     {
       "nome": "Tradicionais Fire",
@@ -157,7 +157,7 @@
           "foto": "fotos/fire-simples.webp"
         }
       ],
-      "descricao": "Hambúrguer artesanal de 100 g, com salada à sua escolha."
+      "descricao": "No pão brioche amanteigado, com hambúrguer artesanal de 100 g (o Fire Simples leva hambúrguer industrializado)."
     },
     {
       "nome": "Promoções",

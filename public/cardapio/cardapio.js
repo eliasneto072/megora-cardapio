@@ -145,6 +145,7 @@
     const nome = document.getElementById('detalhe-nome');
     const descricao = document.getElementById('detalhe-descricao');
     const preco = document.getElementById('detalhe-preco');
+    const baseEl = document.getElementById('detalhe-base');
     const acao = document.getElementById('detalhe-acao');
 
     const abrirDetalhe = (li) => {
@@ -158,6 +159,10 @@
       const d = li.querySelector('.descricao');
       descricao.textContent = d ? d.textContent : '';
       descricao.hidden = !d;
+      // O que vale para a categoria toda (pão, peso da carne) também aparece no detalhe.
+      const base = li.closest('.categoria')?.querySelector('.categoria-descricao');
+      baseEl.textContent = base ? base.textContent : '';
+      baseEl.hidden = !base;
       preco.innerHTML = li.querySelector('.preco').innerHTML;
       const b = li.querySelector('.ver-3d');
       acao.replaceChildren(...(b ? [b.cloneNode(true)] : []));
