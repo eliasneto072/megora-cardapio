@@ -35,6 +35,8 @@ export function conferirDados(dados, arquivo) {
   if (!dados.nome) problema('falta "nome"');
   for (const cor of ['fundo', 'cartao', 'texto', 'suave', 'destaque']) {
     if (!/^#[0-9a-fA-F]{6}$/.test(dados.cores?.[cor] ?? '')) problema(`cores.${cor} precisa ser uma cor como #f3a73b`);
+    if (dados.coresEscuras && !/^#[0-9a-fA-F]{6}$/.test(dados.coresEscuras[cor] ?? ''))
+      problema(`coresEscuras.${cor} precisa ser uma cor como #f3a73b`);
   }
   const pastaLoja = join(raiz, 'public', 'cardapio', dados.loja ?? '');
   if (dados.logo && !/^fotos\/[a-z0-9-]+\.(webp|jpg|png)$/.test(dados.logo)) problema('o "logo" fica em fotos/ (webp, jpg ou png)');
@@ -93,6 +95,8 @@ function pagina(d) {
     <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
     <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.3-4.9.3 1.6 1.1 2.6 2.2 3C11 8.6 11 5.6 12 3z"/></symbol>
   </svg>`;
 
@@ -200,18 +204,29 @@ function pagina(d) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="${d.cores.fundo}">
+  <meta name="theme-color" content="${d.cores.fundo}"${
+    d.coresEscuras ? ` data-claro="${d.cores.fundo}" data-escuro="${d.coresEscuras.fundo}"` : ''
+  }>
   <title>${esc(d.nome)} | Cardápio</title>
   <meta name="description" content="${esc(`Cardápio de ${d.nome}${d.cidade ? `, ${d.cidade}` : ''}.`)}">
   <link rel="canonical" href="https://megora.com.br${base}">${d.indexar === false ? '\n  <meta name="robots" content="noindex">' : ''}${
     d.fonte ? `\n  <link rel="preload" href="${base}/${d.fonte}" as="font" type="font/woff2" crossorigin>` : ''
   }
-  <link rel="stylesheet" href="/cardapio/cardapio.css">
+  <link rel="stylesheet" href="/cardapio/cardapio.css">${
+    d.coresEscuras ? '\n  <script src="/cardapio/tema.js"></script>' : ''
+  }
   <link rel="stylesheet" href="${base}/loja.css">
   <script src="/cardapio/cardapio.js" defer></script>
 </head>
 <body class="loja-${d.loja}">${icones}
   <header class="topo${d.logo ? ' com-logo' : ''}">${
+    d.coresEscuras
+      ? `\n    <button type="button" class="trocar-tema" id="trocar-tema" aria-pressed="false">
+      <svg class="tema-lua" aria-hidden="true"><use href="#i-lua"/></svg><svg class="tema-sol" aria-hidden="true"><use href="#i-sol"/></svg>
+      <span class="so-leitor">Tema escuro</span>
+    </button>`
+      : ''
+  }${
     d.logo ? `\n    <img class="logo" src="${base}/${d.logo}" alt="" width="320" height="320">` : ''
   }
     <h1>${esc(d.nome)}</h1>
@@ -283,7 +298,20 @@ const css = (d) => {
   --texto: ${d.cores.texto};
   --suave: ${d.cores.suave};
   --destaque: ${d.cores.destaque};
-}
+}${
+    d.coresEscuras
+      ? `
+/* Tema escuro, quando o cliente toca no botão da lua */
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  --fundo: ${d.coresEscuras.fundo};
+  --cartao: ${d.coresEscuras.cartao};
+  --texto: ${d.coresEscuras.texto};
+  --suave: ${d.coresEscuras.suave};
+  --destaque: ${d.coresEscuras.destaque};
+}`
+      : ''
+  }
 ${existsSync(extra) ? '\n' + readFileSync(extra, 'utf8') : ''}`;
 };
 

@@ -72,9 +72,36 @@ button {
 
 /* Topo */
 .topo {
+  position: relative;
   padding: 2rem 1rem 0.5rem;
   max-width: 40rem;
   margin: 0 auto;
+}
+/* Botão de tema claro / escuro, no canto do topo */
+.trocar-tema {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--cartao);
+  color: var(--texto);
+  cursor: pointer;
+}
+.trocar-tema svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.trocar-tema .tema-sol,
+[data-tema='escuro'] .trocar-tema .tema-lua {
+  display: none;
+}
+[data-tema='escuro'] .trocar-tema .tema-sol {
+  display: block;
 }
 .topo h1 {
   font-family: var(--titulo);

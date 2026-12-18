@@ -14,6 +14,13 @@
   "chamada": "O sabor que acende sua fome. Toque num lanche para ver os detalhes.",
   "aviso": "Faça o seu pedido no balcão ou com o garçom.",
   "cores": {
+    "fundo": "#fff6ec",
+    "cartao": "#ffffff",
+    "texto": "#2a1508",
+    "suave": "#7a5a45",
+    "destaque": "#cf3e0a"
+  },
+  "coresEscuras": {
     "fundo": "#120b08",
     "cartao": "#21150f",
     "texto": "#fff3e3",
