@@ -41,6 +41,21 @@
   ],
   "categorias": [
     {
+      "nome": "Experimente o 3D",
+      "descricao": "Toque em Ver na mesa e veja o objeto em tamanho real na sua mesa, pela câmera do celular.",
+      "itens": [
+        {
+          "id": "balde-pipoca",
+          "nome": "Balde de pipoca",
+          "descricao": "Escaneado de verdade, foto por foto, para mostrar como os lanches da casa vão aparecer na sua mesa.",
+          "demonstracao": true,
+          "foto": "fotos/balde-pipoca.webp",
+          "modelo": "3d/balde-pipoca.glb",
+          "medida": "cerca de 20 cm de largura e 13 cm de altura"
+        }
+      ]
+    },
+    {
       "nome": "Especiais da casa",
       "itens": [
         {
@@ -114,8 +129,8 @@
           "descricao": "Cheddar, bacon fatiado, maionese verde e salada fresca à sua escolha.",
           "preco": 14,
           "foto": "fotos/fire-bacon.webp",
-          "modelo": "3d/fire-bacon.glb",
-          "medida": "cerca de 12 cm de largura e 7 cm de altura"
+          "modelo": "3d/balde-pipoca.glb",
+          "medida": "demonstração com um balde de pipoca escaneado, de cerca de 20 cm de largura"
         },
         {
           "id": "fire-smash",
