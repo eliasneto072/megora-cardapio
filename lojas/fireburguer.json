@@ -1,0 +1,484 @@
+{
+  "loja": "fireburguer",
+  "indexar": false,
+  "nome": "Fire Burguer",
+  "cidade": "Alagoa Grande - PB",
+  "horario": "Todos os dias, das 18h às 23h",
+  "logo": "fotos/logo.webp",
+  "chamada": "O sabor que acende sua fome! 🔥 Toque em Ver na mesa para ver o lanche no tamanho de verdade, em cima da sua mesa.",
+  "aviso": "Faça o seu pedido no balcão ou com o garçom.",
+  "cores": {
+    "fundo": "#120b08",
+    "cartao": "#21150f",
+    "texto": "#fff3e3",
+    "suave": "#d6b79a",
+    "destaque": "#ffb21a"
+  },
+  "categorias": [
+    {
+      "nome": "Especiais da casa",
+      "itens": [
+        {
+          "id": "cupim",
+          "nome": "Cupim",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, cupim desfiado, maionese grill e geleia à sua escolha: abacaxi com pimenta, cebola caramelizada ou pimenta vermelha.",
+          "preco": 25,
+          "foto": "fotos/cupim.webp"
+        },
+        {
+          "id": "toscano",
+          "nome": "Toscano",
+          "descricao": "Pão brioche amanteigado, linguiça toscana, cream cheese, queijo coalho, maionese caseira e salada fresca.",
+          "preco": 17,
+          "foto": "fotos/toscano.webp"
+        },
+        {
+          "id": "costela",
+          "nome": "Costela",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, muçarela, costela desfiada, barbecue, bacon fatiado, cebola roxa e maionese caseira.",
+          "preco": 23,
+          "foto": "fotos/costela.webp"
+        },
+        {
+          "id": "reinado",
+          "nome": "Reinado",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, queijo do reino, bacon fatiado, cream cheese, cebola caramelizada e maionese caseira.",
+          "preco": 14.99,
+          "foto": "fotos/reinado.webp",
+          "precoDe": 20
+        },
+        {
+          "id": "fire-gouda",
+          "nome": "Fire Gouda",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, cheddar, 4 almofadinhas de queijo gouda e molho especial sweet chili de goiabada.",
+          "preco": 19.99,
+          "foto": "fotos/fire-gouda.webp"
+        },
+        {
+          "id": "fire-sweet",
+          "nome": "Fire Sweet",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 150 g, muçarela, bacon fatiado, doce de leite e chuva de parmesão.",
+          "preco": 23.99,
+          "foto": "fotos/fire-sweet.webp"
+        }
+      ]
+    },
+    {
+      "nome": "Tradicionais Fire",
+      "itens": [
+        {
+          "id": "fire-classico",
+          "nome": "Fire Clássico",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, maionese verde e salada fresca à sua escolha.",
+          "preco": 12,
+          "foto": "fotos/fire-classico.webp"
+        },
+        {
+          "id": "fire-picante",
+          "nome": "Fire Picante",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, cebola crispy, molho especial picante e salada.",
+          "preco": 13,
+          "foto": "fotos/fire-picante.webp"
+        },
+        {
+          "id": "fire-bacon",
+          "nome": "Fire Bacon",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, bacon fatiado, maionese verde e salada fresca à sua escolha.",
+          "preco": 14,
+          "foto": "fotos/fire-bacon.webp",
+          "modelo": "3d/fire-bacon.glb",
+          "medida": "cerca de 12 cm de largura"
+        },
+        {
+          "id": "fire-smash",
+          "nome": "Fire Smash",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.",
+          "preco": 16,
+          "foto": "fotos/fire-smash.webp"
+        },
+        {
+          "id": "fire-sertanejo",
+          "nome": "Fire Sertanejo",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, carne de sol desfiada, queijo coalho, maionese verde e salada fresca à sua escolha.",
+          "preco": 18,
+          "foto": "fotos/fire-sertanejo.webp"
+        },
+        {
+          "id": "fire-nordestino",
+          "nome": "Fire Nordestino",
+          "descricao": "Pão brioche amanteigado, hambúrguer artesanal de 100 g, cheddar, carne de sol na nata, queijo coalho, maionese verde e salada fresca à sua escolha.",
+          "preco": 19,
+          "foto": "fotos/fire-nordestino.webp"
+        },
+        {
+          "id": "fire-duplo",
+          "nome": "Fire Duplo",
+          "descricao": "Pão brioche, 2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, cebola crispy, maionese verde e salada fresca.",
+          "preco": 20,
+          "foto": "fotos/fire-duplo.webp"
+        },
+        {
+          "id": "super-fire",
+          "nome": "Super Fire",
+          "descricao": "Pão brioche amanteigado, 2 hambúrgueres artesanais de 100 g, 2 fatias de cheddar, 2 anéis de cebola crocantes, maionese verde e salada fresca à sua escolha.",
+          "preco": 21,
+          "foto": "fotos/super-fire.webp"
+        },
+        {
+          "id": "fire-triplo",
+          "nome": "Fire Triplo",
+          "descricao": "Pão brioche amanteigado, 3 hambúrgueres artesanais de 100 g, 3 fatias de cheddar, bacon, baconese e salada fresca à sua escolha.",
+          "preco": 25,
+          "foto": "fotos/fire-triplo.webp"
+        },
+        {
+          "id": "fire-simples",
+          "nome": "Fire Simples",
+          "descricao": "Pão brioche amanteigado, hambúrguer industrializado, cheddar, maionese verde e salada fresca à sua escolha.",
+          "preco": 8.99,
+          "foto": "fotos/fire-simples.webp"
+        }
+      ]
+    },
+    {
+      "nome": "Promoções",
+      "itens": [
+        {
+          "id": "tercou",
+          "nome": "Terçou",
+          "descricao": "Fire Bacon e batata P.",
+          "preco": 20,
+          "precoDe": 25
+        },
+        {
+          "id": "relampago-smash-classico",
+          "nome": "Relâmpago",
+          "descricao": "1 Fire Smash e 1 Fire Clássico.",
+          "preco": 22.99,
+          "precoDe": 28
+        },
+        {
+          "id": "relampago-2-smash",
+          "nome": "Relâmpago duplo",
+          "descricao": "2 Fire Smash e 1 Guaraná lata.",
+          "preco": 29.99,
+          "precoDe": 38
+        }
+      ]
+    },
+    {
+      "nome": "Combos",
+      "itens": [
+        {
+          "id": "combo-1",
+          "nome": "Combo 1",
+          "descricao": "1 Fire Clássico, batata simples P e Guaraná lata.",
+          "preco": 24.99
+        },
+        {
+          "id": "combo-2",
+          "nome": "Combo 2",
+          "descricao": "2 Fire Bacon, batata simples P e Guaraná 1 litro.",
+          "preco": 44.99
+        },
+        {
+          "id": "combo-3",
+          "nome": "Combo 3",
+          "descricao": "3 Fire Smash, Batata Super e Guaraná 1 litro.",
+          "preco": 69.99
+        },
+        {
+          "id": "combo-black",
+          "nome": "Combo Black",
+          "descricao": "1 Fire Bacon, batata P e Pepsi Black lata.",
+          "preco": 27.99
+        },
+        {
+          "id": "combo-super",
+          "nome": "Combo Super",
+          "descricao": "2 Super Fire e batata simples P.",
+          "preco": 47.99
+        },
+        {
+          "id": "combo-casal",
+          "nome": "Combo Casal",
+          "descricao": "2 Fire Clássico, batata simples P e Guaraná lata.",
+          "preco": 34.99
+        },
+        {
+          "id": "combo-dog",
+          "nome": "Combo Dog",
+          "descricao": "2 Fire Dogs (frango ou carne), batata simples P e Guaraná lata.",
+          "preco": 39.99
+        },
+        {
+          "id": "combo-familia",
+          "nome": "Combo Família",
+          "descricao": "4 Fire Clássico, batata frita P e Guaraná 1 litro.",
+          "preco": 59.99
+        },
+        {
+          "id": "combo-kids",
+          "nome": "Combo Kids",
+          "descricao": "1 Fire Clássico (só carne e queijo), mini batata frita, refrigerante ou suco de 200 ml e Fini.",
+          "preco": 18.99
+        },
+        {
+          "id": "kids-1",
+          "nome": "Kids 1",
+          "descricao": "1 Fire Clássico, batata P, Guaraná lata e 1 Fini.",
+          "preco": 24.99,
+          "precoDe": 31
+        },
+        {
+          "id": "kids-2",
+          "nome": "Kids 2",
+          "descricao": "2 Fire Smash, batata P, Guaraná 1 litro e 2 Fini.",
+          "preco": 44.99,
+          "precoDe": 57
+        }
+      ]
+    },
+    {
+      "nome": "Fire Dogs",
+      "itens": [
+        {
+          "id": "dog-carne-de-sol",
+          "nome": "Dog carne de sol na nata",
+          "descricao": "Pão brioche, linguiça defumada, carne de sol na nata, vinagrete, batata palha e muçarela maçaricada.",
+          "preco": 16,
+          "foto": "fotos/dog-carne-de-sol.webp"
+        },
+        {
+          "id": "dog-carne",
+          "nome": "Dog carne e linguiça",
+          "descricao": "Pão brioche, linguiça defumada, carne artesanal, vinagrete, batata palha e muçarela maçaricada.",
+          "preco": 14,
+          "foto": "fotos/dog-carne.webp"
+        },
+        {
+          "id": "dog-frango",
+          "nome": "Dog frango e linguiça",
+          "descricao": "Pão brioche, linguiça defumada, frango desfiado, vinagrete, batata palha e muçarela maçaricada.",
+          "preco": 14,
+          "foto": "fotos/dog-frango.webp"
+        }
+      ]
+    },
+    {
+      "nome": "Batatas e porções",
+      "itens": [
+        {
+          "id": "batata-simples",
+          "nome": "Batata simples",
+          "preco": 10.99,
+          "foto": "fotos/batata-simples.webp"
+        },
+        {
+          "id": "batata-grande",
+          "nome": "Batata simples grande",
+          "preco": 16,
+          "foto": "fotos/batata-grande.webp"
+        },
+        {
+          "id": "batata-super",
+          "nome": "Batata Super",
+          "descricao": "Com creme de cheddar e bacon crocante.",
+          "preco": 19.99,
+          "foto": "fotos/batata-super.webp"
+        },
+        {
+          "id": "batata-costela",
+          "nome": "Explosão de costela",
+          "descricao": "400 g de batata frita crocante com costela desfiada, molho barbecue e cebolinha fresca.",
+          "preco": 25.99,
+          "foto": "fotos/batata-costela.webp"
+        },
+        {
+          "id": "aneis-de-cebola",
+          "nome": "Anéis de cebola empanados",
+          "descricao": "10 unidades.",
+          "preco": 15,
+          "foto": "fotos/aneis-de-cebola.webp"
+        },
+        {
+          "id": "travesseiro-gouda",
+          "nome": "Travesseiro de queijo gouda",
+          "descricao": "8 almofadinhas empanadas, recheadas com gouda. Crocantes por fora, cremosas por dentro.",
+          "preco": 20,
+          "foto": "fotos/travesseiro-gouda.webp"
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "itens": [
+        {
+          "id": "coca-lata",
+          "nome": "Coca-Cola lata",
+          "preco": 6
+        },
+        {
+          "id": "coca-zero-lata",
+          "nome": "Coca-Cola Zero lata",
+          "preco": 6
+        },
+        {
+          "id": "guarana-lata",
+          "nome": "Guaraná Antarctica lata",
+          "preco": 6
+        },
+        {
+          "id": "pepsi-black-lata",
+          "nome": "Pepsi Black lata",
+          "preco": 6
+        },
+        {
+          "id": "fanta-uva-lata",
+          "nome": "Fanta Uva lata",
+          "preco": 6
+        },
+        {
+          "id": "fanta-laranja-lata",
+          "nome": "Fanta Laranja lata",
+          "preco": 6
+        },
+        {
+          "id": "coca-1l",
+          "nome": "Coca-Cola 1 litro",
+          "preco": 12
+        },
+        {
+          "id": "coca-zero-1l",
+          "nome": "Coca-Cola Zero 1 litro",
+          "preco": 12
+        },
+        {
+          "id": "guarana-1l",
+          "nome": "Guaraná Antarctica 1 litro",
+          "preco": 10
+        },
+        {
+          "id": "fanta-1l",
+          "nome": "Fanta 1 litro",
+          "preco": 10
+        },
+        {
+          "id": "h2o-limoneto",
+          "nome": "H2OH! Limoneto 500 ml",
+          "preco": 7
+        },
+        {
+          "id": "agua",
+          "nome": "Água mineral 500 ml",
+          "preco": 3
+        },
+        {
+          "id": "agua-com-gas",
+          "nome": "Água com gás 500 ml",
+          "preco": 4
+        },
+        {
+          "id": "heineken",
+          "nome": "Heineken 330 ml",
+          "preco": 10
+        },
+        {
+          "id": "budweiser",
+          "nome": "Budweiser 330 ml",
+          "preco": 8
+        },
+        {
+          "id": "stella",
+          "nome": "Stella Artois 330 ml",
+          "preco": 8
+        },
+        {
+          "id": "cabare-ice",
+          "nome": "Cabaré Ice limão 275 ml",
+          "preco": 8
+        },
+        {
+          "id": "red-bull",
+          "nome": "Red Bull 250 ml",
+          "preco": 14.99
+        }
+      ]
+    },
+    {
+      "nome": "Sucos",
+      "itens": [
+        {
+          "id": "suco-acerola",
+          "nome": "Suco de acerola",
+          "preco": 7
+        },
+        {
+          "id": "suco-caja",
+          "nome": "Suco de cajá",
+          "preco": 7
+        },
+        {
+          "id": "suco-caju",
+          "nome": "Suco de caju",
+          "preco": 7
+        },
+        {
+          "id": "suco-graviola",
+          "nome": "Suco de graviola",
+          "preco": 7
+        },
+        {
+          "id": "suco-maracuja",
+          "nome": "Suco de maracujá",
+          "preco": 7
+        },
+        {
+          "id": "kapo",
+          "nome": "Kapo",
+          "preco": 4.99
+        }
+      ]
+    },
+    {
+      "nome": "Molhos e geleias",
+      "itens": [
+        {
+          "id": "molho-verde",
+          "nome": "Maionese verde da casa",
+          "preco": 3
+        },
+        {
+          "id": "maionese-bacon",
+          "nome": "Maionese de bacon",
+          "preco": 3
+        },
+        {
+          "id": "molho-cheddar",
+          "nome": "Molho cheddar",
+          "preco": 3
+        },
+        {
+          "id": "molho-picante",
+          "nome": "Molho picante",
+          "preco": 3
+        },
+        {
+          "id": "geleia-pimenta",
+          "nome": "Geleia de pimenta",
+          "preco": 3
+        },
+        {
+          "id": "cebola-caramelizada",
+          "nome": "Cebola caramelizada",
+          "preco": 3
+        },
+        {
+          "id": "geleia-abacaxi",
+          "nome": "Geleia de abacaxi com pimenta",
+          "preco": 3
+        }
+      ]
+    }
+  ]
+}

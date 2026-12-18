@@ -1,0 +1,8 @@
+/* Cores de Fire Burguer. Montado por scripts/montar.mjs a partir de lojas/fireburguer.json. */
+:root {
+  --fundo: #120b08;
+  --cartao: #21150f;
+  --texto: #fff3e3;
+  --suave: #d6b79a;
+  --destaque: #ffb21a;
+}

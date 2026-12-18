@@ -37,6 +37,8 @@ export function conferirDados(dados, arquivo) {
     if (!/^#[0-9a-fA-F]{6}$/.test(dados.cores?.[cor] ?? '')) problema(`cores.${cor} precisa ser uma cor como #f3a73b`);
   }
   const pastaLoja = join(raiz, 'public', 'cardapio', dados.loja ?? '');
+  if (dados.logo && !/^fotos\/[a-z0-9-]+\.(webp|jpg|png)$/.test(dados.logo)) problema('o "logo" fica em fotos/ (webp, jpg ou png)');
+  else if (dados.logo && !existsSync(join(pastaLoja, dados.logo))) problema(`logo "${dados.logo}" não existe em public/cardapio/${dados.loja}/`);
   const ids = new Set();
   if (!Array.isArray(dados.categorias) || !dados.categorias.length) problema('falta "categorias"');
   for (const cat of dados.categorias ?? []) {
@@ -56,6 +58,8 @@ export function conferirDados(dados, arquivo) {
       if (item.usdz && !/^3d\/[a-z0-9-]+\.usdz$/.test(item.usdz)) problema(`${quem}: o USDZ fica em 3d/ e termina em .usdz`);
       if (item.usdz && !item.modelo) problema(`${quem}: tem USDZ mas não tem o modelo .glb`);
       if (item.modelo && !item.medida) problema(`${quem}: lanche em 3D precisa de "medida" (o tamanho real, mostrado ao cliente)`);
+      if (item.precoDe !== undefined && !(typeof item.precoDe === 'number' && item.precoDe > item.preco))
+        problema(`${quem}: "precoDe" (o preço antigo, riscado) precisa ser um número maior que "preco"`);
     }
   }
   return p;
@@ -88,7 +92,9 @@ function pagina(d) {
         <li class="item${i.modelo ? ' tem-3d' : ''}" id="${i.id}">${foto}
           <div class="info">
             <h3>${esc(i.nome)}</h3>${i.descricao ? `\n            <p class="descricao">${esc(i.descricao)}</p>` : ''}
-            <p class="preco">${reais(i.preco)}</p>${ver}
+            <p class="preco">${
+              i.precoDe ? `<s class="preco-de">${reais(i.precoDe)}</s> ` : ''
+            }${reais(i.preco)}</p>${ver}
           </div>
         </li>`;
         })
@@ -117,8 +123,12 @@ function pagina(d) {
   <script src="/cardapio/cardapio.js" defer></script>
 </head>
 <body>${icones}
-  <header class="topo">
-    <h1>${esc(d.nome)}</h1>${d.cidade ? `\n    <p class="cidade">${esc(d.cidade)}</p>` : ''}${d.chamada ? `\n    <p class="chamada">${esc(d.chamada)}</p>` : ''}
+  <header class="topo${d.logo ? ' com-logo' : ''}">${
+    d.logo ? `\n    <img class="logo" src="${base}/${d.logo}" alt="" width="320" height="320">` : ''
+  }
+    <h1>${esc(d.nome)}</h1>${d.cidade ? `\n    <p class="cidade">${esc(d.cidade)}</p>` : ''}${
+    d.horario ? `\n    <p class="horario">${esc(d.horario)}</p>` : ''
+  }${d.chamada ? `\n    <p class="chamada">${esc(d.chamada)}</p>` : ''}
     <nav class="atalhos" aria-label="Categorias">
       ${nav}
     </nav>
