@@ -250,3 +250,30 @@
     status.hidden = false;
   }
 })();
+
+// Botão de tema claro / escuro (só nas lojas com "coresEscuras"). A escolha fica guardada no celular.
+(() => {
+  'use strict';
+  const botao = document.getElementById('trocar-tema');
+  if (!botao) return;
+  const raiz = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const rotulo = botao.querySelector('.so-leitor');
+  const aplicar = (escuro) => {
+    if (escuro) raiz.dataset.tema = 'escuro';
+    else delete raiz.dataset.tema;
+    botao.setAttribute('aria-pressed', String(escuro));
+    rotulo.textContent = escuro ? 'Usar tema claro' : 'Usar tema escuro';
+    if (meta?.dataset.escuro) meta.content = escuro ? meta.dataset.escuro : meta.dataset.claro;
+  };
+  aplicar(raiz.dataset.tema === 'escuro');
+  botao.addEventListener('click', () => {
+    const escuro = raiz.dataset.tema !== 'escuro';
+    aplicar(escuro);
+    try {
+      localStorage.setItem('cardapio-tema', escuro ? 'escuro' : 'claro');
+    } catch {
+      // Sem localStorage: troca só nesta visita.
+    }
+  });
+})();
