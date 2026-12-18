@@ -301,7 +301,9 @@ button {
   color: var(--destaque);
 }
 .rodape .megora-ra-botao {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin-top: 0.6rem;
   padding: 0.55rem 1.1rem;
   border-radius: 999px;
