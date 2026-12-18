@@ -172,6 +172,65 @@ button {
   margin: 1.1rem 0 0;
   color: var(--suave);
 }
+/* Busca no cardápio */
+.busca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 1.2rem auto 0;
+  max-width: 28rem;
+}
+.busca > svg {
+  position: absolute;
+  left: 0.95rem;
+  color: var(--suave);
+  pointer-events: none;
+}
+.busca input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 3rem 0.6rem 2.8rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--cartao);
+  color: var(--texto);
+  font: inherit;
+  font-size: 1rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.busca input::placeholder {
+  color: var(--suave);
+  opacity: 0.8;
+}
+.busca input::-webkit-search-cancel-button {
+  display: none;
+}
+.busca input:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 1px;
+}
+.busca-limpar {
+  position: absolute;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--suave);
+  cursor: pointer;
+}
+.busca-vazia:empty {
+  display: none;
+}
+.busca-vazia {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--suave);
+}
 
 /* Categorias: a barra gruda no alto e marca onde o cliente está */
 .atalhos {
@@ -361,6 +420,8 @@ main {
   flex: none;
   width: 6.75rem;
   height: 6.75rem;
+  border-radius: calc(var(--raio) - 0.25rem);
+  background: color-mix(in srgb, var(--texto) 6%, transparent);
 }
 .foto {
   width: 100%;
