@@ -48,7 +48,9 @@
       return null;
     }
   };
-  const modosAR = () => (ler(localStorage, SEM_SV) ? 'webxr quick-look' : 'scene-viewer webxr quick-look');
+  // O WebXR vem primeiro: em celular onde ele funciona (o Chrome confere antes), abre a câmera
+  // direto; se não, o model-viewer passa para o Scene Viewer.
+  const modosAR = () => (ler(localStorage, SEM_SV) ? 'webxr quick-look' : 'webxr scene-viewer quick-look');
 
   let carregarVisualizador;
   function visualizador() {
@@ -93,8 +95,8 @@
       src: d.modelo,
       alt: `${d.nome} em 3D`,
       ar: '',
-      // Android: primeiro o Scene Viewer do Google (o app de RA do celular, que acha a mesa e
-      // segura o lanche no lugar melhor); se não tiver, o WebXR do Chrome. iPhone: AR Quick Look.
+      // Android: primeiro a RA do próprio Chrome (WebXR); se o celular não tiver, o Scene Viewer
+      // do app Google. No Galaxy A16 o app Google não abre o 3D e o WebXR abre. iPhone: AR Quick Look.
       'ar-modes': modosAR(),
       // Tamanho real travado: o cliente não consegue aumentar o lanche.
       'ar-scale': 'fixed',
