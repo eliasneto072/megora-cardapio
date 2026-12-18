@@ -127,7 +127,7 @@ function ladoImagem(b) {
   return 0;
 }
 
-// 6. Tamanhos: fotos até 60 KB; modelo 3D até 5 MB e comprimido (Draco); nenhum arquivo acima de
+// 6. Tamanhos: fotos até 60 KB; modelo 3D até 5 MB (acima de 3 MB, só com Draco); nenhum arquivo acima de
 //    25 MiB (limite da Cloudflare no plano grátis)
 const MB = 1024 * 1024;
 for (const arquivo of todos) {
@@ -143,7 +143,8 @@ for (const arquivo of todos) {
       continue;
     }
     const json = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
-    if (!json.extensionsUsed?.includes('KHR_draco_mesh_compression')) erro(`public/${arquivo} não está comprimido: passe pelo npm run otimizar`);
+    if (tamanho > 3 * MB && !json.extensionsUsed?.includes('KHR_draco_mesh_compression'))
+      erro(`public/${arquivo} tem mais de 3 MB sem compressão: npm run otimizar -- ... --draco (ou menos triângulos)`);
     if ((json.images ?? []).some((i) => i.uri && !i.uri.startsWith('data:'))) erro(`public/${arquivo} aponta para textura fora do arquivo`);
     // O Scene Viewer (Ver na mesa no Android) só lê textura JPEG ou PNG de até 2048 x 2048.
     const binInicio = 20 + glb.readUInt32LE(12) + 8;
