@@ -57,7 +57,8 @@ for (const [caminho, conteudo] of Object.entries(saida)) {
   const atual = existsSync(join(raiz, caminho)) ? readFileSync(join(raiz, caminho), 'utf8') : null;
   if (atual !== conteudo) erro(`${caminho} está diferente de lojas/*.json: rode npm run montar e publique de novo`);
 }
-for (const pagina of todos.filter((a) => /^cardapio\/[^/]+\/index\.html$/.test(a))) {
+// teste-ra/ não é loja: é a página de teste do Ver na mesa.
+for (const pagina of todos.filter((a) => /^cardapio\/[^/]+\/index\.html$/.test(a) && a !== 'cardapio/teste-ra/index.html')) {
   if (!Object.hasOwn(saida, `public/${pagina}`)) erro(`public/${pagina} não tem arquivo de dados em lojas/ (apague a pasta ou crie o .json)`);
 }
 

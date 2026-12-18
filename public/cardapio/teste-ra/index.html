@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Página de teste do "Ver na mesa" (realidade aumentada). Não é de loja: serve para descobrir, num
+     celular, qual caminho de RA funciona. Abra pelo Chrome e toque nos botões em ordem. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Teste do Ver na mesa | Megora</title>
+  <link rel="stylesheet" href="/cardapio/teste-ra/teste.css">
+  <script src="/cardapio/teste-ra/teste.js" defer></script>
+</head>
+<body>
+  <h1>Teste do Ver na mesa</h1>
+  <p>Abra pelo Chrome. Toque nos botões em ordem e anote o que acontece em cada um.</p>
+
+  <ol class="testes">
+    <li>
+      <a class="botao" id="sv-3d" href="#">1. Abrir o balde no app Google (sem câmera)</a>
+      <p>Testa se o app Google consegue abrir o 3D.</p>
+    </li>
+    <li>
+      <a class="botao" id="sv-ra" href="#">2. Abrir o balde no app Google (com câmera)</a>
+      <p>Testa o Scene Viewer, o primeiro caminho do Ver na mesa.</p>
+    </li>
+    <li>
+      <button class="botao" id="webxr" type="button">3. Abrir o balde pela RA do Chrome</button>
+      <p>Testa o WebXR, o segundo caminho.</p>
+      <div id="palco"></div>
+    </li>
+  </ol>
+
+  <h2>Este celular</h2>
+  <pre id="info">Lendo…</pre>
+  <button class="botao secundario" id="limpar" type="button">Esquecer a falha guardada</button>
+</body>
+</html>
