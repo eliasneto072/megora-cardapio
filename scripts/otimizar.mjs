@@ -9,8 +9,8 @@
 //   3. Põe o lanche "em pé" na origem: a base encosta na mesa no Ver na mesa.
 //   4. Junta partes repetidas e tira o que não é usado.
 //   5. Simplifica a malha se passar de 100 mil triângulos (--triangulos para mudar).
-//   6. Texturas em WebP, no máximo 2048 x 2048 (--textura 1024 para diminuir;
-//      --formato jpeg se o Ver na mesa do Android pelo Scene Viewer não mostrar a cor).
+//   6. Texturas em JPEG, no máximo 2048 x 2048 (--textura 1024 para diminuir). É o limite do
+//      Scene Viewer, o Ver na mesa do Android: textura WebP ou maior que 2048 ele não abre.
 //   7. Comprime a malha com Draco.
 //
 // Não edita o modelo (cortar prato, fechar buraco): isso é no KIRI ou no Blender, antes.
@@ -28,7 +28,7 @@ const { values: op, positionals } = parseArgs({
   options: {
     'largura-cm': { type: 'string' },
     textura: { type: 'string', default: '2048' },
-    formato: { type: 'string', default: 'webp' },
+    formato: { type: 'string', default: 'jpeg' },
     triangulos: { type: 'string', default: '100000' },
   },
 });
@@ -42,6 +42,10 @@ if (!['webp', 'jpeg'].includes(op.formato)) {
   process.exit(1);
 }
 const ladoTextura = Number(op.textura);
+if (!(ladoTextura > 0 && ladoTextura <= 2048)) {
+  console.error('--textura vai até 2048 (o Ver na mesa do Android não abre textura maior)');
+  process.exit(1);
+}
 const maxTriangulos = Number(op.triangulos);
 
 const mb = (bytes) => (bytes / 1024 / 1024).toFixed(2).replace('.', ',') + ' MB';
