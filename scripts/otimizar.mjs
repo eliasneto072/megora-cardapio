@@ -8,10 +8,12 @@
 //   2. Com --largura-cm, ajusta o tamanho para a largura medida (o lado maior, visto de cima).
 //   3. Põe o lanche "em pé" na origem: a base encosta na mesa no Ver na mesa.
 //   4. Junta partes repetidas e tira o que não é usado.
-//   5. Simplifica a malha se passar de 100 mil triângulos (--triangulos para mudar).
+//   5. Simplifica a malha se passar de 50 mil triângulos (--triangulos para mudar). É a faixa
+//      que o Scene Viewer (Ver na mesa do Android) recomenda.
 //   6. Texturas em JPEG, no máximo 2048 x 2048 (--textura 1024 para diminuir). É o limite do
 //      Scene Viewer, o Ver na mesa do Android: textura WebP ou maior que 2048 ele não abre.
-//   7. Comprime a malha com Draco.
+//   7. Só com --draco comprime a malha com Draco. Sem Draco o arquivo fica maior, mas abre
+//      em qualquer app de realidade aumentada do Android.
 //
 // Não edita o modelo (cortar prato, fechar buraco): isso é no KIRI ou no Blender, antes.
 import { statSync } from 'node:fs';
@@ -29,7 +31,8 @@ const { values: op, positionals } = parseArgs({
     'largura-cm': { type: 'string' },
     textura: { type: 'string', default: '2048' },
     formato: { type: 'string', default: 'jpeg' },
-    triangulos: { type: 'string', default: '100000' },
+    triangulos: { type: 'string', default: '50000' },
+    draco: { type: 'boolean', default: false },
   },
 });
 const [entrada, saida] = positionals;
@@ -115,7 +118,7 @@ await doc.transform(
   resample(),
   prune(),
   textureCompress({ encoder: sharp, targetFormat: op.formato, resize: [ladoTextura, ladoTextura], quality: 85 }),
-  draco(),
+  ...(op.draco ? [draco()] : []),
 );
 
 await io.write(saida, doc);

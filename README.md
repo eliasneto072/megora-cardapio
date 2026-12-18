@@ -35,7 +35,7 @@ public/
         ├── fotos/           fotos do cardápio (webp, até 60 KB)
         └── 3d/              modelos otimizados (glb, até 5 MB; usdz opcional)
 scripts/
-├── otimizar.mjs             deixa o modelo leve (glTF Transform: Draco + WebP)
+├── otimizar.mjs             deixa o modelo leve (glTF Transform: 50 mil triângulos + textura JPEG)
 ├── montar.mjs               monta a página de cada loja
 ├── conferir.mjs             a conferência (npm run verificar)
 ├── copiar-vendor.mjs        copia o model-viewer e o Draco para vendor/
@@ -53,7 +53,7 @@ scripts/
    npm run otimizar -- C:/Users/.../x-bacon-bruto.glb public/cardapio/<loja>/3d/x-bacon.glb
    ```
 
-   O script mostra o tamanho do lanche em centímetros: **confira com a medida da régua**. Se não bater, rode de novo com `--largura-cm 11,5` (a largura medida, vista de cima). O alvo é de 2 a 5 MB; se passar, use `--textura 1024`.
+   O script mostra o tamanho do lanche em centímetros: **confira com a medida da régua**. Se não bater, rode de novo com `--largura-cm 11,5` (a largura medida, vista de cima). Sai com até 50 mil triângulos, textura JPEG de até 2048 px e **sem Draco**, porque o Scene Viewer do Android pode não abrir modelo com Draco. O alvo é até 3 MB; se passar, use `--textura 1024` (o `--draco` existe, mas só para quem não precisa do Android).
 3. Foto do cardápio em `public/cardapio/<loja>/fotos/` (webp, até 60 KB).
 4. No `lojas/<loja>.json`, no item: `"modelo": "3d/x-bacon.glb"`, `"medida": "11 cm de largura"` e, se tiver, `"usdz": "3d/x-bacon.usdz"`.
 5. `npm run montar` e `npm run verificar`.
@@ -107,7 +107,7 @@ Com a demo publicada, em megora.com.br/cardapio/demo:
 - [ ] **iPhone (Safari):** Ver na mesa abre o Quick Look, o lanche fica no tamanho certo (régua do lado) e não dá para aumentar.
 - [ ] **iPhone dentro do Instagram e do WhatsApp:** aparece a dica de abrir no navegador; seguindo a dica, funciona.
 - [ ] **Android (Chrome):** Ver na mesa abre a câmera, tamanho certo, sem aumentar.
-- [ ] **Android (Samsung Internet), que é o navegador que o QR costuma abrir no Samsung:** aqui pode abrir pelo Scene Viewer do Google. O Scene Viewer só abre textura JPEG ou PNG de até 2048 px: o `npm run otimizar` já sai assim, e a conferência barra modelo com textura WebP ou maior.
+- [ ] **Android (Samsung Internet), que é o navegador que o QR costuma abrir no Samsung:** aqui pode abrir pelo Scene Viewer do Google. O Scene Viewer só abre textura JPEG ou PNG de até 2048 px e pode recusar Draco: o `npm run otimizar` já sai assim, e a conferência barra modelo com textura WebP ou maior.
 - [ ] **Android simples, no 4G:** tempo do toque até o lanche aparecer (meta: poucos segundos).
 - [ ] **iPhone com o USDZ gerado na hora:** cor e textura parecidas com o 3D da tela; se ficar ruim, testar com o USDZ do KIRI.
 - [ ] **iPhone antigo (iOS 16.3 ou anterior):** o visualizador pode aparecer sem estilo por causa da regra de segurança; anotar se acontecer.
