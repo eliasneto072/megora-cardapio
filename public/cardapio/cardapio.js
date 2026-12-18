@@ -27,7 +27,28 @@
     semRA: 'Este celular não tem a câmera de realidade aumentada, mas você pode girar o lanche com o dedo para ver todos os lados.',
     computador: 'No computador o lanche aparece só na tela. Abra o cardápio pelo celular para ver na mesa.',
     falhou: 'A câmera não abriu neste celular. Você ainda pode girar o lanche com o dedo.',
+    deNovo: 'Toque em "Ver na mesa" de novo para abrir a câmera.',
   };
+
+  // Alguns Android não abrem o Scene Viewer (o app Google falta, está desativado ou velho): o
+  // celular mostra uma página branca e volta ao cardápio. Isso fica guardado no aparelho, e daí
+  // em diante o "Ver na mesa" vai direto pelo WebXR do Chrome.
+  const FALHA_SV = '#model-viewer-no-ar-fallback';
+  const SEM_SV = 'cardapio-sem-scene-viewer';
+  const REABRIR = 'cardapio-reabrir';
+  const guardar = (onde, chave, valor) => {
+    try {
+      valor == null ? onde.removeItem(chave) : onde.setItem(chave, valor);
+    } catch {}
+  };
+  const ler = (onde, chave) => {
+    try {
+      return onde.getItem(chave);
+    } catch {
+      return null;
+    }
+  };
+  const modosAR = () => (ler(localStorage, SEM_SV) ? 'webxr quick-look' : 'scene-viewer webxr quick-look');
 
   let carregarVisualizador;
   function visualizador() {
@@ -50,7 +71,7 @@
     dica.hidden = !texto;
   }
 
-  async function abrir(botao) {
+  async function abrir(botao, depoisDaFalha = false) {
     const d = botao.dataset;
     titulo.textContent = d.nome;
     medida.textContent = d.medida ? `Tamanho real: ${d.medida}.` : '';
@@ -74,7 +95,7 @@
       ar: '',
       // Android: primeiro o Scene Viewer do Google (o app de RA do celular, que acha a mesa e
       // segura o lanche no lugar melhor); se não tiver, o WebXR do Chrome. iPhone: AR Quick Look.
-      'ar-modes': 'scene-viewer webxr quick-look',
+      'ar-modes': modosAR(),
       // Tamanho real travado: o cliente não consegue aumentar o lanche.
       'ar-scale': 'fixed',
       'ar-placement': 'floor',
@@ -98,6 +119,8 @@
     botaoAR.className = 'botao-ar';
     botaoAR.innerHTML = '<svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa';
     mv.append(botaoAR);
+    // Se o Scene Viewer falhar e o navegador recarregar o cardápio, este lanche abre de novo.
+    botaoAR.addEventListener('click', () => guardar(sessionStorage, REABRIR, d.nome));
 
     let pronto = false;
     mv.addEventListener('progress', (e) => {
@@ -109,12 +132,18 @@
       estado.textContent = textos.girar;
       if (dentroDeApp) mostrarDica(textos.abrirNavegador);
       else if (!mv.canActivateAR) mostrarDica(celular ? textos.semRA : textos.computador);
+      else if (depoisDaFalha) mostrarDica(textos.deNovo);
     });
     mv.addEventListener('error', () => {
       estado.textContent = textos.erro;
     });
     mv.addEventListener('ar-status', (e) => {
-      if (e.detail.status === 'failed') mostrarDica(dentroDeApp ? textos.abrirNavegador : textos.falhou);
+      if (e.detail.status !== 'failed') return;
+      // Falhou o Scene Viewer sem recarregar a página: o próximo toque já vai pelo WebXR.
+      if (ler(localStorage, SEM_SV) && mv.getAttribute('ar-modes') !== modosAR()) {
+        mv.setAttribute('ar-modes', modosAR());
+        mostrarDica(textos.deNovo);
+      } else mostrarDica(dentroDeApp ? textos.abrirNavegador : textos.falhou);
     });
 
     palco.append(mv);
@@ -133,7 +162,17 @@
   visor.addEventListener('close', () => palco.replaceChildren());
 
   // Quem volta do Scene Viewer sem conseguir abrir chega com este final no endereço.
-  if (location.hash === '#model-viewer-no-ar-fallback') history.replaceState(null, '', location.pathname);
+  addEventListener('hashchange', () => {
+    if (location.hash === FALHA_SV) guardar(localStorage, SEM_SV, '1');
+  });
+  const reabrir = ler(sessionStorage, REABRIR);
+  guardar(sessionStorage, REABRIR, null);
+  if (location.hash === FALHA_SV) {
+    guardar(localStorage, SEM_SV, '1');
+    history.replaceState(null, '', location.pathname);
+    const botao = reabrir && [...document.querySelectorAll('.ver-3d')].find((b) => b.dataset.nome === reabrir);
+    if (botao) abrir(botao, true);
+  }
 })();
 
 // Detalhe do lanche, categoria ativa na barra e "Aberto agora".
