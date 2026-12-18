@@ -72,8 +72,9 @@
       src: d.modelo,
       alt: `${d.nome} em 3D`,
       ar: '',
-      // Android: Chrome (WebXR) ou Scene Viewer do Google. iPhone: AR Quick Look da Apple.
-      'ar-modes': 'webxr scene-viewer quick-look',
+      // Android: primeiro o Scene Viewer do Google (o app de RA do celular, que acha a mesa e
+      // segura o lanche no lugar melhor); se não tiver, o WebXR do Chrome. iPhone: AR Quick Look.
+      'ar-modes': 'scene-viewer webxr quick-look',
       // Tamanho real travado: o cliente não consegue aumentar o lanche.
       'ar-scale': 'fixed',
       'ar-placement': 'floor',

@@ -112,6 +112,21 @@ if (todos.includes('_redirects')) {
   }
 }
 
+// Maior lado de uma imagem JPEG ou PNG, lido do cabeçalho (0 se não souber).
+function ladoImagem(b) {
+  if (b[0] === 0x89 && b.toString('latin1', 1, 4) === 'PNG') return Math.max(b.readUInt32BE(16), b.readUInt32BE(20));
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) return 0;
+      const marca = b[i + 1];
+      if (marca >= 0xc0 && marca <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marca)) return Math.max(b.readUInt16BE(i + 5), b.readUInt16BE(i + 7));
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  }
+  return 0;
+}
+
 // 6. Tamanhos: fotos até 60 KB; modelo 3D até 5 MB e comprimido (Draco); nenhum arquivo acima de
 //    25 MiB (limite da Cloudflare no plano grátis)
 const MB = 1024 * 1024;
@@ -130,6 +145,19 @@ for (const arquivo of todos) {
     const json = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
     if (!json.extensionsUsed?.includes('KHR_draco_mesh_compression')) erro(`public/${arquivo} não está comprimido: passe pelo npm run otimizar`);
     if ((json.images ?? []).some((i) => i.uri && !i.uri.startsWith('data:'))) erro(`public/${arquivo} aponta para textura fora do arquivo`);
+    // O Scene Viewer (Ver na mesa no Android) só lê textura JPEG ou PNG de até 2048 x 2048.
+    const binInicio = 20 + glb.readUInt32LE(12) + 8;
+    for (const img of json.images ?? []) {
+      if (img.bufferView === undefined) continue;
+      const vista = json.bufferViews[img.bufferView];
+      const bytes = glb.subarray(binInicio + (vista.byteOffset ?? 0), binInicio + (vista.byteOffset ?? 0) + vista.byteLength);
+      if (img.mimeType === 'image/webp') {
+        erro(`public/${arquivo} tem textura WebP, que o Ver na mesa do Android não lê: npm run otimizar -- ... --formato jpeg`);
+        continue;
+      }
+      const lado = ladoImagem(bytes);
+      if (lado > 2048) erro(`public/${arquivo} tem textura de ${lado} px; o Ver na mesa do Android aceita até 2048 (npm run otimizar -- ... --textura 2048)`);
+    }
   }
 }
 

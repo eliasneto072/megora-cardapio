@@ -107,7 +107,7 @@ Com a demo publicada, em megora.com.br/cardapio/demo:
 - [ ] **iPhone (Safari):** Ver na mesa abre o Quick Look, o lanche fica no tamanho certo (régua do lado) e não dá para aumentar.
 - [ ] **iPhone dentro do Instagram e do WhatsApp:** aparece a dica de abrir no navegador; seguindo a dica, funciona.
 - [ ] **Android (Chrome):** Ver na mesa abre a câmera, tamanho certo, sem aumentar.
-- [ ] **Android (Samsung Internet), que é o navegador que o QR costuma abrir no Samsung:** aqui pode abrir pelo Scene Viewer do Google. O Scene Viewer pode não aceitar textura WebP; se o lanche aparecer sem cor ou não abrir, otimizar de novo com `--formato jpeg` e testar outra vez.
+- [ ] **Android (Samsung Internet), que é o navegador que o QR costuma abrir no Samsung:** aqui pode abrir pelo Scene Viewer do Google. O Scene Viewer só abre textura JPEG ou PNG de até 2048 px: o `npm run otimizar` já sai assim, e a conferência barra modelo com textura WebP ou maior.
 - [ ] **Android simples, no 4G:** tempo do toque até o lanche aparecer (meta: poucos segundos).
 - [ ] **iPhone com o USDZ gerado na hora:** cor e textura parecidas com o 3D da tela; se ficar ruim, testar com o USDZ do KIRI.
 - [ ] **iPhone antigo (iOS 16.3 ou anterior):** o visualizador pode aparecer sem estilo por causa da regra de segurança; anotar se acontecer.
