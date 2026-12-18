@@ -78,6 +78,8 @@
       'ar-scale': 'fixed',
       'ar-placement': 'floor',
       'camera-controls': '',
+      // Sem olhar por baixo: o scan não tem o fundo do pão (ele estava no prato).
+      'max-camera-orbit': 'auto 95deg auto',
       'auto-rotate': '',
       'touch-action': 'pan-y',
       'shadow-intensity': '1',
