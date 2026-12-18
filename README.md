@@ -66,6 +66,10 @@ Editar `lojas/<loja>.json`, rodar `npm run montar`, conferir e publicar. A confe
 
 Copiar `lojas/demo.json` para `lojas/<loja>.json`, trocar `"loja"` (vira o endereço), nome, cores e itens, criar `public/cardapio/<loja>/fotos/` e `3d/`, e rodar `npm run montar`. A plaquinha da mesa é do tipo "outro link" no sistema das plaquinhas, apontando para `https://megora.com.br/cardapio/<loja>`.
 
+
+Campos opcionais da loja: `"logo": "fotos/logo.webp"` (aparece redondo no topo), `"horario"` (linha embaixo da cidade). No item: `"precoDe": 20` mostra o preço antigo riscado ao lado do `"preco"` (promoção).
+
+Lojas no ar: `demo` (exemplo) e `fireburguer` (Fire Burguer, Alagoa Grande, ainda com `"indexar": false` e o lanche de teste no Fire Bacon até o scan real).
 ---
 
 ## Publicar (no PC do Elias)

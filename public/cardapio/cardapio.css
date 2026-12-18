@@ -49,6 +49,27 @@ h3 {
   margin: 0.25rem 0 0;
   color: var(--suave);
 }
+.horario {
+  margin: 0.15rem 0 0;
+  color: var(--suave);
+  font-size: 0.92rem;
+}
+/* Loja com logo: logo no centro, nome e cidade embaixo. */
+.com-logo {
+  text-align: center;
+}
+.com-logo .chamada {
+  text-align: left;
+}
+.logo {
+  display: block;
+  width: 8.5rem;
+  height: 8.5rem;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--destaque), 0 0 1.75rem color-mix(in srgb, var(--destaque) 45%, transparent);
+}
 .chamada {
   margin: 1rem 0 0;
   padding: 0.75rem 0.9rem;
@@ -129,6 +150,12 @@ main {
   margin: 0.4rem 0 0;
   font-weight: 700;
   color: var(--destaque);
+}
+.preco-de {
+  margin-right: 0.3rem;
+  color: var(--suave);
+  font-weight: 400;
+  font-size: 0.9em;
 }
 .ver-3d {
   margin-top: 0.6rem;
