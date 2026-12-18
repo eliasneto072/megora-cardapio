@@ -23,6 +23,8 @@ const temas = (d) => {
   if (d.coresEscuras) return { padrao: 'claro', outro: 'escuro', cores: d.coresEscuras };
   return null;
 };
+// WhatsApp da Megora (o mesmo do megora.com.br), para a chamada do rodapé de todo cardápio.
+const WHATS_MEGORA = '5583991215777';
 const reais = (valor) => 'R$ ' + valor.toFixed(2).replace('.', ',');
 const ancora = (texto) =>
   texto
@@ -299,7 +301,9 @@ function pagina(d) {
     <aside class="megora-ra">
       <p class="megora-ra-titulo"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Quer o seu cardápio em realidade aumentada?</p>
       <p>Seus lanches em 3D, na mesa do cliente, pela câmera do celular.</p>
-      <a class="megora-ra-botao" href="https://megora.com.br">Peça o seu à Megora</a>
+      <a class="megora-ra-botao" href="https://wa.me/${WHATS_MEGORA}?text=${encodeURIComponent(
+        `Olá! Vi o cardápio da ${d.nome} e quero um cardápio em realidade aumentada.`,
+      )}" rel="noopener"><svg aria-hidden="true"><use href="#i-whats"/></svg> Peça o seu à Megora</a>
     </aside>
     <p class="credito">Cardápio feito pela <a href="https://megora.com.br">Megora</a></p>
   </footer>${
