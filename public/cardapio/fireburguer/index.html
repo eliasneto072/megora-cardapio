@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/cardapio/fireburguer/loja.css">
   <script src="/cardapio/cardapio.js" defer></script>
 </head>
-<body class="loja-fireburguer">
+<body class="loja-fireburguer com-whats">
   <svg class="icones" aria-hidden="true" focusable="false">
     <symbol id="i-mesa" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
     <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -25,20 +25,28 @@
     <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
     <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
     <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></symbol>
     <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.3-4.9.3 1.6 1.1 2.6 2.2 3C11 8.6 11 5.6 12 3z"/></symbol>
   </svg>
-  <header class="topo com-logo">
+  <div class="capa"><img src="/cardapio/fireburguer/fotos/capa.webp" alt="" width="1440" height="360" fetchpriority="high"></div>
+  <header class="topo com-logo com-capa">
     <button type="button" class="trocar-tema" id="trocar-tema">
       <svg class="tema-lua" aria-hidden="true"><use href="#i-lua"/></svg><svg class="tema-sol" aria-hidden="true"><use href="#i-sol"/></svg>
       <span class="so-leitor">Usar tema claro</span>
     </button>
     <img class="logo" src="/cardapio/fireburguer/fotos/logo.webp" alt="" width="320" height="320">
     <h1>Fire Burguer</h1>
-    <ul class="dados">
-      <li><svg aria-hidden="true"><use href="#i-local"/></svg> Alagoa Grande - PB</li>
-      <li><svg aria-hidden="true"><use href="#i-relogio"/></svg> Todos os dias, das 18h às 23h</li>
-    </ul>
-    <p class="status" id="status" data-abre="18:00" data-fecha="23:00" hidden></p>
+    <div class="cartao-loja">
+      <p class="status" id="status" data-abre="18:00" data-fecha="23:00" hidden></p>
+      <ul class="dados">
+        <li><svg aria-hidden="true"><use href="#i-local"/></svg> Alagoa Grande - PB</li>
+        <li><svg aria-hidden="true"><use href="#i-relogio"/></svg> Todos os dias, das 18h às 23h</li>
+      </ul>
+      <dl class="loja-info">
+        <div><dt>Entrega</dt><dd>35 a 60 min</dd></div>
+        <div><dt>Pedido mínimo</dt><dd>Sem pedido mínimo</dd></div>
+      </dl>
+    </div>
     <p class="chamada">O sabor que acende sua fome. Toque num lanche para ver os detalhes.</p>
     <div class="busca" role="search">
       <svg aria-hidden="true"><use href="#i-lupa"/></svg>
@@ -71,11 +79,12 @@
       <button type="button" class="ver-3d ver-3d-grande" data-modelo="/cardapio/fireburguer/3d/fire-bacon.glb" data-poster="/cardapio/fireburguer/fotos/fire-bacon.webp" data-nome="Fire Bacon" data-medida="cerca de 12 cm de largura e 7 cm de altura"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa</button>
     </aside>
     <section class="destaques" aria-labelledby="destaques-titulo">
-      <h2 id="destaques-titulo" class="titulo-secao"><svg aria-hidden="true"><use href="#i-fogo"/></svg> Destaques da casa</h2>
+      <h2 id="destaques-titulo" class="titulo-secao"><svg aria-hidden="true"><use href="#i-fogo"/></svg> Mais pedidos</h2>
       <ul class="carrossel">
         <li>
           <button type="button" class="cartaz" data-item="fire-bacon" aria-haspopup="dialog">
             <img src="/cardapio/fireburguer/fotos/fire-bacon.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="selo-favorito"><svg aria-hidden="true"><use href="#i-fogo"/></svg> O favorito!</span>
             <span class="cartaz-texto">
               <span class="cartaz-nome">Fire Bacon</span>
               <span class="cartaz-preco">R$ 14,00</span>
@@ -694,8 +703,15 @@
   <footer class="rodape">
     <p class="aviso">Faça o seu pedido no balcão ou com o garçom.</p>
     <p><a class="insta" href="https://www.instagram.com/fireburguerag/" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg> @fireburguerag</a></p>
+    <aside class="megora-ra">
+      <p class="megora-ra-titulo"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Quer o seu cardápio em realidade aumentada?</p>
+      <p>Seus lanches em 3D, na mesa do cliente, pela câmera do celular.</p>
+      <a class="megora-ra-botao" href="https://megora.com.br">Peça o seu à Megora</a>
+    </aside>
     <p class="credito">Cardápio feito pela <a href="https://megora.com.br">Megora</a></p>
   </footer>
+
+  <a class="whats-fixo" href="https://wa.me/5583996018926?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital." rel="noopener"><svg aria-hidden="true"><use href="#i-whats"/></svg> Tirar dúvidas no WhatsApp</a>
 
   <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-nome">
     <button type="button" class="fechar" id="detalhe-fechar" aria-label="Fechar">

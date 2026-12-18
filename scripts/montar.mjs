@@ -80,6 +80,12 @@ export function conferirDados(dados, arquivo) {
     const cat = (dados.categorias ?? []).find((c) => (c.itens ?? []).some((i) => i.id === id));
     if (cat?.estilo === 'compacto') problema(`destaques: o item "${id}" está numa categoria compacta (sem detalhe); tire o "estilo" dela ou escolha outro item`);
   }
+  if (dados.favorito && !(dados.destaques ?? []).includes(dados.favorito)) problema('"favorito" precisa ser um dos "destaques"');
+  if (dados.capa && !/^fotos\/[a-z0-9-]+\.(webp|jpg|png)$/.test(dados.capa)) problema('a "capa" fica em fotos/ (webp, jpg ou png)');
+  else if (dados.capa && !existsSync(join(pastaLoja, dados.capa))) problema(`capa "${dados.capa}" não existe em public/cardapio/${dados.loja}/`);
+  if (dados.whatsapp && !/^55\d{10,11}$/.test(dados.whatsapp)) problema('"whatsapp" é só números, com 55 e o DDD, como 5583999990000');
+  if (dados.pedidoMinimo !== undefined && !(typeof dados.pedidoMinimo === 'number' && dados.pedidoMinimo >= 0))
+    problema('"pedidoMinimo" é um número (0 para sem pedido mínimo)');
   const f = dados.funcionamento;
   if (f && !(/^\d\d:\d\d$/.test(f.abre ?? '') && /^\d\d:\d\d$/.test(f.fecha ?? ''))) problema('funcionamento precisa de "abre" e "fecha" no formato 18:00');
   if (dados.instagram && !/^[A-Za-z0-9._]+$/.test(dados.instagram)) problema('"instagram" é só o nome do perfil, sem @');
@@ -107,6 +113,7 @@ function pagina(d) {
     <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
     <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
     <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></symbol>
     <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.3-4.9.3 1.6 1.1 2.6 2.2 3C11 8.6 11 5.6 12 3z"/></symbol>
   </svg>`;
 
@@ -163,7 +170,11 @@ function pagina(d) {
         <li>
           <button type="button" class="cartaz" data-item="${i.id}" aria-haspopup="dialog">
             <img src="${base}/${i.foto}" alt="" width="360" height="360" loading="lazy" decoding="async">
-            <span class="cartaz-texto">${selos(i) ? `\n              <span class="selos">${selos(i)}</span>` : ''}
+            ${
+              i.id === d.favorito
+                ? '<span class="selo-favorito"><svg aria-hidden="true"><use href="#i-fogo"/></svg> O favorito!</span>\n            '
+                : ''
+            }<span class="cartaz-texto">${selos(i) ? `\n              <span class="selos">${selos(i)}</span>` : ''}
               <span class="cartaz-nome">${esc(i.nome)}</span>
               <span class="cartaz-preco">${preco(i)}</span>
             </span>${i.modelo ? '\n            <span class="selo-3d" aria-hidden="true">3D</span>' : ''}
@@ -228,8 +239,12 @@ function pagina(d) {
   <link rel="stylesheet" href="${base}/loja.css">
   <script src="/cardapio/cardapio.js" defer></script>
 </head>
-<body class="loja-${d.loja}">${icones}
-  <header class="topo${d.logo ? ' com-logo' : ''}">${
+<body class="loja-${d.loja}${d.whatsapp ? ' com-whats' : ''}">${icones}${
+    d.capa
+      ? `\n  <div class="capa"><img src="${base}/${d.capa}" alt="" width="1440" height="360" fetchpriority="high"></div>`
+      : ''
+  }
+  <header class="topo${d.logo ? ' com-logo' : ''}${d.capa ? ' com-capa' : ''}">${
     t
       ? `\n    <button type="button" class="trocar-tema" id="trocar-tema">
       <svg class="tema-lua" aria-hidden="true"><use href="#i-lua"/></svg><svg class="tema-sol" aria-hidden="true"><use href="#i-sol"/></svg>
@@ -240,10 +255,21 @@ function pagina(d) {
     d.logo ? `\n    <img class="logo" src="${base}/${d.logo}" alt="" width="320" height="320">` : ''
   }
     <h1>${esc(d.nome)}</h1>
-    <ul class="dados">${d.cidade ? `\n      <li><svg aria-hidden="true"><use href="#i-local"/></svg> ${esc(d.cidade)}</li>` : ''}${
-      d.horario ? `\n      <li><svg aria-hidden="true"><use href="#i-relogio"/></svg> ${esc(d.horario)}</li>` : ''
-    }
-    </ul>${f ? `\n    <p class="status" id="status" data-abre="${esc(f.abre)}" data-fecha="${esc(f.fecha)}" hidden></p>` : ''}${
+    <div class="cartao-loja">${f ? `\n      <p class="status" id="status" data-abre="${esc(f.abre)}" data-fecha="${esc(f.fecha)}" hidden></p>` : ''}
+      <ul class="dados">${d.cidade ? `\n        <li><svg aria-hidden="true"><use href="#i-local"/></svg> ${esc(d.cidade)}</li>` : ''}${
+        d.horario ? `\n        <li><svg aria-hidden="true"><use href="#i-relogio"/></svg> ${esc(d.horario)}</li>` : ''
+      }
+      </ul>${
+        d.entrega || d.pedidoMinimo !== undefined
+          ? `\n      <dl class="loja-info">${d.entrega ? `\n        <div><dt>Entrega</dt><dd>${esc(d.entrega)}</dd></div>` : ''}${
+              d.pedidoMinimo !== undefined
+                ? `\n        <div><dt>Pedido mínimo</dt><dd>${d.pedidoMinimo ? reais(d.pedidoMinimo) : 'Sem pedido mínimo'}</dd></div>`
+                : ''
+            }
+      </dl>`
+          : ''
+      }
+    </div>${
       d.chamada ? `\n    <p class="chamada">${esc(d.chamada)}</p>` : ''
     }${
       todosItens.length >= 15
@@ -270,8 +296,17 @@ function pagina(d) {
   </main>
 
   <footer class="rodape">${d.aviso ? `\n    <p class="aviso">${esc(d.aviso)}</p>` : ''}${insta ? `\n    <p>${insta}</p>` : ''}
+    <aside class="megora-ra">
+      <p class="megora-ra-titulo"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Quer o seu cardápio em realidade aumentada?</p>
+      <p>Seus lanches em 3D, na mesa do cliente, pela câmera do celular.</p>
+      <a class="megora-ra-botao" href="https://megora.com.br">Peça o seu à Megora</a>
+    </aside>
     <p class="credito">Cardápio feito pela <a href="https://megora.com.br">Megora</a></p>
-  </footer>
+  </footer>${
+    d.whatsapp
+      ? `\n\n  <a class="whats-fixo" href="https://wa.me/${d.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo cardápio digital.')}" rel="noopener"><svg aria-hidden="true"><use href="#i-whats"/></svg> Tirar dúvidas no WhatsApp</a>`
+      : ''
+  }
 
   <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-nome">
     <button type="button" class="fechar" id="detalhe-fechar" aria-label="Fechar">

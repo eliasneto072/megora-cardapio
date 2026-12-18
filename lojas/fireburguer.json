@@ -9,6 +9,10 @@
     "fecha": "23:00"
   },
   "instagram": "fireburguerag",
+  "whatsapp": "5583996018926",
+  "capa": "fotos/capa.webp",
+  "entrega": "35 a 60 min",
+  "pedidoMinimo": 0,
   "logo": "fotos/logo.webp",
   "fonte": "fontes/anton.woff2",
   "chamada": "O sabor que acende sua fome. Toque num lanche para ver os detalhes.",
@@ -27,7 +31,8 @@
     "suave": "#7a5a45",
     "destaque": "#cf3e0a"
   },
-  "destaquesTitulo": "Destaques da casa",
+  "destaquesTitulo": "Mais pedidos",
+  "favorito": "fire-bacon",
   "destaques": [
     "fire-bacon",
     "costela",

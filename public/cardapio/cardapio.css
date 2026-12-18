@@ -77,6 +77,63 @@ button {
   max-width: 40rem;
   margin: 0 auto;
 }
+/* Capa: fotos dos lanches no alto, sumindo no fundo da página */
+.capa {
+  height: clamp(9rem, 38vw, 15rem);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+.capa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.topo.com-capa {
+  position: static;
+  padding-top: 0;
+}
+.com-capa .logo {
+  position: relative;
+  margin-top: -4.5rem;
+}
+.com-capa .trocar-tema {
+  z-index: 2;
+  box-shadow: 0 0.2rem 0.8rem rgb(0 0 0 / 0.25);
+}
+
+/* Cartão com as informações da loja */
+.cartao-loja {
+  margin: 1rem auto 0;
+  max-width: 28rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+.cartao-loja .status {
+  margin: 0 0 0.6rem;
+}
+.loja-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0.8rem 0 0;
+  border-top: 1px solid var(--borda);
+  padding-top: 0.7rem;
+}
+.loja-info div + div {
+  border-left: 1px solid var(--borda);
+}
+.loja-info dt {
+  font-size: 0.8rem;
+  color: var(--suave);
+}
+.loja-info dd {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+}
+
 /* Botão de tema claro / escuro, no canto do topo */
 .trocar-tema {
   position: absolute;
@@ -172,6 +229,88 @@ button {
   margin: 1.1rem 0 0;
   color: var(--suave);
 }
+/* Selo do lanche favorito, no cartaz dos mais pedidos */
+.selo-favorito {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: #b3290b;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.selo-favorito svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Botão fixo do WhatsApp */
+.whats-fixo {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  background: #1c9c4f;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 0.4rem 1.4rem rgb(0 0 0 / 0.35);
+}
+.com-whats .rodape {
+  padding-bottom: 6rem;
+}
+
+/* Chamada da Megora no rodapé */
+.megora-ra {
+  margin: 1.5rem 0 1rem;
+  padding: 1.1rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--destaque) 35%, transparent);
+  border-radius: var(--raio);
+  background: color-mix(in srgb, var(--destaque) 8%, var(--cartao));
+  color: var(--suave);
+}
+.megora-ra p {
+  margin: 0.3rem 0;
+}
+.megora-ra-titulo {
+  color: var(--texto);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.megora-ra-titulo svg {
+  display: block;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0 auto 0.3rem;
+  color: var(--destaque);
+}
+.rodape .megora-ra-botao {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: var(--destaque);
+  color: var(--fundo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
 /* Busca no cardápio */
 .busca {
   position: relative;
