@@ -1,0 +1,188 @@
+/* Cores de Divino Recheio. Montado por scripts/montar.mjs a partir de lojas/divinorecheio.json e lojas/divinorecheio.css. */
+:root {
+  --fundo: #1b0f08;
+  --cartao: #2a180c;
+  --texto: #fff4e4;
+  --suave: #d9b894;
+  --destaque: #ffab2e;
+}
+:root {
+  color-scheme: dark;
+}
+/* Tema claro, quando o cliente toca no botão do topo */
+:root[data-tema='claro'] {
+  color-scheme: light;
+  --fundo: #fff7ec;
+  --cartao: #ffffff;
+  --texto: #2b1408;
+  --suave: #7d5a40;
+  --destaque: #d9560b;
+}
+
+/* Estilo próprio da Divino Recheio: letra cursiva do logo, laranja dourado e fundo de chocolate. */
+@font-face {
+  font-family: 'Lobster';
+  src: url('/cardapio/divinorecheio/fontes/lobster.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --titulo: 'Lobster', 'Brush Script MT', cursive;
+  --ouro: #ffc23a;
+  --laranja: #f26a0f;
+  --raio: 1.1rem;
+  --borda: rgb(255 190 110 / 0.13);
+}
+body {
+  background:
+    radial-gradient(80rem 30rem at 50% -6rem, rgb(242 106 15 / 0.22), transparent 70%),
+    var(--fundo);
+  background-repeat: no-repeat;
+}
+
+/* Topo: logo redondo com aro dourado e o nome na letra do logo */
+.logo {
+  width: 9rem;
+  height: 9rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px var(--fundo),
+    0 0 0 6px var(--laranja),
+    0 0.8rem 2.4rem rgb(242 106 15 / 0.35);
+}
+.topo h1 {
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-size: 2.9rem;
+  letter-spacing: 0.01em;
+  background: linear-gradient(180deg, #ffd45a 15%, #ff9a1f 55%, #f26a0f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.15rem 0 rgb(0 0 0 / 0.35));
+}
+
+/* Títulos de seção na letra do logo, com um traço dourado */
+.titulo-secao {
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-size: 1.85rem;
+  letter-spacing: 0.01em;
+  color: var(--ouro);
+}
+.categoria .titulo-secao::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  margin-left: 0.5rem;
+  background: linear-gradient(90deg, var(--laranja), transparent);
+  border-radius: 2px;
+}
+.titulo-secao svg {
+  color: var(--laranja);
+}
+
+/* Barra de categorias */
+.atalhos a[aria-current='true'] {
+  background: linear-gradient(135deg, var(--ouro), var(--laranja));
+  border-color: transparent;
+  color: #2b1205;
+}
+
+/* Cartões */
+.item,
+.linhas {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.035), transparent 40%), var(--cartao);
+}
+.item.tem-3d {
+  border-color: rgb(255 194 58 / 0.45);
+  box-shadow: 0 0 1.4rem rgb(242 106 15 / 0.12);
+}
+.item h3 {
+  font-size: 1.05rem;
+}
+.preco,
+.linha-preco,
+.cartaz-preco {
+  color: var(--destaque);
+}
+.preco {
+  font-size: 1.12rem;
+}
+.cartaz-nome,
+.detalhe h2,
+.visor-topo h2 {
+  font-family: var(--titulo);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.cartaz-nome {
+  font-size: 1.75rem;
+}
+.cartaz {
+  border-color: rgb(255 194 58 / 0.25);
+}
+.cartaz-texto {
+  background: linear-gradient(transparent, rgb(27 12 4 / 0.92) 55%);
+}
+
+/* Botão do 3D: laranja dourado */
+.ver-3d,
+.botao-ar,
+.selo-3d {
+  background: linear-gradient(135deg, var(--ouro), var(--laranja));
+  color: #2b1205;
+}
+.ver-3d {
+  box-shadow: 0 0.3rem 1.2rem rgb(242 106 15 / 0.35);
+}
+.chamada-ra {
+  border-color: rgb(255 150 40 / 0.5);
+  background:
+    radial-gradient(120% 160% at 100% 0%, rgb(242 106 15 / 0.3), transparent 60%),
+    var(--cartao);
+}
+.chamada-ra .chamada-ra-titulo {
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-size: 1.4rem;
+}
+
+/* Tema claro (botão do sol): fundo creme e cartões brancos */
+[data-tema='claro'] {
+  --borda: rgb(120 60 20 / 0.12);
+  --sombra: 0 0.15rem 0.4rem rgb(90 40 10 / 0.06), 0 0.6rem 1.6rem rgb(90 40 10 / 0.08);
+}
+[data-tema='claro'] body {
+  background:
+    radial-gradient(70rem 26rem at 50% -10rem, rgb(255 194 58 / 0.3), transparent 70%),
+    var(--fundo);
+  background-repeat: no-repeat;
+}
+[data-tema='claro'] .topo h1 {
+  background: linear-gradient(180deg, #ff9a1f 10%, #e25a0b 60%, #b8430a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: none;
+}
+[data-tema='claro'] .titulo-secao {
+  color: #c9500a;
+}
+[data-tema='claro'] .item,
+[data-tema='claro'] .linhas {
+  background: var(--cartao);
+}
+[data-tema='claro'] .cartaz-texto {
+  background: linear-gradient(transparent, rgb(43 20 8 / 0.88) 55%);
+}
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* Selo de aberto legível no fundo claro */
+[data-tema='claro'] .status {
+  background: #e3f6e9;
+  color: #17803f;
+}
+[data-tema='claro'] .status.fechado {
+  background: rgb(120 60 20 / 0.08);
+  color: var(--suave);
+}

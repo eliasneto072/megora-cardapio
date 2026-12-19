@@ -1,0 +1,802 @@
+{
+  "loja": "divinorecheio",
+  "indexar": false,
+  "nome": "Divino Recheio",
+  "cidade": "Rua Dom Pedro II, Centro · Alagoa Grande - PB",
+  "horario": "Quarta a segunda, das 18h às 23h30 (fecha às terças)",
+  "funcionamento": {
+    "abre": "18:00",
+    "fecha": "23:30",
+    "folga": [
+      "ter"
+    ]
+  },
+  "whatsapp": "5583994092683",
+  "capa": "fotos/capa.webp",
+  "logo": "fotos/logo.webp",
+  "fonte": "fontes/lobster.woff2",
+  "chamada": "Hambúrgueres e pastéis com recheio de verdade. Toque num item para ver os detalhes.",
+  "aviso": "Faça o seu pedido no balcão ou com o garçom.",
+  "cores": {
+    "fundo": "#1b0f08",
+    "cartao": "#2a180c",
+    "texto": "#fff4e4",
+    "suave": "#d9b894",
+    "destaque": "#ffab2e"
+  },
+  "coresClaras": {
+    "fundo": "#fff7ec",
+    "cartao": "#ffffff",
+    "texto": "#2b1408",
+    "suave": "#7d5a40",
+    "destaque": "#d9560b"
+  },
+  "destaquesTitulo": "Mais pedidos",
+  "favorito": "smash-classico",
+  "destaques": [
+    "smash-classico",
+    "combo-classico",
+    "smash-salada",
+    "x-salada",
+    "super-combo"
+  ],
+  "categorias": [
+    {
+      "nome": "Combos",
+      "itens": [
+        {
+          "id": "combo-da-casa",
+          "nome": "Combo da Casa",
+          "descricao": "1 Hambúrguer X-Salada, 1 Pastel (carne, frango, mussarela, coalho ou misto), 150 gramas de batata frita.",
+          "preco": 23,
+          "foto": "fotos/combo-da-casa.webp"
+        },
+        {
+          "id": "combo-kids",
+          "nome": "Combo Kids",
+          "descricao": "4 Pastéis Kids. Perfeito para a criançada! Sabor que a criançada ama!.",
+          "preco": 15.99,
+          "foto": "fotos/combo-kids.webp"
+        },
+        {
+          "id": "combo-classico",
+          "nome": "Combo Clássico",
+          "descricao": "2 Smash Clássico, 150g de batatas fritas.",
+          "preco": 24.99,
+          "foto": "fotos/combo-classico.webp"
+        },
+        {
+          "id": "combo-salada",
+          "nome": "Combo Salada",
+          "descricao": "2 Smash Salada, 150g de batatas fritas, 1 Coca Lata (350ml).",
+          "preco": 31.99
+        },
+        {
+          "id": "combo-onion-ring",
+          "nome": "Combo Onion Ring",
+          "descricao": "1 Smash Salada, 5 anéis de cebola empanada, 150g de batatas fritas, 1 Guaraná Lata Antártica (350ml).",
+          "preco": 23.99
+        },
+        {
+          "id": "super-combo",
+          "nome": "Super Combo",
+          "descricao": "3 Smash Pop Burguer, Porção de batata G com cheddar e bacon, 2 Pastéis (carne, frango, mussarela, coalho ou misto), Porção de maionese verde da casa.",
+          "preco": 57,
+          "foto": "fotos/super-combo.webp"
+        },
+        {
+          "id": "combo-na-barca",
+          "nome": "Combo na Barca",
+          "descricao": "1 Smash Salada (pão, smash, queijo, alface, tomate e maionese), 1 Smash Clássico (pão, smash, queijo, maionese verde), 4 Pastéis (mussarela, carne moída, doce de leite, chocolate), Porção de batata com cheddar e calabresa.",
+          "preco": 37.99,
+          "foto": "fotos/combo-na-barca.webp"
+        },
+        {
+          "id": "pastelito-combo",
+          "nome": "Pastelito Combo",
+          "descricao": "Sabores: Carne, frango, misto, mussarela, queijo coalho, carne de sol, chocolate, doce de leite, dois amores. Feito na hora!.",
+          "preco": 25.99,
+          "foto": "fotos/pastelito-combo.webp"
+        }
+      ]
+    },
+    {
+      "nome": "Hambúrgueres industriais",
+      "descricao": "No pão brioche, com hambúrguer industrial (de frango nos H e X-Frango).",
+      "itens": [
+        {
+          "id": "x-salada",
+          "nome": "X-Salada",
+          "descricao": "Hambúrguer industrial, mussarela, presunto e salada.",
+          "preco": 8,
+          "foto": "fotos/x-salada.webp"
+        },
+        {
+          "id": "x-coalho",
+          "nome": "X-Coalho",
+          "descricao": "Hambúrguer Industrial, Queijo Coalho, Cebola Caramelizada, Tomate e Alface.",
+          "preco": 12
+        },
+        {
+          "id": "x-calabresa",
+          "nome": "X-Calabresa",
+          "descricao": "Hambúrguer industrial, mussarela, presunto, calabresa e salada.",
+          "preco": 10,
+          "foto": "fotos/x-calabresa.webp"
+        },
+        {
+          "id": "x-egg",
+          "nome": "X-Egg",
+          "descricao": "Hambúrguer industrial, mussarela, presunto, ovo e salada.",
+          "preco": 10
+        },
+        {
+          "id": "onion-ring-industrial",
+          "nome": "Onion Ring",
+          "descricao": "Hambúrguer industrial, cheddar, bacon, anéis de onion ring e barbecue.",
+          "preco": 12
+        },
+        {
+          "id": "x-salada-duplo",
+          "nome": "X-Salada Duplo",
+          "descricao": "2 hambúrgueres industriais, mussarela, presunto e salada.",
+          "preco": 12
+        },
+        {
+          "id": "x-tudo",
+          "nome": "X-Tudo",
+          "descricao": "Hambúrguer industrial, mussarela, presunto, ovo, calabresa, bacon, frango desfiado, batata palha e salada.",
+          "preco": 16,
+          "foto": "fotos/x-tudo.webp"
+        },
+        {
+          "id": "egg-duplo",
+          "nome": "Egg Duplo",
+          "descricao": "2 hambúrgueres industriais, mussarela, presunto, 2 ovos e saladas.",
+          "preco": 15
+        },
+        {
+          "id": "nordestino-burguer",
+          "nome": "Nordestino Burguer",
+          "descricao": "Hambúrguer industrial, queijo coalho, carne de sol, bacon, barbecue e salada.",
+          "preco": 15,
+          "foto": "fotos/nordestino-burguer.webp"
+        },
+        {
+          "id": "x-tudao",
+          "nome": "X-Tudão",
+          "descricao": "2 hambúrgueres industriais, mussarela, presunto, 2 ovos, bacon, calabresa, batata palha, salsicha e salada.",
+          "preco": 20,
+          "foto": "fotos/x-tudao.webp",
+          "modelo": "3d/x-tudao.glb",
+          "medida": "cerca de 12 cm de largura e 10 cm de altura"
+        },
+        {
+          "id": "quarteirao",
+          "nome": "Quarteirão",
+          "descricao": "4 hambúrgueres industriais, mussarela, presunto, calabresa, barbecue e salada.",
+          "preco": 18
+        },
+        {
+          "id": "h-frango-salada",
+          "nome": "H-Frango Salada",
+          "descricao": "Hambúrguer industrial de frango, mussarela, presunto e salada.",
+          "preco": 7
+        },
+        {
+          "id": "x-frango-bacon",
+          "nome": "X-Frango Bacon",
+          "descricao": "Hambúrguer industrial de frango, mussarela, presunto, bacon e salada.",
+          "preco": 10
+        },
+        {
+          "id": "x-frango-calabresa",
+          "nome": "X-Frango Calabresa",
+          "descricao": "Hambúrguer industrial de frango, mussarela, presunto, calabresa e salada.",
+          "preco": 10
+        }
+      ]
+    },
+    {
+      "nome": "Hambúrgueres artesanais",
+      "descricao": "Smash de carne no pão brioche. O preço muda com os adicionais que você escolher.",
+      "itens": [
+        {
+          "id": "smash-classico",
+          "nome": "Smash Clássico",
+          "descricao": "Smash de 100g, queijo cheddar e maionese verde.",
+          "preco": 9,
+          "aPartir": true,
+          "foto": "fotos/smash-classico.webp"
+        },
+        {
+          "id": "x-saladinha",
+          "nome": "X-Saladinha",
+          "descricao": "Smash de 80g, queijo cheddar, alface, tomate, cebola e maionese verde.",
+          "preco": 11,
+          "aPartir": true,
+          "foto": "fotos/x-saladinha.webp"
+        },
+        {
+          "id": "smash-salada",
+          "nome": "Smash Salada",
+          "descricao": "Smash de 100g, queijo cheddar, alface, tomate, cebola e maionese verde.",
+          "preco": 11,
+          "aPartir": true,
+          "foto": "fotos/smash-salada.webp"
+        },
+        {
+          "id": "smash-egg",
+          "nome": "Smash Egg",
+          "descricao": "Smash de 100g, queijo cheddar, ovo, alface, tomate, cebola e maionese verde.",
+          "preco": 13,
+          "aPartir": true,
+          "foto": "fotos/smash-egg.webp"
+        },
+        {
+          "id": "smash-coalho",
+          "nome": "Smash Coalho",
+          "descricao": "Smash de 100g, queijo coalho, barbecue, alface, tomate e cebola caramelizada.",
+          "preco": 15,
+          "aPartir": true
+        },
+        {
+          "id": "smash-calabresa",
+          "nome": "Smash Calabresa",
+          "descricao": "Smash de 100g, queijo cheddar, calabresa, alface, tomate, cebola e maionese verde.",
+          "preco": 13,
+          "aPartir": true
+        },
+        {
+          "id": "pop-burguer",
+          "nome": "Pop Burguer",
+          "descricao": "Smash de 100g, queijo cheddar, picles e cebola roxa e maionese verde.",
+          "preco": 11,
+          "aPartir": true
+        },
+        {
+          "id": "smash-salada-duplo",
+          "nome": "Smash Salada Duplo",
+          "descricao": "2 smash de 100g, queijo cheddar, alface, tomate, cebola e maionese verde.",
+          "preco": 15,
+          "aPartir": true
+        },
+        {
+          "id": "selvagem",
+          "nome": "Selvagem",
+          "descricao": "Smash de 120g, queijo cheddar, picles, alface, tomate, cebola roxa, maionese verde.",
+          "preco": 15,
+          "aPartir": true
+        },
+        {
+          "id": "onion-ring-smash",
+          "nome": "Onion Ring",
+          "descricao": "Smash 100g, queijo cheddar, bacon, anéis de onion ring, barbecue e maionese verde.",
+          "preco": 17,
+          "aPartir": true,
+          "foto": "fotos/onion-ring-smash.webp"
+        },
+        {
+          "id": "preferido-burguer",
+          "nome": "Preferido Burguer",
+          "descricao": "Smash de 150g, queijo cheddar, bacon, cebola caramelizada e maionese verde.",
+          "preco": 18,
+          "aPartir": true
+        },
+        {
+          "id": "smash-calabresa-duplo",
+          "nome": "Smash Calabresa Duplo",
+          "descricao": "2 smash 100g, queijo cheddar, calabresa, alface, tomate, cebola e maionese verde.",
+          "preco": 16,
+          "aPartir": true,
+          "foto": "fotos/smash-calabresa-duplo.webp"
+        },
+        {
+          "id": "smash-burguer-completo",
+          "nome": "Smash Burguer Completo",
+          "descricao": "Smash de 100g, queijo cheddar, bacon, calabresa, picles, barbecue, alface, tomate, cebola e maionese verde.",
+          "preco": 16,
+          "aPartir": true,
+          "foto": "fotos/smash-burguer-completo.webp"
+        },
+        {
+          "id": "pop-burguer-especial",
+          "nome": "Pop Burguer Especial",
+          "descricao": "Smash de 120g, mussarela, picles, bacon, cebola roxa e maionese verde.",
+          "preco": 16,
+          "aPartir": true,
+          "foto": "fotos/pop-burguer-especial.webp"
+        },
+        {
+          "id": "smash-big-burguer",
+          "nome": "Smash Big Burguer",
+          "descricao": "2 smash de 150g, mussarela, bacon, cebola roxa, picles, barbecue e maionese verde.",
+          "preco": 22,
+          "aPartir": true
+        },
+        {
+          "id": "smash-triplo-burguer",
+          "nome": "Smash Triplo Burguer",
+          "descricao": "3 smash de 100g, 3 fatia de mussarela, alface, tomate, cebola roxa e maionese verde.",
+          "preco": 22,
+          "aPartir": true,
+          "foto": "fotos/smash-triplo-burguer.webp"
+        },
+        {
+          "id": "smash-quarteirao",
+          "nome": "Smash Quarteirão",
+          "descricao": "4 smash de 100g, 4 fatias de mussarela, calabresa, alface, tomate, cebola e maionese verde.",
+          "preco": 26,
+          "aPartir": true,
+          "foto": "fotos/smash-quarteirao.webp"
+        }
+      ]
+    },
+    {
+      "nome": "Australiano",
+      "descricao": "No pão australiano, escurinho e levemente adocicado.",
+      "itens": [
+        {
+          "id": "brutal-roberio",
+          "nome": "Brutal Roberiô",
+          "descricao": "120G de hambúrguer artesanal, queijo coalho chapeado, geleia de pimenta, 2 fatias de bacon crocante e anéis de cebola.",
+          "preco": 22.99,
+          "aPartir": true,
+          "foto": "fotos/brutal-roberio.webp"
+        },
+        {
+          "id": "smash-australiano-salada",
+          "nome": "Smash Australiano Salada",
+          "descricao": "Smash de 100G, queijo cheddar, salada e molho barbecue.",
+          "preco": 12,
+          "aPartir": true,
+          "foto": "fotos/smash-australiano-salada.webp"
+        }
+      ]
+    },
+    {
+      "nome": "Pastéis especiais",
+      "descricao": "Pastel grande, de massa crocante, feito na hora.",
+      "itens": [
+        {
+          "id": "pizza",
+          "nome": "Pizza",
+          "descricao": "Mussarela, presunto, tomate, orégano.",
+          "preco": 12
+        },
+        {
+          "id": "marguerita",
+          "nome": "Marguerita",
+          "descricao": "Mussarela, tomate, manjericão e azeitona.",
+          "preco": 12
+        },
+        {
+          "id": "americana",
+          "nome": "Americana",
+          "descricao": "Mussarela, frango desfiado, molho barbecue, milho.",
+          "preco": 14
+        },
+        {
+          "id": "portuguesa",
+          "nome": "Portuguesa",
+          "descricao": "Mussarela, calabresa, presunto, tomate, cebola, pimentão, ovos, orégano.",
+          "preco": 12
+        },
+        {
+          "id": "5-sabores",
+          "nome": "5 Sabores",
+          "descricao": "Carne, calabresa, catupiry, frango e mussarela.",
+          "preco": 14
+        },
+        {
+          "id": "gaucho",
+          "nome": "Gaúcho",
+          "descricao": "Carne de sol, bacon, mussarela, barbecue.",
+          "preco": 14
+        },
+        {
+          "id": "camarao-especial",
+          "nome": "Camarão Especial",
+          "descricao": "Camarão, mussarela, milho, ervilha, catupiry.",
+          "preco": 14
+        },
+        {
+          "id": "moda-da-casa",
+          "nome": "Moda da Casa",
+          "descricao": "Mussarela, calabresa, bacon, azeitona, milho, ervilha, orégano.",
+          "preco": 14
+        },
+        {
+          "id": "moda-do-cheff",
+          "nome": "Moda do Cheff",
+          "descricao": "Mussarela, calabresa, frango, milho, ervilha, orégano.",
+          "preco": 14
+        },
+        {
+          "id": "frango-cremoso",
+          "nome": "Frango Cremoso",
+          "descricao": "Mussarela, catupiry, cheddar, frango e orégano.",
+          "preco": 14
+        }
+      ]
+    },
+    {
+      "nome": "Pastel montável",
+      "descricao": "Você escolhe os sabores, os complementos e a borda recheada.",
+      "itens": [
+        {
+          "id": "pastel-montavel-4",
+          "nome": "4 Sabores + 3 Complementos + Borda",
+          "descricao": "Escolha 4 sabores, 3 complementos e 1 borda recheada.",
+          "preco": 16,
+          "foto": "fotos/pastel-montavel-4.webp"
+        },
+        {
+          "id": "pastel-montavel-6",
+          "nome": "6 Sabores + 4 Complementos + Borda",
+          "preco": 20,
+          "foto": "fotos/pastel-montavel-6.webp",
+          "descricao": "Escolha 6 sabores, 4 complementos e 1 borda recheada."
+        },
+        {
+          "id": "pastel-montavel-8",
+          "nome": "8 Sabores + 5 Complementos + Borda",
+          "preco": 25,
+          "foto": "fotos/pastel-montavel-8.webp",
+          "descricao": "Escolha 8 sabores, 5 complementos e 1 borda recheada."
+        }
+      ]
+    },
+    {
+      "nome": "Batatas e acompanhamentos",
+      "itens": [
+        {
+          "id": "batatas-simples-p",
+          "nome": "Batatas Simples (P)",
+          "preco": 12,
+          "foto": "fotos/batatas-simples-p.webp"
+        },
+        {
+          "id": "batatas-simples-g",
+          "nome": "Batatas Simples (G)",
+          "preco": 16,
+          "foto": "fotos/batatas-simples-g.webp"
+        },
+        {
+          "id": "batata-c-calabresa",
+          "nome": "Batata c/ Calabresa",
+          "preco": 17,
+          "foto": "fotos/batata-c-calabresa.webp"
+        },
+        {
+          "id": "onion-rings-10-un",
+          "nome": "Onion Rings (10 un)",
+          "preco": 15,
+          "foto": "fotos/onion-rings-10-un.webp"
+        },
+        {
+          "id": "coxinha-5-un",
+          "nome": "Coxinha (5 un)",
+          "preco": 12,
+          "foto": "fotos/coxinha-5-un.webp"
+        }
+      ]
+    },
+    {
+      "nome": "Pastéis simples",
+      "itens": [
+        {
+          "id": "pastel-de-carne",
+          "nome": "Pastel de carne",
+          "descricao": "O pastel de carne com massa super crocante e sequinha.",
+          "preco": 7,
+          "foto": "fotos/pastel-de-carne.webp"
+        },
+        {
+          "id": "pastel-de-frango",
+          "nome": "Pastel de frango",
+          "preco": 7
+        },
+        {
+          "id": "pastel-de-queijo-mussarela",
+          "nome": "Pastel de queijo mussarela",
+          "preco": 7
+        },
+        {
+          "id": "pastel-misto",
+          "nome": "Pastel misto",
+          "descricao": "Queijo mussarela e presunto.",
+          "preco": 7
+        },
+        {
+          "id": "pastel-de-carne-de-sol",
+          "nome": "Pastel de carne de sol",
+          "preco": 8
+        }
+      ]
+    },
+    {
+      "nome": "Pastéis doces",
+      "itens": [
+        {
+          "id": "chocolate",
+          "nome": "Chocolate",
+          "preco": 9,
+          "foto": "fotos/chocolate.webp"
+        },
+        {
+          "id": "nutella",
+          "nome": "Nutella",
+          "preco": 10,
+          "foto": "fotos/nutella.webp"
+        },
+        {
+          "id": "cartola",
+          "nome": "Cartola",
+          "descricao": "Banana, canela, mussarela e doce de leite.",
+          "preco": 10,
+          "foto": "fotos/cartola.webp"
+        },
+        {
+          "id": "sensacao",
+          "nome": "Sensação",
+          "descricao": "Chocolate e morango.",
+          "preco": 10,
+          "foto": "fotos/sensacao.webp"
+        },
+        {
+          "id": "romeu-e-julieta",
+          "nome": "Romeu e Julieta",
+          "descricao": "Mussarela e goiabada.",
+          "preco": 10,
+          "foto": "fotos/romeu-e-julieta.webp"
+        },
+        {
+          "id": "doce-de-leite",
+          "nome": "Doce de leite",
+          "preco": 8,
+          "foto": "fotos/doce-de-leite.webp"
+        },
+        {
+          "id": "ninho",
+          "nome": "Ninho",
+          "preco": 9
+        },
+        {
+          "id": "ninho-com-morango",
+          "nome": "Ninho com morango",
+          "preco": 10,
+          "foto": "fotos/ninho-com-morango.webp"
+        }
+      ]
+    },
+    {
+      "nome": "Pastéis duetos",
+      "descricao": "Dois recheios no mesmo pastel.",
+      "estilo": "compacto",
+      "itens": [
+        {
+          "id": "carne-moida-com-queijo",
+          "nome": "Carne moída com queijo",
+          "preco": 9
+        },
+        {
+          "id": "carne-moida-com-calabresa",
+          "nome": "Carne moída com calabresa",
+          "preco": 9
+        },
+        {
+          "id": "carne-moida-com-bacon",
+          "nome": "Carne moída com bacon",
+          "preco": 9
+        },
+        {
+          "id": "carne-moida-com-cheddar",
+          "nome": "Carne moída com cheddar",
+          "preco": 9
+        },
+        {
+          "id": "carne-moida-com-catupiry",
+          "nome": "Carne moída com catupiry",
+          "preco": 9
+        },
+        {
+          "id": "frango-com-queijo",
+          "nome": "Frango com queijo",
+          "preco": 9
+        },
+        {
+          "id": "frango-com-calabresa",
+          "nome": "Frango com calabresa",
+          "preco": 9
+        },
+        {
+          "id": "frango-com-cheddar",
+          "nome": "Frango com cheddar",
+          "preco": 9
+        },
+        {
+          "id": "frango-com-catupiry",
+          "nome": "Frango com catupiry",
+          "preco": 9
+        },
+        {
+          "id": "queijo-com-bacon",
+          "nome": "Queijo com bacon",
+          "preco": 9
+        },
+        {
+          "id": "queijo-com-calabresa",
+          "nome": "Queijo com calabresa",
+          "preco": 9
+        },
+        {
+          "id": "queijo-com-cheddar",
+          "nome": "Queijo com cheddar",
+          "preco": 9
+        },
+        {
+          "id": "queijo-com-catupiry",
+          "nome": "Queijo com catupiry",
+          "preco": 9
+        },
+        {
+          "id": "camarao-com-queijo",
+          "nome": "Camarão com queijo",
+          "preco": 13
+        },
+        {
+          "id": "camarao-com-bacon",
+          "nome": "Camarão com bacon",
+          "preco": 13
+        },
+        {
+          "id": "camarao-com-calabresa",
+          "nome": "Camarão com calabresa",
+          "preco": 13
+        },
+        {
+          "id": "camarao-com-carne-de-sol",
+          "nome": "Camarão com carne de sol",
+          "preco": 13
+        },
+        {
+          "id": "camarao-com-cheddar",
+          "nome": "Camarão com cheddar",
+          "preco": 13
+        },
+        {
+          "id": "camarao-com-catupiry",
+          "nome": "Camarão com catupiry",
+          "preco": 13
+        },
+        {
+          "id": "carne-de-sol-com-queijo",
+          "nome": "Carne de sol com queijo",
+          "preco": 11
+        },
+        {
+          "id": "carne-de-sol-com-bacon",
+          "nome": "Carne de sol com bacon",
+          "preco": 11
+        },
+        {
+          "id": "carne-de-sol-com-calabresa",
+          "nome": "Carne de sol com calabresa",
+          "preco": 11
+        },
+        {
+          "id": "carne-de-sol-com-cheddar",
+          "nome": "Carne de sol com cheddar",
+          "preco": 11
+        },
+        {
+          "id": "carne-de-sol-com-catupiry",
+          "nome": "Carne de sol com catupiry",
+          "preco": 11
+        }
+      ]
+    },
+    {
+      "nome": "Bebidas",
+      "estilo": "compacto",
+      "itens": [
+        {
+          "id": "coca-cola-1-litro",
+          "nome": "Coca cola 1 litro",
+          "preco": 12
+        },
+        {
+          "id": "coca-cola-1-litro-zero",
+          "nome": "Coca cola 1 litro zero",
+          "preco": 12
+        },
+        {
+          "id": "guarana-antartica-1-litro",
+          "nome": "Guaraná antártica 1 litro",
+          "preco": 10
+        },
+        {
+          "id": "coca-cola-2-litros",
+          "nome": "Coca cola 2 litros",
+          "preco": 15
+        },
+        {
+          "id": "indaia-2-litros-cola",
+          "nome": "Indaiá 2 litros cola",
+          "preco": 7
+        },
+        {
+          "id": "indaia-2-litros-guarana",
+          "nome": "Indaiá 2 litros guaraná",
+          "preco": 7
+        },
+        {
+          "id": "coca-cola-lata-350-ml",
+          "nome": "Coca cola lata 350 ml",
+          "preco": 6
+        },
+        {
+          "id": "coca-cola-lata-350-ml-zero",
+          "nome": "Coca cola lata 350 ml zero",
+          "preco": 6
+        },
+        {
+          "id": "guarana-lata-350-ml",
+          "nome": "Guaraná lata 350 ml",
+          "preco": 6
+        },
+        {
+          "id": "fanta-lata-350-ml",
+          "nome": "Fanta lata 350 ml",
+          "preco": 6
+        },
+        {
+          "id": "sprit-lata-350-ml",
+          "nome": "Sprite lata 350 ml",
+          "preco": 6
+        },
+        {
+          "id": "indaia-mini-250-ml-cola",
+          "nome": "Indaiá mini 250 ml cola",
+          "preco": 2.5
+        },
+        {
+          "id": "indaia-mini-250-ml-guarana",
+          "nome": "Indaiá mini 250 ml guaraná",
+          "preco": 2.5
+        },
+        {
+          "id": "agua-mineral-500-ml",
+          "nome": "Água mineral 500 ml",
+          "preco": 3
+        },
+        {
+          "id": "agua-com-gas",
+          "nome": "Água com gás",
+          "preco": 5
+        },
+        {
+          "id": "h20-limoneto",
+          "nome": "H2OH! Limoneto",
+          "preco": 7
+        },
+        {
+          "id": "cerveja-antarctica-350-ml",
+          "nome": "Cerveja Antarctica 350 ml",
+          "preco": 5
+        },
+        {
+          "id": "budweiser-long-neck-330-ml",
+          "nome": "Budweiser long neck 330 ml",
+          "preco": 10
+        },
+        {
+          "id": "heineken-330ml",
+          "nome": "Heineken 330ml",
+          "preco": 10
+        }
+      ]
+    }
+  ]
+}

@@ -634,6 +634,11 @@ main {
   font-size: 1.05rem;
   color: var(--destaque);
 }
+.preco-a-partir {
+  color: var(--suave);
+  font-weight: 400;
+  font-size: 0.78em;
+}
 .preco-de {
   margin-right: 0.15rem;
   color: var(--suave);
