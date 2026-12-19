@@ -51,7 +51,8 @@
           "demonstracao": true,
           "foto": "fotos/hamburguer-escaneado.webp",
           "modelo": "3d/hamburguer-escaneado.glb",
-          "medida": "cerca de 12 cm de largura e 10 cm de altura"
+          "medida": "cerca de 12 cm de largura e 10 cm de altura",
+          "usdz": "3d/hamburguer-escaneado.usdz"
         },
         {
           "id": "balde-pipoca",
@@ -60,7 +61,8 @@
           "demonstracao": true,
           "foto": "fotos/balde-pipoca.webp",
           "modelo": "3d/balde-pipoca.glb",
-          "medida": "cerca de 20 cm de largura e 13 cm de altura"
+          "medida": "cerca de 20 cm de largura e 13 cm de altura",
+          "usdz": "3d/balde-pipoca.usdz"
         }
       ]
     },
@@ -139,7 +141,8 @@
           "preco": 14,
           "foto": "fotos/fire-bacon.webp",
           "modelo": "3d/hamburguer-escaneado.glb",
-          "medida": "demonstração com um hambúrguer de verdade escaneado, de cerca de 12 cm de largura"
+          "medida": "demonstração com um hambúrguer de verdade escaneado, de cerca de 12 cm de largura",
+          "usdz": "3d/hamburguer-escaneado.usdz"
         },
         {
           "id": "fire-smash",
