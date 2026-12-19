@@ -1,22 +1,22 @@
 /* Cores de Divino Recheio. Montado por scripts/montar.mjs a partir de lojas/divinorecheio.json e lojas/divinorecheio.css. */
 :root {
-  --fundo: #1b0f08;
-  --cartao: #2a180c;
-  --texto: #fff4e4;
-  --suave: #d9b894;
-  --destaque: #ffab2e;
-}
-:root {
-  color-scheme: dark;
-}
-/* Tema claro, quando o cliente toca no botão do topo */
-:root[data-tema='claro'] {
-  color-scheme: light;
   --fundo: #fff7ec;
   --cartao: #ffffff;
   --texto: #2b1408;
   --suave: #7d5a40;
   --destaque: #d9560b;
+}
+:root {
+  color-scheme: light;
+}
+/* Tema escuro, quando o cliente toca no botão do topo */
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  --fundo: #1b0f08;
+  --cartao: #2a180c;
+  --texto: #fff4e4;
+  --suave: #d9b894;
+  --destaque: #ffab2e;
 }
 
 /* Estilo próprio da Divino Recheio: letra cursiva do logo, laranja dourado e fundo de chocolate. */
@@ -174,9 +174,6 @@ body {
 [data-tema='claro'] .cartaz-texto {
   background: linear-gradient(transparent, rgb(43 20 8 / 0.88) 55%);
 }
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 /* Selo de aberto legível no fundo claro */
 [data-tema='claro'] .status {
   background: #e3f6e9;
@@ -185,4 +182,11 @@ body {
 [data-tema='claro'] .status.fechado {
   background: rgb(120 60 20 / 0.08);
   color: var(--suave);
+}
+/* Nos mais pedidos o preço fica sobre a foto: continua dourado no tema claro */
+[data-tema='claro'] .cartaz-preco {
+  color: var(--ouro);
+}
+.cartaz .preco-a-partir {
+  color: rgb(255 240 220 / 0.85);
 }
