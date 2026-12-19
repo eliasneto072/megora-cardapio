@@ -24,6 +24,7 @@ import { center, dedup, draco, flatten, instance, join, prune, resample, simplif
 import draco3d from 'draco3dgltf';
 import { MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
+import { normaisSuaves } from './normais.mjs';
 
 const { values: op, positionals } = parseArgs({
   allowPositionals: true,
@@ -115,6 +116,8 @@ await doc.transform(
   join(),
   weld(),
   ...(antes > maxTriangulos ? [simplify({ simplifier: MeshoptSimplifier, ratio: maxTriangulos / antes, error: 0.001 })] : []),
+  // Scan do KIRI vem sem normais: sem elas, o iPhone (AR Quick Look) mostra o lanche cinza.
+  normaisSuaves(),
   resample(),
   prune(),
   textureCompress({ encoder: sharp, targetFormat: op.formato, resize: [ladoTextura, ladoTextura], quality: 85 }),
