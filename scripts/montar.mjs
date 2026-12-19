@@ -93,6 +93,10 @@ export function conferirDados(dados, arquivo) {
   if (dados.favorito && !(dados.destaques ?? []).includes(dados.favorito)) problema('"favorito" precisa ser um dos "destaques"');
   if (dados.capa && !/^fotos\/[a-z0-9-]+\.(webp|jpg|png)$/.test(dados.capa)) problema('a "capa" fica em fotos/ (webp, jpg ou png)');
   else if (dados.capa && !existsSync(join(pastaLoja, dados.capa))) problema(`capa "${dados.capa}" não existe em public/cardapio/${dados.loja}/`);
+  if (dados.compartilhar && !/^fotos\/[a-z0-9-]+\.(jpg|png)$/.test(dados.compartilhar))
+    problema('a imagem de "compartilhar" fica em fotos/ (jpg ou png: o WhatsApp não mostra webp na prévia)');
+  else if (dados.compartilhar && !existsSync(join(pastaLoja, dados.compartilhar)))
+    problema(`"compartilhar" "${dados.compartilhar}" não existe: rode node scripts/compartilhar.mjs ${dados.loja}`);
   if (dados.whatsapp && !/^55\d{10,11}$/.test(dados.whatsapp)) problema('"whatsapp" é só números, com 55 e o DDD, como 5583999990000');
   if (dados.pedidoMinimo !== undefined && !(typeof dados.pedidoMinimo === 'number' && dados.pedidoMinimo >= 0))
     problema('"pedidoMinimo" é um número (0 para sem pedido mínimo)');
@@ -244,7 +248,20 @@ function pagina(d) {
   }>
   <title>${esc(d.nome)} | Cardápio</title>
   <meta name="description" content="${esc(`Cardápio de ${d.nome}${d.cidade ? `, ${d.cidade}` : ''}.`)}">
-  <link rel="canonical" href="https://megora.com.br${base}">${d.indexar === false ? '\n  <meta name="robots" content="noindex">' : ''}${
+  <link rel="canonical" href="https://megora.com.br${base}">${
+    d.compartilhar
+      ? `
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Megora">
+  <meta property="og:title" content="${esc(`${d.nome} | Cardápio`)}">
+  <meta property="og:description" content="${esc(`Cardápio de ${d.nome}${d.cidade ? `, ${d.cidade}` : ''}. Veja os lanches em 3D na sua mesa.`)}">
+  <meta property="og:url" content="https://megora.com.br${base}">
+  <meta property="og:image" content="https://megora.com.br${base}/${d.compartilhar}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">`
+      : ''
+  }${d.indexar === false ? '\n  <meta name="robots" content="noindex">' : ''}${
     d.fonte ? `\n  <link rel="preload" href="${base}/${d.fonte}" as="font" type="font/woff2" crossorigin>` : ''
   }
   <link rel="stylesheet" href="/cardapio/cardapio.css">${
