@@ -18,18 +18,18 @@
   "chamada": "Hambúrgueres e pastéis com recheio de verdade. Toque num item para ver os detalhes.",
   "aviso": "Faça o seu pedido no balcão ou com o garçom.",
   "cores": {
-    "fundo": "#1b0f08",
-    "cartao": "#2a180c",
-    "texto": "#fff4e4",
-    "suave": "#d9b894",
-    "destaque": "#ffab2e"
-  },
-  "coresClaras": {
     "fundo": "#fff7ec",
     "cartao": "#ffffff",
     "texto": "#2b1408",
     "suave": "#7d5a40",
     "destaque": "#d9560b"
+  },
+  "coresEscuras": {
+    "fundo": "#1b0f08",
+    "cartao": "#2a180c",
+    "texto": "#fff4e4",
+    "suave": "#d9b894",
+    "destaque": "#ffab2e"
   },
   "destaquesTitulo": "Mais pedidos",
   "favorito": "smash-classico",
@@ -429,7 +429,9 @@
           "nome": "4 Sabores + 3 Complementos + Borda",
           "descricao": "Escolha 4 sabores, 3 complementos e 1 borda recheada.",
           "preco": 16,
-          "foto": "fotos/pastel-montavel-4.webp"
+          "foto": "fotos/pastel-montavel-4.webp",
+          "modelo": "3d/pastel-montavel.glb",
+          "medida": "cerca de 18 cm de comprimento e 15 cm de largura"
         },
         {
           "id": "pastel-montavel-6",
