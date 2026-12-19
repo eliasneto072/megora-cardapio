@@ -146,6 +146,9 @@ for (const arquivo of todos) {
     const json = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
     if (tamanho > 3 * MB && !json.extensionsUsed?.includes('KHR_draco_mesh_compression'))
       erro(`public/${arquivo} tem mais de 3 MB sem compressão: npm run otimizar -- ... --draco (ou menos triângulos)`);
+    // Sem normais, o iPhone (AR Quick Look) mostra o modelo cinza e apagado.
+    if ((json.meshes ?? []).some((m) => m.primitives.some((p) => !p.attributes.NORMAL)))
+      erro(`public/${arquivo} está sem normais (fica cinza no iPhone): node scripts/normais.mjs public/${arquivo}`);
     if ((json.images ?? []).some((i) => i.uri && !i.uri.startsWith('data:'))) erro(`public/${arquivo} aponta para textura fora do arquivo`);
     // O Scene Viewer (Ver na mesa no Android) só lê textura JPEG ou PNG de até 2048 x 2048.
     const binInicio = 20 + glb.readUInt32LE(12) + 8;
