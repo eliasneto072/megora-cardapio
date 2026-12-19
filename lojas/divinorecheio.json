@@ -169,7 +169,8 @@
           "preco": 20,
           "foto": "fotos/x-tudao.webp",
           "modelo": "3d/x-tudao.glb",
-          "medida": "cerca de 12 cm de largura e 10 cm de altura"
+          "medida": "cerca de 12 cm de largura e 10 cm de altura",
+          "usdz": "3d/x-tudao.usdz"
         },
         {
           "id": "quarteirao",
