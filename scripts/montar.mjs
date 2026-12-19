@@ -23,6 +23,9 @@ const temas = (d) => {
   if (d.coresEscuras) return { padrao: 'claro', outro: 'escuro', cores: d.coresEscuras };
   return null;
 };
+// Dias da semana do "folga" no funcionamento, na ordem do getDay() do JavaScript (domingo é 0).
+const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+
 // WhatsApp da Megora (o mesmo do megora.com.br), para a chamada do rodapé de todo cardápio.
 const WHATS_MEGORA = '5583991215777';
 const reais = (valor) => 'R$ ' + valor.toFixed(2).replace('.', ',');
@@ -74,6 +77,7 @@ export function conferirDados(dados, arquivo) {
       if (item.usdz && !/^3d\/[a-z0-9-]+\.usdz$/.test(item.usdz)) problema(`${quem}: o USDZ fica em 3d/ e termina em .usdz`);
       if (item.usdz && !item.modelo) problema(`${quem}: tem USDZ mas não tem o modelo .glb`);
       if (item.modelo && !item.medida) problema(`${quem}: lanche em 3D precisa de "medida" (o tamanho real, mostrado ao cliente)`);
+      if (item.aPartir !== undefined && item.aPartir !== true) problema(`${quem}: "aPartir" é true (preço que muda com as escolhas) ou fica de fora`);
       if (item.precoDe !== undefined && !(typeof item.precoDe === 'number' && item.precoDe > item.preco))
         problema(`${quem}: "precoDe" (o preço antigo, riscado) precisa ser um número maior que "preco"`);
     }
@@ -94,6 +98,8 @@ export function conferirDados(dados, arquivo) {
     problema('"pedidoMinimo" é um número (0 para sem pedido mínimo)');
   const f = dados.funcionamento;
   if (f && !(/^\d\d:\d\d$/.test(f.abre ?? '') && /^\d\d:\d\d$/.test(f.fecha ?? ''))) problema('funcionamento precisa de "abre" e "fecha" no formato 18:00');
+  if (f?.folga && !(Array.isArray(f.folga) && f.folga.every((d) => DIAS.includes(d))))
+    problema(`"folga" no funcionamento é a lista dos dias fechados, com ${DIAS.join(', ')}`);
   if (dados.instagram && !/^[A-Za-z0-9._]+$/.test(dados.instagram)) problema('"instagram" é só o nome do perfil, sem @');
   if (dados.fonte && !/^fontes\/[a-z0-9-]+\.woff2$/.test(dados.fonte)) problema('a "fonte" fica em fontes/ e termina em .woff2');
   else if (dados.fonte && !existsSync(join(pastaLoja, dados.fonte))) problema(`fonte "${dados.fonte}" não existe em public/cardapio/${dados.loja}/`);
@@ -133,7 +139,7 @@ function pagina(d) {
   const preco = (i) =>
     i.demonstracao
       ? '<span class="preco-demo">Demonstração do 3D</span>'
-      : `${i.precoDe ? `<s class="preco-de"><span class="so-leitor">de </span>${reais(i.precoDe)}</s> <span class="so-leitor">por </span>` : ''}${reais(i.preco)}`;
+      : `${i.aPartir ? '<span class="preco-a-partir">a partir de </span>' : ''}${i.precoDe ? `<s class="preco-de"><span class="so-leitor">de </span>${reais(i.precoDe)}</s> <span class="so-leitor">por </span>` : ''}${reais(i.preco)}`;
   const botao3d = (i, classe = 'ver-3d') =>
     `<button type="button" class="${classe}" data-modelo="${base}/${i.modelo}"${i.usdz ? ` data-ios="${base}/${i.usdz}"` : ''}${
       i.foto ? ` data-poster="${base}/${i.foto}"` : ''
@@ -263,7 +269,7 @@ function pagina(d) {
     d.logo ? `\n    <img class="logo" src="${base}/${d.logo}" alt="" width="320" height="320">` : ''
   }
     <h1>${esc(d.nome)}</h1>
-    <div class="cartao-loja">${f ? `\n      <p class="status" id="status" data-abre="${esc(f.abre)}" data-fecha="${esc(f.fecha)}" hidden></p>` : ''}
+    <div class="cartao-loja">${f ? `\n      <p class="status" id="status" data-abre="${esc(f.abre)}" data-fecha="${esc(f.fecha)}"${f.folga?.length ? ` data-folga="${f.folga.map((d) => DIAS.indexOf(d)).join(' ')}"` : ''} hidden></p>` : ''}
       <ul class="dados">${d.cidade ? `\n        <li><svg aria-hidden="true"><use href="#i-local"/></svg> ${esc(d.cidade)}</li>` : ''}${
         d.horario ? `\n        <li><svg aria-hidden="true"><use href="#i-relogio"/></svg> ${esc(d.horario)}</li>` : ''
       }

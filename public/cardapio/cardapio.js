@@ -284,11 +284,21 @@
     const fecha = min(status.dataset.fecha);
     const agora = new Date();
     const m = agora.getHours() * 60 + agora.getMinutes();
+    // Dias de folga da loja (0 é domingo). Depois da meia-noite, o expediente ainda é o do dia anterior.
+    const folga = (status.dataset.folga ?? '').split(' ').filter(Boolean).map(Number);
+    const hoje = agora.getDay();
+    const deFolga = (dia) => folga.includes(((dia % 7) + 7) % 7);
+    const madrugada = fecha <= abre && m < fecha;
+    const diaDoTurno = madrugada ? hoje - 1 : hoje;
     // Fecha depois da meia-noite (ex.: 18:00 às 01:00)
-    const aberto = fecha > abre ? m >= abre && m < fecha : m >= abre || m < fecha;
+    const noHorario = fecha > abre ? m >= abre && m < fecha : m >= abre || m < fecha;
+    const aberto = noHorario && !deFolga(diaDoTurno);
     const hora = (t) => t.replace(/:00$/, 'h').replace(':', 'h');
-    // Fechado antes de abrir: abre hoje; fechado depois de fechar: abre amanhã.
-    const quando = m < abre ? 'hoje' : 'amanhã';
+    // Próximo dia em que abre: hoje (se ainda não abriu e não é folga), amanhã ou o dia da semana.
+    const nomes = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    let espera = m < abre && !deFolga(hoje) ? 0 : 1;
+    while (espera < 7 && deFolga(hoje + espera)) espera++;
+    const quando = espera === 0 ? 'hoje' : espera === 1 ? 'amanhã' : nomes[(hoje + espera) % 7];
     status.textContent = aberto ? `Aberto agora · até ${hora(status.dataset.fecha)}` : `Fechado agora · abre ${quando} às ${hora(status.dataset.abre)}`;
     status.classList.toggle('fechado', !aberto);
     status.hidden = false;

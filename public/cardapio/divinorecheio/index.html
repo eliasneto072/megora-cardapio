@@ -1,0 +1,1193 @@
+<!doctype html>
+<!-- Página montada por scripts/montar.mjs a partir de lojas/divinorecheio.json. Não edite aqui: edite o arquivo de dados e rode npm run montar. -->
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b0f08" data-escuro="#1b0f08" data-claro="#fff7ec">
+  <title>Divino Recheio | Cardápio</title>
+  <meta name="description" content="Cardápio de Divino Recheio, Rua Dom Pedro II, Centro · Alagoa Grande - PB.">
+  <link rel="canonical" href="https://megora.com.br/cardapio/divinorecheio">
+  <meta name="robots" content="noindex">
+  <link rel="preload" href="/cardapio/divinorecheio/fontes/lobster.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/cardapio/cardapio.css">
+  <script src="/cardapio/tema.js"></script>
+  <link rel="stylesheet" href="/cardapio/divinorecheio/loja.css">
+  <script src="/cardapio/cardapio.js" defer></script>
+</head>
+<body class="loja-divinorecheio com-whats">
+  <svg class="icones" aria-hidden="true" focusable="false">
+    <symbol id="i-mesa" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4 20l1.2-3.8A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.4-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></symbol>
+    <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.8 2.3-4.9.3 1.6 1.1 2.6 2.2 3C11 8.6 11 5.6 12 3z"/></symbol>
+  </svg>
+  <div class="capa"><img src="/cardapio/divinorecheio/fotos/capa.webp" alt="" width="1440" height="360" fetchpriority="high"></div>
+  <header class="topo com-logo com-capa">
+    <button type="button" class="trocar-tema" id="trocar-tema">
+      <svg class="tema-lua" aria-hidden="true"><use href="#i-lua"/></svg><svg class="tema-sol" aria-hidden="true"><use href="#i-sol"/></svg>
+      <span class="so-leitor">Usar tema claro</span>
+    </button>
+    <img class="logo" src="/cardapio/divinorecheio/fotos/logo.webp" alt="" width="320" height="320">
+    <h1>Divino Recheio</h1>
+    <div class="cartao-loja">
+      <p class="status" id="status" data-abre="18:00" data-fecha="23:30" data-folga="2" hidden></p>
+      <ul class="dados">
+        <li><svg aria-hidden="true"><use href="#i-local"/></svg> Rua Dom Pedro II, Centro · Alagoa Grande - PB</li>
+        <li><svg aria-hidden="true"><use href="#i-relogio"/></svg> Quarta a segunda, das 18h às 23h30 (fecha às terças)</li>
+      </ul>
+    </div>
+    <p class="chamada">Hambúrgueres e pastéis com recheio de verdade. Toque num item para ver os detalhes.</p>
+    <div class="busca" role="search">
+      <svg aria-hidden="true"><use href="#i-lupa"/></svg>
+      <label class="so-leitor" for="busca">Buscar no cardápio</label>
+      <input type="search" id="busca" placeholder="Buscar no cardápio" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="busca-limpar" id="busca-limpar" aria-label="Limpar a busca" hidden><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="atalhos" aria-label="Categorias">
+    <div class="atalhos-trilho">
+      <a href="#experimente-o-3d">Experimente o 3D</a>
+      <a href="#combos">Combos</a>
+      <a href="#hamburgueres-industriais">Hambúrgueres industriais</a>
+      <a href="#hamburgueres-artesanais">Hambúrgueres artesanais</a>
+      <a href="#australiano">Australiano</a>
+      <a href="#pasteis-especiais">Pastéis especiais</a>
+      <a href="#pastel-montavel">Pastel montável</a>
+      <a href="#batatas-e-acompanhamentos">Batatas e acompanhamentos</a>
+      <a href="#pasteis-simples">Pastéis simples</a>
+      <a href="#pasteis-doces">Pastéis doces</a>
+      <a href="#pasteis-duetos">Pastéis duetos</a>
+      <a href="#bebidas">Bebidas</a>
+    </div>
+  </nav>
+
+  <main>
+    <aside class="chamada-ra">
+      <div class="chamada-ra-texto">
+        <p class="chamada-ra-titulo">Veja o Balde de pipoca na sua mesa</p>
+        <p>Em tamanho real, pela câmera do celular. Sem baixar nada.</p>
+      </div>
+      <button type="button" class="ver-3d ver-3d-grande" data-modelo="/cardapio/divinorecheio/3d/balde-pipoca.glb" data-poster="/cardapio/divinorecheio/fotos/balde-pipoca.webp" data-nome="Balde de pipoca" data-medida="cerca de 20 cm de largura e 13 cm de altura"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa</button>
+    </aside>
+    <section class="destaques" aria-labelledby="destaques-titulo">
+      <h2 id="destaques-titulo" class="titulo-secao"><svg aria-hidden="true"><use href="#i-fogo"/></svg> Mais pedidos</h2>
+      <ul class="carrossel">
+        <li>
+          <button type="button" class="cartaz" data-item="smash-classico" aria-haspopup="dialog">
+            <img src="/cardapio/divinorecheio/fotos/smash-classico.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="selo-favorito"><svg aria-hidden="true"><use href="#i-fogo"/></svg> O favorito!</span>
+            <span class="cartaz-texto">
+              <span class="cartaz-nome">Smash Clássico</span>
+              <span class="cartaz-preco"><span class="preco-a-partir">a partir de </span>R$ 9,00</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="cartaz" data-item="combo-classico" aria-haspopup="dialog">
+            <img src="/cardapio/divinorecheio/fotos/combo-classico.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="cartaz-nome">Combo Clássico</span>
+              <span class="cartaz-preco">R$ 24,99</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="cartaz" data-item="smash-salada" aria-haspopup="dialog">
+            <img src="/cardapio/divinorecheio/fotos/smash-salada.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="cartaz-nome">Smash Salada</span>
+              <span class="cartaz-preco"><span class="preco-a-partir">a partir de </span>R$ 11,00</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="cartaz" data-item="x-salada" aria-haspopup="dialog">
+            <img src="/cardapio/divinorecheio/fotos/x-salada.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="cartaz-nome">X-Salada</span>
+              <span class="cartaz-preco">R$ 8,00</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="cartaz" data-item="super-combo" aria-haspopup="dialog">
+            <img src="/cardapio/divinorecheio/fotos/super-combo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="cartaz-texto">
+              <span class="cartaz-nome">Super Combo</span>
+              <span class="cartaz-preco">R$ 57,00</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
+    <section class="categoria" id="experimente-o-3d" aria-labelledby="experimente-o-3d-titulo">
+      <h2 id="experimente-o-3d-titulo" class="titulo-secao">Experimente o 3D</h2>
+      <p class="categoria-descricao">Toque em Ver na mesa e veja o objeto em tamanho real na sua mesa, pela câmera do celular.</p>
+      <ul class="itens">
+        <li class="item tem-3d" id="balde-pipoca">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/balde-pipoca.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+            <span class="selo-3d" aria-hidden="true">3D</span>
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Balde de pipoca</button></h3>
+            <p class="descricao">Escaneado de verdade, foto por foto, para mostrar como o hambúrguer e o pastel da casa vão aparecer na sua mesa.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-demo">Demonstração do 3D</span></p>
+              <button type="button" class="ver-3d" data-modelo="/cardapio/divinorecheio/3d/balde-pipoca.glb" data-poster="/cardapio/divinorecheio/fotos/balde-pipoca.webp" data-nome="Balde de pipoca" data-medida="cerca de 20 cm de largura e 13 cm de altura"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Ver na mesa</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="combos" aria-labelledby="combos-titulo">
+      <h2 id="combos-titulo" class="titulo-secao">Combos</h2>
+      <ul class="itens">
+        <li class="item" id="combo-da-casa">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/combo-da-casa.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Combo da Casa</button></h3>
+            <p class="descricao">1 Hambúrguer X-Salada, 1 Pastel (carne, frango, mussarela, coalho ou misto), 150 gramas de batata frita.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 23,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="combo-kids">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/combo-kids.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Combo Kids</button></h3>
+            <p class="descricao">4 Pastéis Kids. Perfeito para a criançada! Sabor que a criançada ama!.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 15,99</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="combo-classico">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/combo-classico.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Combo Clássico</button></h3>
+            <p class="descricao">2 Smash Clássico, 150g de batatas fritas.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 24,99</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="combo-salada">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Combo Salada</button></h3>
+            <p class="descricao">2 Smash Salada, 150g de batatas fritas, 1 Coca Lata (350ml).</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 31,99</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="combo-onion-ring">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Combo Onion Ring</button></h3>
+            <p class="descricao">1 Smash Salada, 5 anéis de cebola empanada, 150g de batatas fritas, 1 Guaraná Lata Antártica (350ml).</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 23,99</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="super-combo">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/super-combo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Super Combo</button></h3>
+            <p class="descricao">3 Smash Pop Burguer, Porção de batata G com cheddar e bacon, 2 Pastéis (carne, frango, mussarela, coalho ou misto), Porção de maionese verde da casa.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 57,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="combo-na-barca">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/combo-na-barca.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Combo na Barca</button></h3>
+            <p class="descricao">1 Smash Salada (pão, smash, queijo, alface, tomate e maionese), 1 Smash Clássico (pão, smash, queijo, maionese verde), 4 Pastéis (mussarela, carne moída, doce de leite, chocolate), Porção de batata com cheddar e calabresa.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 37,99</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="pastelito-combo">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/pastelito-combo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Pastelito Combo</button></h3>
+            <p class="descricao">Sabores: Carne, frango, misto, mussarela, queijo coalho, carne de sol, chocolate, doce de leite, dois amores. Feito na hora!.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 25,99</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="hamburgueres-industriais" aria-labelledby="hamburgueres-industriais-titulo">
+      <h2 id="hamburgueres-industriais-titulo" class="titulo-secao">Hambúrgueres industriais</h2>
+      <p class="categoria-descricao">No pão brioche, com hambúrguer industrial (de frango nos H e X-Frango).</p>
+      <ul class="itens">
+        <li class="item" id="x-salada">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/x-salada.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Salada</button></h3>
+            <p class="descricao">Hambúrguer industrial, mussarela, presunto e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 8,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="x-coalho">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Coalho</button></h3>
+            <p class="descricao">Hambúrguer Industrial, Queijo Coalho, Cebola Caramelizada, Tomate e Alface.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 12,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="x-calabresa">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/x-calabresa.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Calabresa</button></h3>
+            <p class="descricao">Hambúrguer industrial, mussarela, presunto, calabresa e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="x-egg">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Egg</button></h3>
+            <p class="descricao">Hambúrguer industrial, mussarela, presunto, ovo e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="onion-ring-industrial">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Onion Ring</button></h3>
+            <p class="descricao">Hambúrguer industrial, cheddar, bacon, anéis de onion ring e barbecue.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 12,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="x-salada-duplo">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Salada Duplo</button></h3>
+            <p class="descricao">2 hambúrgueres industriais, mussarela, presunto e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 12,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="x-tudo">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/x-tudo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Tudo</button></h3>
+            <p class="descricao">Hambúrguer industrial, mussarela, presunto, ovo, calabresa, bacon, frango desfiado, batata palha e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 16,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="egg-duplo">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Egg Duplo</button></h3>
+            <p class="descricao">2 hambúrgueres industriais, mussarela, presunto, 2 ovos e saladas.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 15,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="nordestino-burguer">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/nordestino-burguer.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Nordestino Burguer</button></h3>
+            <p class="descricao">Hambúrguer industrial, queijo coalho, carne de sol, bacon, barbecue e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 15,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="x-tudao">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/x-tudao.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Tudão</button></h3>
+            <p class="descricao">2 hambúrgueres industriais, mussarela, presunto, 2 ovos, bacon, calabresa, batata palha, salsicha e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 20,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="quarteirao">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Quarteirão</button></h3>
+            <p class="descricao">4 hambúrgueres industriais, mussarela, presunto, calabresa, barbecue e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 18,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="h-frango-salada">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">H-Frango Salada</button></h3>
+            <p class="descricao">Hambúrguer industrial de frango, mussarela, presunto e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 7,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="x-frango-bacon">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Frango Bacon</button></h3>
+            <p class="descricao">Hambúrguer industrial de frango, mussarela, presunto, bacon e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="x-frango-calabresa">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Frango Calabresa</button></h3>
+            <p class="descricao">Hambúrguer industrial de frango, mussarela, presunto, calabresa e salada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,00</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="hamburgueres-artesanais" aria-labelledby="hamburgueres-artesanais-titulo">
+      <h2 id="hamburgueres-artesanais-titulo" class="titulo-secao">Hambúrgueres artesanais</h2>
+      <p class="categoria-descricao">Smash de carne no pão brioche. O preço muda com os adicionais que você escolher.</p>
+      <ul class="itens">
+        <li class="item" id="smash-classico">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/smash-classico.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Clássico</button></h3>
+            <p class="descricao">Smash de 100g, queijo cheddar e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 9,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="x-saladinha">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/x-saladinha.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">X-Saladinha</button></h3>
+            <p class="descricao">Smash de 80g, queijo cheddar, alface, tomate, cebola e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 11,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="smash-salada">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/smash-salada.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Salada</button></h3>
+            <p class="descricao">Smash de 100g, queijo cheddar, alface, tomate, cebola e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 11,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="smash-egg">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/smash-egg.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Egg</button></h3>
+            <p class="descricao">Smash de 100g, queijo cheddar, ovo, alface, tomate, cebola e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 13,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="smash-coalho">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Coalho</button></h3>
+            <p class="descricao">Smash de 100g, queijo coalho, barbecue, alface, tomate e cebola caramelizada.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 15,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="smash-calabresa">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Calabresa</button></h3>
+            <p class="descricao">Smash de 100g, queijo cheddar, calabresa, alface, tomate, cebola e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 13,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="pop-burguer">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Pop Burguer</button></h3>
+            <p class="descricao">Smash de 100g, queijo cheddar, picles e cebola roxa e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 11,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="smash-salada-duplo">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Salada Duplo</button></h3>
+            <p class="descricao">2 smash de 100g, queijo cheddar, alface, tomate, cebola e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 15,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="selvagem">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Selvagem</button></h3>
+            <p class="descricao">Smash de 120g, queijo cheddar, picles, alface, tomate, cebola roxa, maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 15,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="onion-ring-smash">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/onion-ring-smash.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Onion Ring</button></h3>
+            <p class="descricao">Smash 100g, queijo cheddar, bacon, anéis de onion ring, barbecue e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 17,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="preferido-burguer">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Preferido Burguer</button></h3>
+            <p class="descricao">Smash de 150g, queijo cheddar, bacon, cebola caramelizada e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 18,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="smash-calabresa-duplo">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/smash-calabresa-duplo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Calabresa Duplo</button></h3>
+            <p class="descricao">2 smash 100g, queijo cheddar, calabresa, alface, tomate, cebola e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 16,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="smash-burguer-completo">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/smash-burguer-completo.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Burguer Completo</button></h3>
+            <p class="descricao">Smash de 100g, queijo cheddar, bacon, calabresa, picles, barbecue, alface, tomate, cebola e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 16,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="pop-burguer-especial">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/pop-burguer-especial.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Pop Burguer Especial</button></h3>
+            <p class="descricao">Smash de 120g, mussarela, picles, bacon, cebola roxa e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 16,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="smash-big-burguer">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Big Burguer</button></h3>
+            <p class="descricao">2 smash de 150g, mussarela, bacon, cebola roxa, picles, barbecue e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 22,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="smash-triplo-burguer">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/smash-triplo-burguer.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Triplo Burguer</button></h3>
+            <p class="descricao">3 smash de 100g, 3 fatia de mussarela, alface, tomate, cebola roxa e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 22,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="smash-quarteirao">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/smash-quarteirao.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Quarteirão</button></h3>
+            <p class="descricao">4 smash de 100g, 4 fatias de mussarela, calabresa, alface, tomate, cebola e maionese verde.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 26,00</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="australiano" aria-labelledby="australiano-titulo">
+      <h2 id="australiano-titulo" class="titulo-secao">Australiano</h2>
+      <p class="categoria-descricao">No pão australiano, escurinho e levemente adocicado.</p>
+      <ul class="itens">
+        <li class="item" id="brutal-roberio">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/brutal-roberio.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Brutal Roberiô</button></h3>
+            <p class="descricao">120G de hambúrguer artesanal, queijo coalho chapeado, geleia de pimenta, 2 fatias de bacon crocante e anéis de cebola.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 22,99</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="smash-australiano-salada">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/smash-australiano-salada.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Smash Australiano Salada</button></h3>
+            <p class="descricao">Smash de 100G, queijo cheddar, salada e molho barbecue.</p>
+            <div class="rodape-item">
+              <p class="preco"><span class="preco-a-partir">a partir de </span>R$ 12,00</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="pasteis-especiais" aria-labelledby="pasteis-especiais-titulo">
+      <h2 id="pasteis-especiais-titulo" class="titulo-secao">Pastéis especiais</h2>
+      <p class="categoria-descricao">Pastel grande, de massa crocante, feito na hora.</p>
+      <ul class="itens">
+        <li class="item sem-foto" id="pizza">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Pizza</button></h3>
+            <p class="descricao">Mussarela, presunto, tomate, orégano.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 12,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="marguerita">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Marguerita</button></h3>
+            <p class="descricao">Mussarela, tomate, manjericão e azeitona.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 12,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="americana">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Americana</button></h3>
+            <p class="descricao">Mussarela, frango desfiado, molho barbecue, milho.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="portuguesa">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Portuguesa</button></h3>
+            <p class="descricao">Mussarela, calabresa, presunto, tomate, cebola, pimentão, ovos, orégano.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 12,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="5-sabores">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">5 Sabores</button></h3>
+            <p class="descricao">Carne, calabresa, catupiry, frango e mussarela.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="gaucho">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Gaúcho</button></h3>
+            <p class="descricao">Carne de sol, bacon, mussarela, barbecue.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="camarao-especial">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Camarão Especial</button></h3>
+            <p class="descricao">Camarão, mussarela, milho, ervilha, catupiry.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="moda-da-casa">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Moda da Casa</button></h3>
+            <p class="descricao">Mussarela, calabresa, bacon, azeitona, milho, ervilha, orégano.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="moda-do-cheff">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Moda do Cheff</button></h3>
+            <p class="descricao">Mussarela, calabresa, frango, milho, ervilha, orégano.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="frango-cremoso">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Frango Cremoso</button></h3>
+            <p class="descricao">Mussarela, catupiry, cheddar, frango e orégano.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 14,00</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="pastel-montavel" aria-labelledby="pastel-montavel-titulo">
+      <h2 id="pastel-montavel-titulo" class="titulo-secao">Pastel montável</h2>
+      <p class="categoria-descricao">Você escolhe os sabores, os complementos e a borda recheada.</p>
+      <ul class="itens">
+        <li class="item" id="pastel-montavel-4">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/pastel-montavel-4.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">4 Sabores + 3 Complementos + Borda</button></h3>
+            <p class="descricao">Escolha 4 sabores, 3 complementos e 1 borda recheada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 16,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="pastel-montavel-6">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/pastel-montavel-6.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">6 Sabores + 4 Complementos + Borda</button></h3>
+            <p class="descricao">Escolha 6 sabores, 4 complementos e 1 borda recheada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 20,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="pastel-montavel-8">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/pastel-montavel-8.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">8 Sabores + 5 Complementos + Borda</button></h3>
+            <p class="descricao">Escolha 8 sabores, 5 complementos e 1 borda recheada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 25,00</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="batatas-e-acompanhamentos" aria-labelledby="batatas-e-acompanhamentos-titulo">
+      <h2 id="batatas-e-acompanhamentos-titulo" class="titulo-secao">Batatas e acompanhamentos</h2>
+      <ul class="itens">
+        <li class="item" id="batatas-simples-p">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/batatas-simples-p.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Batatas Simples (P)</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 12,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="batatas-simples-g">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/batatas-simples-g.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Batatas Simples (G)</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 16,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="batata-c-calabresa">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/batata-c-calabresa.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Batata c/ Calabresa</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 17,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="onion-rings-10-un">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/onion-rings-10-un.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Onion Rings (10 un)</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 15,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="coxinha-5-un">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/coxinha-5-un.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Coxinha (5 un)</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 12,00</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="pasteis-simples" aria-labelledby="pasteis-simples-titulo">
+      <h2 id="pasteis-simples-titulo" class="titulo-secao">Pastéis simples</h2>
+      <ul class="itens">
+        <li class="item" id="pastel-de-carne">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/pastel-de-carne.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Pastel de carne</button></h3>
+            <p class="descricao">O pastel de carne com massa super crocante e sequinha.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 7,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="pastel-de-frango">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Pastel de frango</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 7,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="pastel-de-queijo-mussarela">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Pastel de queijo mussarela</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 7,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="pastel-misto">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Pastel misto</button></h3>
+            <p class="descricao">Queijo mussarela e presunto.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 7,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="pastel-de-carne-de-sol">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Pastel de carne de sol</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 8,00</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="pasteis-doces" aria-labelledby="pasteis-doces-titulo">
+      <h2 id="pasteis-doces-titulo" class="titulo-secao">Pastéis doces</h2>
+      <ul class="itens">
+        <li class="item" id="chocolate">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/chocolate.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Chocolate</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 9,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="nutella">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/nutella.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Nutella</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="cartola">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/cartola.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Cartola</button></h3>
+            <p class="descricao">Banana, canela, mussarela e doce de leite.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="sensacao">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/sensacao.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Sensação</button></h3>
+            <p class="descricao">Chocolate e morango.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="romeu-e-julieta">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/romeu-e-julieta.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Romeu e Julieta</button></h3>
+            <p class="descricao">Mussarela e goiabada.</p>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="doce-de-leite">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/doce-de-leite.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Doce de leite</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 8,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item sem-foto" id="ninho">
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Ninho</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 9,00</p>
+            </div>
+          </div>
+        </li>
+        <li class="item" id="ninho-com-morango">
+          <div class="moldura">
+            <img class="foto" src="/cardapio/divinorecheio/fotos/ninho-com-morango.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
+          </div>
+          <div class="info">
+            <h3><button type="button" class="abrir" aria-haspopup="dialog">Ninho com morango</button></h3>
+            <div class="rodape-item">
+              <p class="preco">R$ 10,00</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria compacta" id="pasteis-duetos" aria-labelledby="pasteis-duetos-titulo">
+      <h2 id="pasteis-duetos-titulo" class="titulo-secao">Pastéis duetos</h2>
+      <p class="categoria-descricao">Dois recheios no mesmo pastel.</p>
+      <ul class="linhas">
+        <li class="linha" id="carne-moida-com-queijo">
+          <span class="linha-nome">Carne moída com queijo</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="carne-moida-com-calabresa">
+          <span class="linha-nome">Carne moída com calabresa</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="carne-moida-com-bacon">
+          <span class="linha-nome">Carne moída com bacon</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="carne-moida-com-cheddar">
+          <span class="linha-nome">Carne moída com cheddar</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="carne-moida-com-catupiry">
+          <span class="linha-nome">Carne moída com catupiry</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="frango-com-queijo">
+          <span class="linha-nome">Frango com queijo</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="frango-com-calabresa">
+          <span class="linha-nome">Frango com calabresa</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="frango-com-cheddar">
+          <span class="linha-nome">Frango com cheddar</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="frango-com-catupiry">
+          <span class="linha-nome">Frango com catupiry</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="queijo-com-bacon">
+          <span class="linha-nome">Queijo com bacon</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="queijo-com-calabresa">
+          <span class="linha-nome">Queijo com calabresa</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="queijo-com-cheddar">
+          <span class="linha-nome">Queijo com cheddar</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="queijo-com-catupiry">
+          <span class="linha-nome">Queijo com catupiry</span>
+          <span class="linha-preco">R$ 9,00</span>
+        </li>
+        <li class="linha" id="camarao-com-queijo">
+          <span class="linha-nome">Camarão com queijo</span>
+          <span class="linha-preco">R$ 13,00</span>
+        </li>
+        <li class="linha" id="camarao-com-bacon">
+          <span class="linha-nome">Camarão com bacon</span>
+          <span class="linha-preco">R$ 13,00</span>
+        </li>
+        <li class="linha" id="camarao-com-calabresa">
+          <span class="linha-nome">Camarão com calabresa</span>
+          <span class="linha-preco">R$ 13,00</span>
+        </li>
+        <li class="linha" id="camarao-com-carne-de-sol">
+          <span class="linha-nome">Camarão com carne de sol</span>
+          <span class="linha-preco">R$ 13,00</span>
+        </li>
+        <li class="linha" id="camarao-com-cheddar">
+          <span class="linha-nome">Camarão com cheddar</span>
+          <span class="linha-preco">R$ 13,00</span>
+        </li>
+        <li class="linha" id="camarao-com-catupiry">
+          <span class="linha-nome">Camarão com catupiry</span>
+          <span class="linha-preco">R$ 13,00</span>
+        </li>
+        <li class="linha" id="carne-de-sol-com-queijo">
+          <span class="linha-nome">Carne de sol com queijo</span>
+          <span class="linha-preco">R$ 11,00</span>
+        </li>
+        <li class="linha" id="carne-de-sol-com-bacon">
+          <span class="linha-nome">Carne de sol com bacon</span>
+          <span class="linha-preco">R$ 11,00</span>
+        </li>
+        <li class="linha" id="carne-de-sol-com-calabresa">
+          <span class="linha-nome">Carne de sol com calabresa</span>
+          <span class="linha-preco">R$ 11,00</span>
+        </li>
+        <li class="linha" id="carne-de-sol-com-cheddar">
+          <span class="linha-nome">Carne de sol com cheddar</span>
+          <span class="linha-preco">R$ 11,00</span>
+        </li>
+        <li class="linha" id="carne-de-sol-com-catupiry">
+          <span class="linha-nome">Carne de sol com catupiry</span>
+          <span class="linha-preco">R$ 11,00</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria compacta" id="bebidas" aria-labelledby="bebidas-titulo">
+      <h2 id="bebidas-titulo" class="titulo-secao">Bebidas</h2>
+      <ul class="linhas">
+        <li class="linha" id="coca-cola-1-litro">
+          <span class="linha-nome">Coca cola 1 litro</span>
+          <span class="linha-preco">R$ 12,00</span>
+        </li>
+        <li class="linha" id="coca-cola-1-litro-zero">
+          <span class="linha-nome">Coca cola 1 litro zero</span>
+          <span class="linha-preco">R$ 12,00</span>
+        </li>
+        <li class="linha" id="guarana-antartica-1-litro">
+          <span class="linha-nome">Guaraná antártica 1 litro</span>
+          <span class="linha-preco">R$ 10,00</span>
+        </li>
+        <li class="linha" id="coca-cola-2-litros">
+          <span class="linha-nome">Coca cola 2 litros</span>
+          <span class="linha-preco">R$ 15,00</span>
+        </li>
+        <li class="linha" id="indaia-2-litros-cola">
+          <span class="linha-nome">Indaiá 2 litros cola</span>
+          <span class="linha-preco">R$ 7,00</span>
+        </li>
+        <li class="linha" id="indaia-2-litros-guarana">
+          <span class="linha-nome">Indaiá 2 litros guaraná</span>
+          <span class="linha-preco">R$ 7,00</span>
+        </li>
+        <li class="linha" id="coca-cola-lata-350-ml">
+          <span class="linha-nome">Coca cola lata 350 ml</span>
+          <span class="linha-preco">R$ 6,00</span>
+        </li>
+        <li class="linha" id="coca-cola-lata-350-ml-zero">
+          <span class="linha-nome">Coca cola lata 350 ml zero</span>
+          <span class="linha-preco">R$ 6,00</span>
+        </li>
+        <li class="linha" id="guarana-lata-350-ml">
+          <span class="linha-nome">Guaraná lata 350 ml</span>
+          <span class="linha-preco">R$ 6,00</span>
+        </li>
+        <li class="linha" id="fanta-lata-350-ml">
+          <span class="linha-nome">Fanta lata 350 ml</span>
+          <span class="linha-preco">R$ 6,00</span>
+        </li>
+        <li class="linha" id="sprit-lata-350-ml">
+          <span class="linha-nome">Sprite lata 350 ml</span>
+          <span class="linha-preco">R$ 6,00</span>
+        </li>
+        <li class="linha" id="indaia-mini-250-ml-cola">
+          <span class="linha-nome">Indaiá mini 250 ml cola</span>
+          <span class="linha-preco">R$ 2,50</span>
+        </li>
+        <li class="linha" id="indaia-mini-250-ml-guarana">
+          <span class="linha-nome">Indaiá mini 250 ml guaraná</span>
+          <span class="linha-preco">R$ 2,50</span>
+        </li>
+        <li class="linha" id="agua-mineral-500-ml">
+          <span class="linha-nome">Água mineral 500 ml</span>
+          <span class="linha-preco">R$ 3,00</span>
+        </li>
+        <li class="linha" id="agua-com-gas">
+          <span class="linha-nome">Água com gás</span>
+          <span class="linha-preco">R$ 5,00</span>
+        </li>
+        <li class="linha" id="h20-limoneto">
+          <span class="linha-nome">H2OH! Limoneto</span>
+          <span class="linha-preco">R$ 7,00</span>
+        </li>
+        <li class="linha" id="cerveja-antarctica-350-ml">
+          <span class="linha-nome">Cerveja Antarctica 350 ml</span>
+          <span class="linha-preco">R$ 5,00</span>
+        </li>
+        <li class="linha" id="budweiser-long-neck-330-ml">
+          <span class="linha-nome">Budweiser long neck 330 ml</span>
+          <span class="linha-preco">R$ 10,00</span>
+        </li>
+        <li class="linha" id="heineken-330ml">
+          <span class="linha-nome">Heineken 330ml</span>
+          <span class="linha-preco">R$ 10,00</span>
+        </li>
+      </ul>
+    </section>
+    <p class="busca-vazia" id="busca-vazia" role="status"></p>
+  </main>
+
+  <footer class="rodape">
+    <p class="aviso">Faça o seu pedido no balcão ou com o garçom.</p>
+    <aside class="megora-ra">
+      <p class="megora-ra-titulo"><svg aria-hidden="true"><use href="#i-mesa"/></svg> Quer o seu cardápio em realidade aumentada?</p>
+      <p>Seus lanches em 3D, na mesa do cliente, pela câmera do celular.</p>
+      <a class="megora-ra-botao" href="https://wa.me/5583991215777?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20da%20Divino%20Recheio%20e%20quero%20um%20card%C3%A1pio%20em%20realidade%20aumentada." rel="noopener"><svg aria-hidden="true"><use href="#i-whats"/></svg> Peça o seu à Megora</a>
+    </aside>
+    <p class="credito">Cardápio feito pela <a href="https://megora.com.br">Megora</a></p>
+  </footer>
+
+  <a class="whats-fixo" href="https://wa.me/5583994092683?text=Ol%C3%A1!%20Vim%20pelo%20card%C3%A1pio%20digital." rel="noopener"><svg aria-hidden="true"><use href="#i-whats"/></svg> Tirar dúvidas no WhatsApp</a>
+
+  <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-nome">
+    <button type="button" class="fechar" id="detalhe-fechar" aria-label="Fechar">
+      <svg aria-hidden="true"><use href="#i-fechar"/></svg>
+    </button>
+    <img class="detalhe-foto" id="detalhe-foto" alt="" width="360" height="360" hidden>
+    <div class="detalhe-corpo">
+      <p class="selos" id="detalhe-selos"></p>
+      <h2 id="detalhe-nome"></h2>
+      <p class="detalhe-descricao" id="detalhe-descricao"></p>
+      <p class="detalhe-base" id="detalhe-base"></p>
+      <div class="rodape-item">
+        <p class="preco" id="detalhe-preco"></p>
+        <div id="detalhe-acao"></div>
+      </div>
+      <p class="detalhe-aviso">Faça o seu pedido no balcão ou com o garçom.</p>
+    </div>
+  </dialog>
+
+  <dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+    <div class="visor-topo">
+      <h2 id="visor-titulo"></h2>
+      <button type="button" class="fechar" id="visor-fechar" aria-label="Fechar">
+        <svg aria-hidden="true"><use href="#i-fechar"/></svg>
+      </button>
+    </div>
+    <div class="palco" id="palco"></div>
+    <p class="estado" id="visor-estado" role="status"></p>
+    <p class="medida" id="visor-medida"></p>
+    <p class="dica" id="visor-dica" hidden></p>
+  </dialog>
+</body>
+</html>
